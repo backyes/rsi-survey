@@ -51,9 +51,12 @@ rsi-survey/
 │           ├── orig_areal_arch.png            # AReaL (NeurIPS'25, arXiv:2505.24298)
 │           ├── orig_dgm_arch.png              # Sakana AI DGM (arXiv:2505.22954)
 │           └── orig_azr_arch.png              # Absolute Zero Reasoner (arXiv:2505.03335)
+├── slides/
+│   └── RSI_Academic_Survey_2026_DeepDive.pptx # 18 页深水区主题演示文稿（含演讲备注与 9 篇 arXiv 原图）
 ├── scripts/
 │   ├── figures/                               # 9 张自绘综合图的 Playwright 可复现渲染源码
 │   ├── extract_original_paper_figures.py      # 从 arXiv /e-print/ 无损提取 9 张论文原图的可复现脚本
+│   ├── build_ppt_deck.py                      # 18 页深度汇报 PPTX 可复现生成脚本（python-pptx）
 │   └── export_docx_to_md.py                   # DOCX → GitHub Flavored Markdown 导出工具
 └── prototype/
     └── moe_kv_rsi_scheduler/                  # 第 4.9 节：GPU MoE+KV 并发安全 RSI 五面架构原型

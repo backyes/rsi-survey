@@ -1,0 +1,38 @@
+# PTX & CUDA Concurrency Invariants (Stage 0 Static Gate Contract)
+# Reference: Section 4.9 of the RSI Academic Survey (2026)
+
+contract_version: "1.0"
+immutable_markers:
+  start: "EVOLVE-BLOCK-START"
+  end: "EVOLVE-BLOCK-END"
+
+ptx_memory_rules:
+  - id: "PTX-001"
+    name: "SystemFenceBeforeIBGDADoorbell"
+    description: "Any GPU-initiated IBGDA / NVSHMEM doorbell write must be preceded by __threadfence_system()."
+    required_barrier: "__threadfence_system()"
+    trigger_pattern: "ring_ibgda_doorbell"
+    severity: "FATAL"
+
+  - id: "PTX-002"
+    name: "BalancedAsyncCopyCommitWait"
+    description: "Every cp.async.commit_group / async pipeline stage must pair with cp.async.wait_group before shared memory read."
+    open_pattern: "cp_async_commit_group"
+    close_pattern: "cp_async_wait_group"
+    severity: "FATAL"
+
+  - id: "PTX-003"
+    name: "ValidGreenContextSMPartition"
+    description: "MoE SM fraction + KV SM fraction must not exceed 1.0 and each must stay within hardware minimum bounds."
+    min_moe_sm_ratio: 0.35
+    max_moe_sm_ratio: 0.90
+    min_kv_sm_ratio: 0.05
+    max_total_ratio: 1.00
+    severity: "FATAL"
+
+slo_targets:
+  max_race_count: 0
+  max_sync_errors: 0
+  max_p99_ttft_ms: 180.0
+  max_p99_tpot_ms: 28.0
+  min_goodput_tokens_per_s: 18000.0

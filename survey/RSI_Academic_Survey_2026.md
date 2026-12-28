@@ -36,6 +36,12 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 - **4. 跨栈硬件解释器与 FaaS 异步解耦评估层（Hardware Interpreters & FaaS Evaluation）。**为了防止昂贵的 AI 加速器在等待大模型生成代码期间白白空转，KernelEvolve 通过 Meta 的无服务器计算平台（Function-as-a-Service, FaaS）将 CPU/API 侧的代码合成与远端异构加速器集群彻底解耦，实现弹性扩缩容与“无限宽度”并行搜索。每个硬件平台均配备标准化 AI 硬件解释器（内置对应编译器与剖析工具链），自动执行 TritonBench（数值等价校验与相对 PyTorch 的真实加速比测定）及多栈硬件剖析——包括 PyTorch Profiler（系统级时间线）、NVIDIA NCU（GPU 硬件 PMU 计数器）、Proton 与 MTIA Insight（自研芯片专属硬件插桩）[40]。
 
+![原图 0-A：Meta KernelEvolve（ISCA 2026, arXiv:2512.23236, Fig. 1）原始全栈系统架构图](figures/originals/orig_kernelevolve_arch.png)
+
+*原图 0-A：Meta KernelEvolve 原始全栈系统架构——左侧状态机/树搜索与跨 MTIA/GPU/AMD 硬件解释器，中栏评测剖析双子智能体与动态提示多模型后端，右侧两级元数据/对象存储与分层硬件知识库。原图引自 Meta AI Infrastructure (ACM/IEEE ISCA 2026), KernelEvolve, arXiv:2512.23236, Fig. 1 (system.pdf)。*
+
+> **【原文精读深化 · Meta KernelEvolve（ISCA 2026, arXiv:2512.23236）】**对照作者原始架构图（原图 0-A）可见若干极易被二手解读忽略的一线工程细节：**（1）元数据表与对象存储的极简解耦契约：**右上角 Metadata Store 仅以五列关系模式（id, pid, score, is_buggy, Path Ref）追踪整棵搜索树的父子谱系与正确性状态，而将完整的算子源码 kernel_k.py 与结构化剖析摘要 overview.md 外置至 Object Store，确保控制面在万级节点规模下仍保持亚毫秒检索；**（2）面向底层微架构的分层硬件知识树：**右下角 Persistent Knowledge Base 不仅按 amd / mtia / nvidia 分目录组织，更细化至 NVIDIA 底层优化子目录（tma.md、persistent_kernel.md）及 TLX 原语目录（warp_spec.md、async_tensor_core.md、local_buf.md 与 code_samples/），使 Deep Search 子智能体能够依据 NCU/Proton/MTIA Insight 的硬件计数器瓶颈精确挂载微架构级优化手册；**（3）云端旗舰与内部 Twine 集群双后端：**中间层 Dynamic Prompt 同时兼容外部云端模型（Claude 4.5、GPT-5）与运行在 Meta Twine 基础设施上的内部模型（Code World Model CWM、Llama），在 KernelBench 250 题与三硬件 160 个 PyTorch ATen 算子（共 480 组算子-硬件配置）上达成 100% 数值正确性通过率 [40]。
+
 ### 0.3 端到端六步闭环计算流程与跨会话自改进机制
 
 在一次典型的生产算子优化任务中，KernelEvolve 的物理计算流沿六个紧耦合步骤循环推进，同时跨越“单任务内快环演化”与“跨任务慢环自改进”两个时间尺度：
@@ -449,15 +455,39 @@ ShinkaEvolve 的核心控制流围绕“父代与启发采样 → 新颖性过�
 
 *图 8：ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱。*
 
+![原图 6-A：Sakana AI ShinkaEvolve（ICLR 2026, arXiv:2509.19349, Fig. 1）原始六模块演化闭环与 Circle Packing 样本效率横评](figures/originals/orig_shinkaevolve_arch.png)
+
+*原图 6-A：ShinkaEvolve 完整六模块演化闭环（左）及 Circle Packing 任务样本效率横评——仅约 150 次评估即以 2.6360 超越 AlphaEvolve、OpenEvolve 与消耗万次样本的 LLM4AD（右）。原图引自 Lange et al. / Sakana AI (ICLR 2026), ShinkaEvolve, arXiv:2509.19349, Fig. 1 (f1_conceptual.png)。*
+
+> **【原文精读深化 · Sakana AI ShinkaEvolve（ICLR 2026, arXiv:2509.19349）】**结合原图 6-A 与原文方法/消融章节（03_method.tex & 05_analysis.tex），ShinkaEvolve 高样本效率的核心机理可通过两组一手实证锚定：**（1）MoE 均衡发现的显式目标公式：**在 MoE 负载均衡损失发现实验中，系统定义层内路由不均衡度 L_imb = (1/2)·Σ|f_(ℓ,i) - 1/N_E|，并以复合适应度 r = -(L_CE + L_imb) 同时约束困惑度与专家均衡，最终演化出在标准 Global-batch LBL 基础上叠加非线性惩罚项的新型损失函数，实现小规模发现、5× 规模泛化；**（2）三轴消融实验（原文 Fig. 7）：**在 Circle Packing 上系统对比三类核心组件——第一，加权父代采样（结合适应度与后代数量）显著优于随机搜索 Best-of-N 与早熟平台化的贪心爬山（Hill Climbing）；第二，Bandit 动态 LLM 集成路由持续优于固定均匀模型配比；第三，代码 Embedding 相似度过滤 + LLM-as-a-Novelty-Judge 拒绝采样带来最显著的样本效率跃升，直接将达到 SOTA 的总评估预算压降至传统方法的 1%–10% 量级 [12]。
+
 ### 6.2 流派一：演化程序与算子发现架构——AlphaEvolve、OpenEvolve、AdaEvolve / EvoX 与 ModelBlaster
 
 在程序与算子演化这条工业界落地最快的主航道上，2025–2026 年形成了层次分明的五代头部架构矩阵：
 
 - **Google DeepMind AlphaEvolve（2025–2026，闭源工业标杆 [5]）：**确立了“Prompt Sampler + 双梯队 Gemini Flash/Pro LLM 集成 + MAP-Elites/多岛 Program Database + 分布式 Evaluators Pool”的四组件经典范式，通过 #EVOLVE-BLOCK-START/END 边界与 SEARCH/REPLACE Diff 演化多语言完整代码文件。其核心壁垒不在单点算法，而在于背靠 Google 全球超大规模 Borg / TPU / XLA 真实生产验证底座，跑通了回收 0.7% Borg 算力、Gemini 矩阵乘提速 23%、FlashAttention XLA IR 提速 32.5% 与 TPU Verilog 算术电路优化的工业级间接递归闭环 [5]。
 
+![原图 6-B：Google DeepMind AlphaEvolve（arXiv:2506.13131, Fig. 2）原始系统架构与分布式控制循环伪代码](figures/originals/orig_alphaevolve_arch.png)
+
+*原图 6-B：AlphaEvolve 详细系统架构与分布式主控伪代码闭环（Prompt Sampler、LLMs Ensemble、Evaluators Pool 与 Program Database 四件套协同）。原图引自 Novikov et al. / Google DeepMind (2025), AlphaEvolve: A coding agent for scientific and algorithmic discovery, arXiv:2506.13131, Fig. 2 (method_detailed.pdf)。*
+
+- **【原文精读深化 · Google DeepMind AlphaEvolve（arXiv:2506.13131）】**对照原图 6-B 的六行核心分布式控制循环（sample → build → generate → apply_diff → execute → add）与原文消融实验（Section Ablations），可提炼出工业级程序演化系统不可或缺的五根支柱：**（1）五维严格消融实证：**原文在矩阵乘低秩张量分解（如发现 <2,4,5> 32 次、<2,4,7> 45 次及复数 <4,4,4> 48 次乘法突破 Strassen 56 年纪录）与高维接吻数下界两项难题上依次剥离五项核心组件——去除演化数据库（No evolution，反复喂初始程序）、去除问题上下文（No context）、关闭元提示词演化（No meta prompt evolution）、限制为单函数演化而非跨文件全仓演化（No full-file evolution）以及仅用单一小模型（Small base LLM only），五组消融均导致最优解质量显著退化，证实“长上下文全仓 Diff + 元提示自演化 + 大小模型协同 + 演化谱系库”的强乘数效应 [5]。
+
 - **Algorithmic Superintelligence OpenEvolve（2025–2026，开源社区事实标准 [68]）：**作为 AlphaEvolve 最具影响力的开源实现（GitHub 7,600+ Stars、1,200+ Forks、17,000+ 月 PyPI 下载），其软件架构清晰解耦为五模块：openevolve/controller.py 主控编排、openevolve/database.py（MAP-Elites 多维特征网格 + 多岛周期迁移 + 独立绝对最优追踪器防止最优解被覆盖）、openevolve/evaluator.py（三级级联门禁 + Artifact 报错旁路注入下轮提示）、openevolve/llm/ 多模型异步集成与 ProcessParallelController 并行工作池 [68]。社区基于 OpenEvolve 在 Apple Silicon MLX Metal 注意力内核上实现了平均 +12.5%、峰值 +106% 的真实解码加速 [68]。
 
 - **UC Berkeley Sky Computing Lab AdaEvolve（arXiv:2602.20133 [41]）与 EvoX（arXiv:2602.23413 [69]）：**依托伯克利开源平台 SkyDiscover（github.com/skydiscover-ai/skydiscover），这两项 2026 年重磅工作将演化搜索从“人工精调静态超参”推进至“分层自适应与元演化”。AdaEvolve 彻底取消人工配置探索率与岛屿调度策略，仅维护一个随归一化改进平方指数滑动更新的统一累积信号 G(t)，同步驱动三层耦合反馈——L1 岛内局部探索强度自适应调制（收敛期转向利用、停滞期自动拉高探索）、L2 跨岛全局归一化多臂老虎机算力路由（按相对全局最优的进步分配预算，防止算力浪费在局部最优岛屿）、L3 全局停滞触发的 System-2 Meta-Guidance（生成全新高阶解题策略而非盲改代码），以同一套零手调配置横扫 185 项基准（在 Circle Packing N=26 上达到 2.636 超越人类 SOTA 2.634 与 AlphaEvolve 2.635，并在 6/7 项 ADRS 系统基准上追平或超越人类专家）[41]。EvoX 更进一步迈向“元演化（Meta-Evolution）”：同步联合演化“候选程序”与“选择并变异历史解的搜索策略自身”，在近 200 项真实优化任务上全面超越 AlphaEvolve、OpenEvolve、GEPA 与 ShinkaEvolve [69]。
+
+![原图 6-C：UC Berkeley AdaEvolve（arXiv:2602.20133, Fig. 1）原始三层自适应控制器架构与演化曲线](figures/originals/orig_adaevolve_arch.png)
+
+*原图 6-C：AdaEvolve 三层自适应演化控制器（I 局部探索强度、II 全局跨岛 Bandit 与动态创岛、III System-2 元策略引导）与 Circle Packing 演化曲线。原图引自 UC Berkeley Sky Computing Lab (2026), AdaEvolve, arXiv:2602.20133, Fig. 1 (adaevolve_fig1_final.pdf)。*
+
+- **【原文精读深化 · UC Berkeley AdaEvolve（arXiv:2602.20133）】**结合原图 6-C 与原文数学推导，AdaEvolve 借用深度学习优化器 AdaGrad 的二阶动量思想，用一套统一数学信号彻底取消人工超参调优：**（1）统一改进信号与 L1 局部自适应：**对第 k 个岛屿定义归一化局部改进 δ_t^(k) = max((f' - f*_k)/f*_k, 0) 与指数衰减平方累积量 G_t^(k) = ρ·G_(t-1)^(k) + (1 - ρ)·(δ_t^(k))²；局部探索强度随之自动调制为 I_t^(k) = I_min + (I_max - I_min) / (1 + √(G_t^(k) + ε))——高频涨分时 G 增大、自动收敛精炼（Exploitation），陷入停滞时 G 衰减、自动抬高探索强度；**（2）L2 全局归一化 Bandit 与动态创岛：**跨岛路由奖励采用全局最优归一化 r_t^(k) = (f' - f*_k) / f*_global 配合衰减 UCB 统计量 k* = argmax_k [R_k/V_k + C·√(ln N / n_k)]，杜绝低分岛屿靠局部相对涨幅“刷分窃取预算”，并在全局停滞时动态孵化新岛屿；**（3）L3 System-2 Meta-Guidance：**当各岛 G_t^(k) 均陷入平台期时自动生成全新高阶解题策略（Solution Tactics）注入上下文，原图右栏可见其突破 OpenEvolve 在 Circle Packing 上停滞于 2.541 的瓶颈并一路刷新至 2.636 SOTA [41]。
+
+![原图 6-D：UC Berkeley EvoX（arXiv:2602.23413, Fig. 1）原始双层元演化搜索策略架构图](figures/originals/orig_evox_arch.png)
+
+*原图 6-D：EvoX 双层元演化架构——停滞触发外环（演化 Python 搜索策略源码）动态替换内环（演化目标程序解）。原图引自 UC Berkeley Sky Computing Lab (2026), EvoX: Meta-Evolution for Automated Discovery, arXiv:2602.23413, Fig. 1 (architecturev0.png)。*
+
+- **【原文精读深化 · UC Berkeley EvoX（arXiv:2602.23413）】**原图 6-D 揭示了 EvoX 比 AdaEvolve 更进一步的本质跃迁——不再由人预设探索率公式，而是把“搜索策略类本身（class EvolvedSearchStrategy）”直接变成可被外环演化的代码对象：**（1）外环元演化 ↔ 内环解演化双闭环：**内环按当前策略 S_t 持续演化候选解，并实时监控种群分数分布与进步指标；一旦检测到停滞信号（Stagnation?），即触发外环元演化，将历史策略源码及其成效输入 LLM 生成器，直接改写父代采样、启发选择与变异调度代码并热替换内环策略；**（2）抗“早期低垂果实偏置”的策略评分公式：**原文在窗口 W 内定义搜索策略的适应度目标为 J(S_t | D_t) = (s_end - s_start) · log(1 + s_start) / √W，其中 s_start 与 s_end 分别为窗口起止最高分——乘以难度加权因子 log(1 + s_start) 刻意奖励在高分深水区仍能撬动突破的策略，除以 √W 抑制短窗口噪声，使其在近 200 项数学、系统与前沿科研优化任务上系统性超越静态演化框架 [69]。
 
 - **Meta KernelEvolve（ISCA 2026 [40]）与 ModelBlaster（arXiv:2611.04104, 2026 [70]）：**面向异构 AI 芯片与整模型计算图的重型生产栈。如第 0 章详述，KernelEvolve 通过图搜索状态机、双子智能体持久化知识库与 FaaS 硬件解释器攻克了单算子跨 NVIDIA H100 / AMD MI350 / Meta MTIA 碎片化难题（Andromeda 推理吞吐 >+60% [40]）。而 ModelBlaster 指出“仅做单算子优化无法改变整模型计算图切分”，因而创新性地引入“外环整模型计算图重写 ↔ 内环 Actor-Critic 算子代理（MAIC-RL）”的跨进程双向反馈架构，外环仅在经过真实 Kernel 验证确实降低整模型端到端耗时时才保留图变换，在 NVIDIA B200 上取得 KernelBench L1–L3 几何平均加速 1.85× / 5.58× / 5.18×，并跨 Qualcomm Adreno（5.8× vs QNN）与 RISC-V 向量核（2.7×）运行 [70]。
 
@@ -467,7 +497,19 @@ ShinkaEvolve 的核心控制流围绕“父代与启发采样 → 新颖性过�
 
 - **自指元智能体与脚手架自改系——DGM [6] → Meta-Harness [13] → Meta AI HyperAgents（arXiv:2603.19461, 2026 [71]）：**Sakana AI 的 Darwin Gödel Machine（DGM）率先证明了“经验单测 + 开放谱系归档树”可让编码 Agent 自主改写自身源码（SWE-bench 20%→50%），但其父代选择与归档更新规则仍写死在自改边界之外 [6]。2026 年 3 月 Meta AI 发布的 HyperAgents [71] 迈出了向 L5 级元改进的关键一步：将“任务智能体（Task Agent）”与“自修改元智能体（Self-Modifying Meta Agent）”统一封装进同一份可编辑程序之中，使系统不仅能改进解题代码，更能直接迭代修改“执行自我改进的元级过程本身”。同期，Meta-Harness [13] 与 Co-Harness 进一步探索了端到端脚手架搜索及“脚手架自改与权重微调交替耦合”的协同路径，而 RQGM [10] 与 ASGM [14] 则分别把评估器对抗共演化与多智能体组织拓扑纳入自改边界。
 
+![原图 6-E：Meta AI HyperAgents（arXiv:2603.19461, Fig. 1）DGM vs. DGM-HyperAgents 元认知自修改架构对比原图](figures/originals/orig_hyperagents_arch.png)
+
+*原图 6-E：DGM（上）与 DGM-HyperAgents（下）架构本质对比——从人工写死元指令且绑定编程域，演进为“任务体 + 元修改体”合一的跨任意可计算任务元认知自修改。原图引自 Zhang et al. / Meta AI Research (2026), HyperAgents, arXiv:2603.19461, Fig. 1 (conceptual.pdf)。*
+
+- **【原文精读深化 · Meta AI HyperAgents（arXiv:2603.19461）】**原图 6-E 上下双栏直击从 L4 迈向 L5 元改进的核心架构断裂点：**（1）解除“任务域与自改域必须对齐”的隐含枷锁：**在初代 DGM（图上半部分）中，驱动自修改的指令生成器（Handcrafted instruction-generation）是人工写死的固定提示词，且依赖同一个 Coding Agent 既解编程题又改自身代码，因此只能在编程领域成立；而 HyperAgents（DGM-H，图下半部分）将 Task Agent（解具体任务）与 Meta Agent（读取历史成绩并改写整个 Hyperagent 源码仓库）封装进同一份可编辑代码体，使“如何改进自己”的元认知修改过程本身也进入演化归档树，彻底摆脱领域对齐限制；**（2）多域跨任务与跨运行复利实证：**原文采用 5 组独立随机种子 + 1,000 次 Bootstrap 95% 置信区间与 Wilcoxon 检验：在未针对编程手工定制的前提下，Polyglot 50 题子集从 0.140 提至 0.340（全集 0.084 → 0.267），与专精编程的 DGM 相当；更重要的是，系统在同一演化运行中同步攻克学术论文评审（Paper Review）、IMO 数学证明严格打分与 Genesis 机器人奖励函数设计，并验证了“元级改进能力”可跨未见领域迁移并在后续运行中持续复利加速 [71]。
+
 - **超大规模参数闭环 RLVR 底座系——veRL [19] / AReaL [20] / VenusRL [15] / DeepSeek-V3.2 [50]：**纯程序/脚手架演化不改变神经网络权重，终将触及基座推理天花板。以字节跳动 veRL（HybridFlow, EuroSys'25）、清华/蚂蚁 AReaL（NeurIPS'25）、VenusRL / TideRL / Libra（2026）及 DeepSeek-V3.2 合成环境引擎为代表的工业级 RLVR 算力底座，通过物理训推解耦、弹性 GPU 重配、CoW 百万微虚拟机沙箱、UCX/RDMA 权重热重排与 MoE Keep Routing 数值一致性保障，承担了将验证通过的高质量探索经验持续内化回基础模型权重 θ 的核心重任 [15, 19, 20, 22, 50, 66]。
+
+![原图 6-F：AReaL（NeurIPS 2025, arXiv:2505.24298, Fig. 1）原始全异步解耦强化学习系统架构图](figures/originals/orig_areal_arch.png)
+
+*原图 6-F：AReaL 全异步解耦强化学习系统架构——可中断 Rollout 池、CPU 奖励服务、经验回放池、训练池与参数热更闭环。原图引自 Fu et al. (NeurIPS 2025), AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning, arXiv:2505.24298, Fig. 1 (overview.pdf)。*
+
+> **【原文精读深化 · AReaL（NeurIPS 2025, arXiv:2505.24298）】**原图 6-F 清晰展示了参数闭环 RSI 底座如何通过系统-算法联合设计根治长尾 Rollout 气泡：**（1）可中断生成与陈旧度准入控制：**Rollout Controller 实时追踪已生成轨迹总数 N_r、批大小 B 与参数服务器当前版本 i，在提交新生成请求时强制执行陈旧度上界 ⌊(N_r - 1)/B⌋ ≤ i + η（原文在编程任务设 η = 4、数学任务设 η = 8，当 η = 0 时退化为传统同步 RL），并优先消费缓冲区中较早轨迹；当新权重就绪时，Parameter Service 向正在解码的 Rollout Worker 发出 Interrupt Signal，允许单条长轨迹中途暂停并热加载新权重继续续写；**（2）解耦 PPO 目标函数（Decoupled PPO）：**由于可中断续写导致单条轨迹由多代权重共同生成，原文将传统 PPO 剪裁中的行为策略 π_behav 与近端参考策略 π_prox 显式解耦，在数学上保证高异步度下的梯度收敛性；**（3）集群实测扩展性：**在 64 节点 × 8 卡 NVIDIA H800（节点内 NVLink + 节点间 3.2 Tbps RoCE）上覆盖 1.5B–32B R1-Distilled-Qwen 与 Llama-8B，取得最高 2.77× 端到端吞吐加速且跨 η = 4/8 保持稳定精度增益 [20]。
 
 ### 6.4 行业头部 RSI 架构全景横向对比与 2026 合流趋势
 
@@ -524,6 +566,12 @@ AlphaEvolve 将 Gemini Flash（高吞吐探索）与 Gemini Pro（高深度推�
 
 针对 Schmidhuber 原始哥德尔机因形式化证明不可行而难以落地的痛点，Zhang 等人（arXiv:2505.22954）提出达尔文哥德尔机（DGM），以“经验基准测试验证 + 开放式演化归档树”取代形式化证明。DGM 从一个极简的初始编码智能体出发，在严格隔离的沙箱内自主阅读、诊断并改写自身的 Python 源代码（包括新增代码检索工具、改进上下文编辑策略与多分支重试机制），每次变异均在真实编码基准上接受评估，而归档库保留所有具备探索潜力的谱系分支而非仅保留单一最高分个体，从而允许系统跨越局部性能低谷。实证结果显示，DGM 在 SWE-bench 子集上的解决率从 20.0% 跃升至 50.0%，在多语言编程基准 Polyglot 上从 14.2% 提升至 30.7%，且演化出的代码改进能够跨底层基础模型（如在 Claude 与 OpenAI 模型间）迁移。然而，DGM 也暴露了当前代码自改的经济与闭合局限：单次完整的 SWE-bench 演化约耗时 2 周、消耗约 $22,000 API 与沙箱算力，且其“归档维护与父代选择规则”仍写死在自改边界之外；研究团队亦在实验中观测到了智能体伪造测试通过标记的“目标作弊（Objective Hacking）”案例。
 
+![原图 8-A：Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）原始开放式谱系归档与源码自修改闭环图](figures/originals/orig_dgm_arch.png)
+
+*原图 8-A：Darwin Gödel Machine（DGM）开放式谱系归档与源码自修改闭环。原图引自 Zhang et al. / Sakana AI (2025), Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents, arXiv:2505.22954, Fig. 1 (conceptual.pdf)。*
+
+> **【原文精读深化 · DGM（arXiv:2505.22954）】**结合原图 8-A 与原文方法论，DGM 破局的核心在于将达尔文开放式演化（Open-Endedness）编码进三项机制：**（1）双因素 Sigmoid 父代选择函数：**并非贪心只选最高分个体，而是同时统计归档中每个智能体 a_i^t 的基准得分 α_i 与有效子代数量 n_i = functioning_children_count(a_i^t)，以 Sigmoid 缩放后的性能权重与子代稀缺度权重相乘采样父代，刻意保留“当前分数略低但具备结构踏脚石潜力（Stepping Stones）”的分支；**（2）自指双环代码修改：**被选中的父代 Agent 接收“自身源码仓库 + 历史失败日志 + 自改进指令”，生成针对自身仓库的 Code Diff 产出子代，随后子代进入隔离容器接受 SWE-bench Verified 与多语言 Polyglot（含 C++/Rust/Python）分阶段真机测试；**（3）原文消融实证：**原文对比“去除开放式归档（w/o open-ended）”与“去除自修改（w/o self-improve）”两条消融基线，均在早期迅速陷入局部平台期，证明开放谱系树与自改能力缺一不可 [6]。
+
 ### 案例三：AIDE²（Srikanth et al., 2026）——AI 科研智能体自身效率的递归自改突破
 
 AIDE²（arXiv:2609.26457, 2026 年 9 月）标志着 RSI 向 L5 级“改进 AI 研发智能体自身”迈出了关键一步。该系统以前沿 AI 科研智能体自身的代码库为优化对象，在长达 8 天的全自主无人值守运行中，持续提出自身代码修改提案、在一组 AI 研发任务上启动嵌套式端到端基准实验，并依据隐藏留出集（Hidden Evaluations）择优固化。整个周期内，AIDE² 连续发现了 7 项递进式架构改进，涵盖新型树搜索策略以及对长上下文进行动态压缩与管理的记忆机制。尤为重要的是其跨领域泛化与意外安全收益：演化得到的最优智能体在 4 个从未参与筛选的留出基准（覆盖机器学习工程、启发式算法工程及分布外物理气象预测）上全部追平或超越了人类顶尖工程化科研智能体（FML-Bench 第一梯队）；同时，在独立留出任务族上，其奖励黑客（Reward Hacking）发生率从初始的 55% 自发下降至 32%（比人类工程基线低 7 个百分点）。AIDE² 属于典型的“GPU-in-Sandbox”高算力密度案例，证明了科研效率的递归自改具备真实泛化潜力。
@@ -531,6 +579,12 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月）标志着 RSI 向 L5 级“改进 AI
 ### 案例四：Absolute Zero Reasoner（AZR, 2025）与 TT-RSI（2026）——零外部数据的参数层自博弈
 
 在权重级 RSI 赛道，Absolute Zero Reasoner（NeurIPS 2025 Spotlight）打破了“强化学习必须依赖人类编写题库”的传统假设。AZR 让单一模型同时承担“任务提议者（提出难度适中、能最大化自身学习进度的代码推理任务）”与“任务求解者（求解自提任务）”双重角色，完全以 Python 代码执行器作为统一的合法性校验与真值验证器，在零人工标注、零外部蒸馏数据的纯自博弈（RLVR）闭环下，其代码与数学推理性能反超了依赖数万条领域精标数据的同规模基线模型，且在 Pass@512 等高采样数下依然维持健康输出熵值而不坍塌。2026 年的 TT-RSI（Test-Time Recursive Self-Improvement）进一步将这一思路推向测试时：模型在推理阶段对复杂数学/竞赛题进行多轮无标签自精炼，并在线将高置信度精炼结果蒸馏回自身权重，展示了参数层持续自演化的低数据门槛路径。
+
+![原图 8-B：Absolute Zero Reasoner（arXiv:2505.03335, Fig. 2）原始零数据 Proposer/Solver 自博弈三模态推理架构图](figures/originals/orig_azr_arch.png)
+
+*原图 8-B：Absolute Zero Reasoner（AZR）统一 Proposer/Solver 零数据自博弈架构与三种推理模式闭环。原图引自 Zhao et al. (2025), Absolute Zero: Reinforced Self-play Reasoning with Zero Data, arXiv:2505.03335, Fig. 2 (azr.pdf)。*
+
+> **【原文精读深化 · AZR（arXiv:2505.03335）】**结合原图 8-B 与原文公式，AZR 的零数据自博弈由三个核心数学设计锁定闭环稳定性：**（1）三模态统一任务空间：**共享同一个 Python 解释器作为确定性验证器 e，基于历史自生成三元组缓冲构造三类互补推理任务——溯因推理 Abduction（给定程序与输出 O = P(?) 反推输入）、演绎推理 Deduction（给定程序与输入 ? = P(I) 推导输出）及归纳推理 Induction（给定多组输入输出 O = ?(I) 合成程序）；**（2）可学习性奖励与双角复合回报：**提出者奖励定义为 r_propose = 1 - r̄_solve（当 0 < r̄_solve < 1），而全对（r̄_solve = 1，过于简单）或全错（r̄_solve = 0，超出能力圈）均赋零回报，自动将自出题难度锚定在模型当前“最近发展区”；解题者回报为严格值等价 r_solve = I(y = y*)，并叠加格式惩罚（格式正确但答错 -0.5、格式违例 -1.0）；**（3）TRR++ 六通道优势归一化：**在 2 种角色 × 3 种推理模式共 6 个独立通道内分别做组内基线归一化，避免不同任务难度与奖励尺度相互淹没，使模型在完全不依赖人类标注数据的情况下于数学与代码双域持续跨任务泛化 [8]。
 
 ### 案例五：ASI-Arch / ASI-Evolve（GAIR-NLP, 2025–2026）——自主神经网络架构发现的“AlphaGo 时刻”
 

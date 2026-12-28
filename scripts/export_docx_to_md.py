@@ -15,6 +15,7 @@ NS = {
 
 FIGURES_IN_ORDER = [
     ("图 0：真实生产级 RSI 框架全景解剖——Meta KernelEvolve（ISCA 2026）软件架构、六步计算流与算子加速实证", "figures/fig0_kernelevolve_anatomy.png"),
+    ("原图 0-A：Meta KernelEvolve（ISCA 2026, arXiv:2512.23236, Fig. 1）原始全栈系统架构图", "figures/originals/orig_kernelevolve_arch.png"),
     ("图 1：递归自我改进（RSI）双层嵌套闭环机制、验证信号强度层级与五级自主性演进图谱", "figures/fig1_rsi_architecture.png"),
     ("图 2：Coding Agent 与 RSI 计算系统架构对比", "figures/fig2_system_comparison.png"),
     ("图 3：Coding Agent 与 RSI 的六维计算系统负载画像对比及主流超节点架构能力映射", "figures/fig3_supernode_profile.png"),
@@ -23,6 +24,14 @@ FIGURES_IN_ORDER = [
     ("图 6：GPU MoE + KV Cache 混合流量调度系统研发对比：Hermes 交互式 Agent vs. RSI 改造架构", "figures/fig6_hermes_vs_rsi_moe_kv.png"),
     ("图 7：传统强化学习后训练（RLHF / 静态 RLVR）vs. 递归自我改进（RSI）——范式与系统压力代差", "figures/fig7_rl_posttrain_vs_rsi.png"),
     ("图 8：ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱", "figures/fig8_flagship_rsi_architectures.png"),
+    ("原图 6-A：Sakana AI ShinkaEvolve（ICLR 2026, arXiv:2509.19349, Fig. 1）原始六模块演化闭环与 Circle Packing 样本效率横评", "figures/originals/orig_shinkaevolve_arch.png"),
+    ("原图 6-B：Google DeepMind AlphaEvolve（arXiv:2506.13131, Fig. 2）原始系统架构与分布式控制循环伪代码", "figures/originals/orig_alphaevolve_arch.png"),
+    ("原图 6-C：UC Berkeley AdaEvolve（arXiv:2602.20133, Fig. 1）原始三层自适应控制器架构与演化曲线", "figures/originals/orig_adaevolve_arch.png"),
+    ("原图 6-D：UC Berkeley EvoX（arXiv:2602.23413, Fig. 1）原始双层元演化搜索策略架构图", "figures/originals/orig_evox_arch.png"),
+    ("原图 6-E：Meta AI HyperAgents（arXiv:2603.19461, Fig. 1）DGM vs. DGM-HyperAgents 元认知自修改架构对比原图", "figures/originals/orig_hyperagents_arch.png"),
+    ("原图 6-F：AReaL（NeurIPS 2025, arXiv:2505.24298, Fig. 1）原始全异步解耦强化学习系统架构图", "figures/originals/orig_areal_arch.png"),
+    ("原图 8-A：Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）原始开放式谱系归档与源码自修改闭环图", "figures/originals/orig_dgm_arch.png"),
+    ("原图 8-B：Absolute Zero Reasoner（arXiv:2505.03335, Fig. 2）原始零数据 Proposer/Solver 自博弈三模态推理架构图", "figures/originals/orig_azr_arch.png"),
 ]
 
 
@@ -110,8 +119,8 @@ def _para_to_md(p_el, rels: dict[str, str], fig_counter: list[int]) -> str:
     if style_val == "Heading4":
         return f"#### {clean_heading}"
 
-    # Captions
-    if re.match(r"^图\s*\d+：", clean_heading):
+    # Captions (both synthesis 图 N： and original paper 原图 X-Y：)
+    if re.match(r"^(?:原图\s*[0-9A-Za-z-]+|图\s*\d+)：", clean_heading):
         return f"*{clean_heading}*"
 
     if is_bullet:

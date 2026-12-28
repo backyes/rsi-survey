@@ -4,17 +4,17 @@
 
 [![Survey Version](https://img.shields.io/badge/Survey-2026%20Full%20Edition-1E2761)](#)
 [![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%2010%20Chapters%20%2B%20Appendices%20A%20%26%20B-0F5B78)](survey/RSI_Academic_Survey_2026.md)
-[![Figures & Tables](https://img.shields.io/badge/Visuals-9%20HD%20Figures%20%7C%2016%20Tables-137333)](#核心架构图谱一览)
+[![Figures & Tables](https://img.shields.io/badge/Visuals-18%20HD%20Figures%20(9%20Synthesis%20%2B%209%20arXiv%20Originals)%20%7C%2016%20Tables-137333)](#核心架构图谱一览)
 [![References](https://img.shields.io/badge/References-71%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（9.4 万余字、开篇第 0 章真实生产框架解剖 + 10 大主章 + 附录 A 全景论据溯源总表 + 附录 B 十二轮研究对话与核心基础观点演进纪要 + 71 篇多源可点击文献 + 9 张 2× 高清架构图 + 16 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
+本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（10 万余字、开篇第 0 章真实生产框架解剖 + 10 大主章 + 附录 A 全景论据溯源总表 + 附录 B 十二轮研究对话与核心基础观点演进纪要 + 71 篇多源可点击文献 + **18 张高清图（9 张综合体系结构图 + 9 张从 arXiv LaTeX 源码无损提取并逐图复核的论文原始架构图）** + 16 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
 
 ---
 
 ## 核心内容亮点
 
-0. **开篇真实工业标本解剖（第 0 章）**：以发表于 **ACM/IEEE ISCA 2026** 的 Meta 生产级算子演化框架 **KernelEvolve**（`arXiv:2512.23236`）为开篇导览，完整拆解其四大软件子系统（图搜索状态机、Context Memory / Deep Search 双子智能体、动态提示合成与通用算子、FaaS 解耦硬件解释器）、端到端六步计算流，以及在 NVIDIA H100（Convolutional-Transformer 融合算子 `0.34243 ms → 0.14864 ms`，提速 `2.30× / 1.62×`）、Andromeda 推理（吞吐 `>+60%`）与自研芯片 MTIA（`2.94×–9.25×`）上的真实生产实证。
+0. **开篇真实工业标本解剖（第 0 章）**：以发表于 **ACM/IEEE ISCA 2026** 的 Meta 生产级算子演化框架 **KernelEvolve**（`arXiv:2512.23236`）为开篇导览，直连 arXiv 源码嵌入作者原始全栈架构图（原图 0-A）并拆解四大软件子系统、Metadata/Object 存储契约、`TLX` 分层硬件知识库、端到端六步计算流及在 H100/Andromeda/MTIA 上的真实生产实证。
 1. **形式化定义与五级自主性演进阶梯（第 1–2 章）**：给出五元组状态模型 `S(t) = (θ(t), H(t), M(t), V(t), U(t))`，严格区分有界自精炼、自演化、最小 RSI 与真正元改进（Meta-RSI），系统梳理参数层零数据自博弈 RLVR、Harness 自指重写、AI-for-AI 架构发现、五层验证信号强度及 Agent-环境协同演化。
 2. **RSI vs. 传统 AI Agent & 传统 RL 后训练双轴深层辨析（第 3 章、第 5 章）**：
    - 剖析 RSI 与传统 AI Agent / Coding Agent 的七维本质代差；
@@ -23,10 +23,10 @@
    - 对比 Coding Agent、传统大模型训练/推理与 RSI 三代计算范式，系统梳理 2024–2026 年六大顶会计算系统前沿研究方向；
    - 补足 **18×–36× Scale-Up/Scale-Out 带宽剪刀差、MoE 跨池权重同步耗时下界与静态 NCCL 容错失效** 的定量推演，交叉引用 NVIDIA Vera Rubin / GB200 NVL72、华为 CloudMatrix 384 / Atlas 950 SuperPoD、SemiAnalysis、Epoch AI、SGLang GitHub #33522 与 NVIDIA Dynamo 线上 Known Issues；
    - 以 **ShinkaEvolve / AlphaEvolve 优化分布式 MoE 推理系统**（第 4.8 节）和 **GPU MoE + KV Cache 混合流量调度（Hermes 交互式 Agent vs. RSI 改造）**（第 4.9 节）做端到端生产级解剖，并在第 4.10 节直面“RSI 是软件架构框架化创新还是范式跃迁”的三重分水岭思辨。
-4. **ShinkaEvolve（ICLR 2026）深度解剖与行业头部 RSI 架构全景解读（独立第 6 章）**：
-   - 深度拆解 Sakana AI 开源框架 **ShinkaEvolve**（`arXiv:2509.19349`）的四大高样本效率机制（探索-利用自适应父代采样、代码 Embedding + LLM 新颖性拒绝采样、Bandit LLM 集成路由、三层在线 Meta-Scratchpad）及其在 MoE 负载均衡损失（30 代超越 DeepSeek Global LBL、泛化至 5× 模型）、Circle Packing（150 样本刷 SOTA）、AIME 推理脚手架与 ALE-Bench 上的实证；
-   - 按“演化程序/算子发现系 × 自指元智能体系 × 参数闭环 RLVR 引擎系”三大流派横向解读 **Google DeepMind AlphaEvolve、OpenEvolve、UC Berkeley AdaEvolve & EvoX（SkyDiscover）、Meta KernelEvolve & ModelBlaster、Meta AI HyperAgents & DGM、veRL / AReaL / VenusRL / DeepSeek-V3.2** 八大头部架构（表 4B、图 8）。
-5. **应用生态、六大里程碑案例与双附录体系（第 7–10 章 + 附录 A & B）**：深度解剖 AlphaEvolve、DGM、AIDE²、AZR/TT-RSI、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **附录 A（12 项核心观点—分析逻辑—71 篇多源实证论据全景溯源总表）** 与 **附录 B（十二轮研究对话脉络与核心基础观点演进纪要，表 7）**，完整沉淀全篇思考路径。
+4. **ShinkaEvolve（ICLR 2026）与行业头部 RSI 架构原文精读专章（独立第 6 章）**：
+   - 逐篇精读 arXiv LaTeX 原文并无损提取嵌入 **6 张官方原始架构图（原图 6-A 至 6-F）**，提炼 `ShinkaEvolve` MoE 奖励与三轴消融、`AlphaEvolve` 五维消融、`AdaEvolve` AdaGrad 风格统一信号公式、`EvoX` 难度加权策略目标公式、`HyperAgents` 元认知自修改与 5 种子 Bootstrap 实证，以及 `AReaL` 陈旧度上界与 Decoupled PPO 目标；
+   - 按“演化程序/算子发现系 × 自指元智能体系 × 参数闭环 RLVR 引擎系”三大流派横向横评八大头部架构（表 4B、图 8）。
+5. **应用生态、六大里程碑案例与双附录体系（第 7–10 章 + 附录 A & B）**：深度解剖 AlphaEvolve、DGM（附原图 8-A 与双因素 Sigmoid 选择公式）、AIDE²、AZR（附原图 8-B 与 TRR++ 零数据自博弈公式）、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **附录 A（12 项核心观点—71 篇多源实证论据溯源总表）** 与 **附录 B（十二轮研究对话脉络与核心基础观点演进纪要，表 7）**。
 
 ---
 
@@ -39,18 +39,21 @@ rsi-survey/
 ├── survey/
 │   ├── RSI_Academic_Survey_2026.md            # 完整精校 Markdown 学术综述（可直接在线阅读）
 │   ├── 14_RSI_Academic_Survey_2026.docx       # Word 成品版（与 Google Doc 同步）
-│   └── figures/                               # 全部 9 张 2× 高清 PNG 架构与范式对比图
-│       ├── fig0_kernelevolve_anatomy.png
-│       ├── fig1_rsi_architecture.png
-│       ├── fig2_system_comparison.png
-│       ├── fig3_supernode_profile.png
-│       ├── fig4_paradigm_shift.png
-│       ├── fig5_shinkaevolve_inference_rsi.png
-│       ├── fig6_hermes_vs_rsi_moe_kv.png
-│       ├── fig7_rl_posttrain_vs_rsi.png
-│       └── fig8_flagship_rsi_architectures.png
+│   └── figures/                               # 18 张高清图（9 张综合图 + 9 张 arXiv 论文原图）
+│       ├── fig0_kernelevolve_anatomy.png ... fig8_flagship_rsi_architectures.png
+│       └── originals/                         # 从 arXiv /e-print/ LaTeX 源码无损提取的 9 张论文原图
+│           ├── orig_kernelevolve_arch.png     # Meta KernelEvolve (ISCA'26, arXiv:2512.23236)
+│           ├── orig_shinkaevolve_arch.png     # Sakana AI ShinkaEvolve (ICLR'26, arXiv:2509.19349)
+│           ├── orig_alphaevolve_arch.png      # Google DeepMind AlphaEvolve (arXiv:2506.13131)
+│           ├── orig_adaevolve_arch.png        # UC Berkeley AdaEvolve (arXiv:2602.20133)
+│           ├── orig_evox_arch.png             # UC Berkeley EvoX (arXiv:2602.23413)
+│           ├── orig_hyperagents_arch.png      # Meta AI HyperAgents (arXiv:2603.19461)
+│           ├── orig_areal_arch.png            # AReaL (NeurIPS'25, arXiv:2505.24298)
+│           ├── orig_dgm_arch.png              # Sakana AI DGM (arXiv:2505.22954)
+│           └── orig_azr_arch.png              # Absolute Zero Reasoner (arXiv:2505.03335)
 ├── scripts/
-│   ├── figures/                               # 全部 9 张图表的 Playwright 可复现渲染源码
+│   ├── figures/                               # 9 张自绘综合图的 Playwright 可复现渲染源码
+│   ├── extract_original_paper_figures.py      # 从 arXiv /e-print/ 无损提取 9 张论文原图的可复现脚本
 │   └── export_docx_to_md.py                   # DOCX → GitHub Flavored Markdown 导出工具
 └── prototype/
     └── moe_kv_rsi_scheduler/                  # 第 4.9 节：GPU MoE+KV 并发安全 RSI 五面架构原型
@@ -67,6 +70,7 @@ rsi-survey/
 
 ## 核心架构图谱一览
 
+### 一、跨框架综合体系结构与范式对比图（9 张）
 - **图 0**：[开篇实战解剖：Meta KernelEvolve（ISCA 2026）软件架构、六步计算流与 H100/MTIA 真实算子加速](survey/figures/fig0_kernelevolve_anatomy.png)
 - **图 1**：[RSI 双层嵌套闭环机制、验证信号强度层级与五级自主性演进图谱](survey/figures/fig1_rsi_architecture.png)
 - **图 2**：[Coding Agent（推理解耦+轻量沙箱型）vs. RSI（四池异构闭环+超节点强耦合型）架构对比](survey/figures/fig2_system_comparison.png)
@@ -76,6 +80,17 @@ rsi-survey/
 - **图 6**：[GPU MoE + KV Cache 混合流量调度系统：Hermes 交互式 Agent vs. 红蓝对抗 RSI 改造架构](survey/figures/fig6_hermes_vs_rsi_moe_kv.png)
 - **图 7**：[传统强化学习后训练（RLHF / 静态 RLVR）vs. 递归自我改进（RSI）范式与系统压力代差](survey/figures/fig7_rl_posttrain_vs_rsi.png)
 - **图 8**：[ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱](survey/figures/fig8_flagship_rsi_architectures.png)
+
+### 二、arXiv 原文无损提取的官方核心架构原图（9 张）
+- **原图 0-A**：[Meta KernelEvolve（ISCA 2026, arXiv:2512.23236, Fig. 1）](survey/figures/originals/orig_kernelevolve_arch.png)
+- **原图 6-A**：[Sakana AI ShinkaEvolve（ICLR 2026, arXiv:2509.19349, Fig. 1）](survey/figures/originals/orig_shinkaevolve_arch.png)
+- **原图 6-B**：[Google DeepMind AlphaEvolve（arXiv:2506.13131, Fig. 2）](survey/figures/originals/orig_alphaevolve_arch.png)
+- **原图 6-C**：[UC Berkeley AdaEvolve（arXiv:2602.20133, Fig. 1）](survey/figures/originals/orig_adaevolve_arch.png)
+- **原图 6-D**：[UC Berkeley EvoX（arXiv:2602.23413, Fig. 1）](survey/figures/originals/orig_evox_arch.png)
+- **原图 6-E**：[Meta AI HyperAgents（arXiv:2603.19461, Fig. 1）](survey/figures/originals/orig_hyperagents_arch.png)
+- **原图 6-F**：[AReaL（NeurIPS 2025, arXiv:2505.24298, Fig. 1）](survey/figures/originals/orig_areal_arch.png)
+- **原图 8-A**：[Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）](survey/figures/originals/orig_dgm_arch.png)
+- **原图 8-B**：[Absolute Zero Reasoner（arXiv:2505.03335, Fig. 2）](survey/figures/originals/orig_azr_arch.png)
 
 ![图 8：ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱](survey/figures/fig8_flagship_rsi_architectures.png)
 
@@ -99,11 +114,12 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## 重新渲染高清图表（可选）
+## 重新渲染与提取高清图表（可选）
 
-如需修改并重新生成 `survey/figures/` 中的 9 张高清配图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）：
+如需重新生成 9 张综合架构图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）或从 arXiv `/e-print/` 重新无损提取 9 张官方论文原图（需 `pymupdf` + `Pillow`）：
 
 ```bash
+# 1. 重新渲染 9 张综合体系结构图
 python3 scripts/figures/render_fig0.py
 python3 scripts/figures/render_figures.py
 python3 scripts/figures/render_fig4.py
@@ -111,6 +127,9 @@ python3 scripts/figures/render_fig5.py
 python3 scripts/figures/render_fig6.py
 python3 scripts/figures/render_fig7.py
 python3 scripts/figures/render_fig8.py
+
+# 2. 从 arXiv LaTeX 源码无损提取 9 篇核心论文原始架构图
+python3 scripts/extract_original_paper_figures.py
 ```
 
 ---

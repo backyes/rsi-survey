@@ -26,7 +26,7 @@ from pptx.util import Inches, Pt
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIG_DIR = ROOT / "survey" / "figures"
 ORIG_DIR = FIG_DIR / "originals"
-OUT_PPTX = ROOT / "slides" / "RSI_Academic_Survey_2026_DeepDive.pptx"
+OUT_PPTX = ROOT / "slides" / "14_RSI_Academic_Survey_2026_DeepDive.pptx"
 
 FONT_MAIN = "Noto Sans CJK SC"
 FONT_MONO = "Noto Sans Mono CJK SC"

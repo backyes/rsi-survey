@@ -52,7 +52,7 @@ rsi-survey/
 │           ├── orig_dgm_arch.png              # Sakana AI DGM (arXiv:2505.22954)
 │           └── orig_azr_arch.png              # Absolute Zero Reasoner (arXiv:2505.03335)
 ├── slides/
-│   └── RSI_Academic_Survey_2026_DeepDive.pptx # 18 页深水区主题演示文稿（含演讲备注与 9 篇 arXiv 原图）
+│   └── 14_RSI_Academic_Survey_2026_DeepDive.pptx # 18 页深水区主题演示文稿（含演讲备注与 9 篇 arXiv 原图）
 ├── scripts/
 │   ├── figures/                               # 9 张自绘综合图的 Playwright 可复现渲染源码
 │   ├── extract_original_paper_figures.py      # 从 arXiv /e-print/ 无损提取 9 张论文原图的可复现脚本

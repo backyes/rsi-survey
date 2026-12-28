@@ -22,6 +22,7 @@ FIGURES_IN_ORDER = [
     ("图 5：基于 ShinkaEvolve / AlphaEvolve 优化分布式 MoE 推理系统的软件架构、三级漏斗数据流、四层存储栈及核心瓶颈视图", "figures/fig5_shinkaevolve_inference_rsi.png"),
     ("图 6：GPU MoE + KV Cache 混合流量调度系统研发对比：Hermes 交互式 Agent vs. RSI 改造架构", "figures/fig6_hermes_vs_rsi_moe_kv.png"),
     ("图 7：传统强化学习后训练（RLHF / 静态 RLVR）vs. 递归自我改进（RSI）——范式与系统压力代差", "figures/fig7_rl_posttrain_vs_rsi.png"),
+    ("图 8：ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱", "figures/fig8_flagship_rsi_architectures.png"),
 ]
 
 

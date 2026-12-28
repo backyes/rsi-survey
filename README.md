@@ -3,12 +3,12 @@
 > **Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Academic Survey on Core Mechanisms, Computing Infrastructure, RL Post-Training Divergence, Multi-Source Evidence Ledger, and a Concurrency-Safe GPU Traffic Scheduling Prototype**
 
 [![Survey Version](https://img.shields.io/badge/Survey-2026%20Full%20Edition-1E2761)](#)
-[![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%209%20Chapters%20%2B%20Evidence%20Ledger-0F5B78)](survey/RSI_Academic_Survey_2026.md)
-[![Figures & Tables](https://img.shields.io/badge/Visuals-8%20HD%20Figures%20%7C%2014%20Tables-137333)](#核心架构图谱一览)
-[![References](https://img.shields.io/badge/References-66%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
+[![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%2010%20Chapters%20%2B%20Evidence%20Ledger-0F5B78)](survey/RSI_Academic_Survey_2026.md)
+[![Figures & Tables](https://img.shields.io/badge/Visuals-9%20HD%20Figures%20%7C%2015%20Tables-137333)](#核心架构图谱一览)
+[![References](https://img.shields.io/badge/References-71%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（7.7 万余字、开篇第 0 章真实生产框架解剖 + 9 大主章 + 12 项核心观点全景论据溯源总表 + 66 篇多源可点击文献 + 8 张 2× 高清架构图 + 14 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
+本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（8.5 万余字、开篇第 0 章真实生产框架解剖 + 10 大主章 + 12 项核心观点全景论据溯源总表 + 71 篇多源可点击文献 + 9 张 2× 高清架构图 + 15 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
 
 ---
 
@@ -23,7 +23,10 @@
    - 对比 Coding Agent、传统大模型训练/推理与 RSI 三代计算范式，系统梳理 2024–2026 年六大顶会计算系统前沿研究方向；
    - 补足 **18×–36× Scale-Up/Scale-Out 带宽剪刀差、MoE 跨池权重同步耗时下界与静态 NCCL 容错失效** 的定量推演，交叉引用 NVIDIA Vera Rubin / GB200 NVL72、华为 CloudMatrix 384 / Atlas 950 SuperPoD、SemiAnalysis、Epoch AI、SGLang GitHub #33522 与 NVIDIA Dynamo 线上 Known Issues；
    - 以 **ShinkaEvolve / AlphaEvolve 优化分布式 MoE 推理系统**（第 4.8 节）和 **GPU MoE + KV Cache 混合流量调度（Hermes 交互式 Agent vs. RSI 改造）**（第 4.9 节）做端到端生产级解剖，并在第 4.10 节直面“RSI 是软件架构框架化创新还是范式跃迁”的三重分水岭思辨。
-4. **应用生态、六大里程碑案例与全景论据溯源总表（第 6–9 章 + 附录）**：深度解剖 AlphaEvolve、DGM、AIDE²、AZR/TT-RSI、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **《全文核心观点—分析逻辑—实证论据全景溯源总表》**，确保全部 12 项核心论断均可追溯至 66 篇一手论文、硬件官方发布、分析机构报告、开源社区实测与前沿学者论述。
+4. **ShinkaEvolve（ICLR 2026）深度解剖与行业头部 RSI 架构全景解读（独立第 6 章）**：
+   - 深度拆解 Sakana AI 开源框架 **ShinkaEvolve**（`arXiv:2509.19349`）的四大高样本效率机制（探索-利用自适应父代采样、代码 Embedding + LLM 新颖性拒绝采样、Bandit LLM 集成路由、三层在线 Meta-Scratchpad）及其在 MoE 负载均衡损失（30 代超越 DeepSeek Global LBL、泛化至 5× 模型）、Circle Packing（150 样本刷 SOTA）、AIME 推理脚手架与 ALE-Bench 上的实证；
+   - 按“演化程序/算子发现系 × 自指元智能体系 × 参数闭环 RLVR 引擎系”三大流派横向解读 **Google DeepMind AlphaEvolve、OpenEvolve、UC Berkeley AdaEvolve & EvoX（SkyDiscover）、Meta KernelEvolve & ModelBlaster、Meta AI HyperAgents & DGM、veRL / AReaL / VenusRL / DeepSeek-V3.2** 八大头部架构（表 4B、图 8）。
+5. **应用生态、六大里程碑案例与全景论据溯源总表（第 7–10 章 + 附录）**：深度解剖 AlphaEvolve、DGM、AIDE²、AZR/TT-RSI、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **《全文核心观点—分析逻辑—实证论据全景溯源总表》**，确保全部 12 项核心论断均可追溯至 71 篇一手论文、硬件官方发布、分析机构报告、开源社区实测与前沿学者论述。
 
 ---
 
@@ -36,7 +39,7 @@ rsi-survey/
 ├── survey/
 │   ├── RSI_Academic_Survey_2026.md            # 完整精校 Markdown 学术综述（可直接在线阅读）
 │   ├── 14_RSI_Academic_Survey_2026.docx       # Word 成品版（与 Google Doc 同步）
-│   └── figures/                               # 全部 8 张 2× 高清 PNG 架构与范式对比图
+│   └── figures/                               # 全部 9 张 2× 高清 PNG 架构与范式对比图
 │       ├── fig0_kernelevolve_anatomy.png
 │       ├── fig1_rsi_architecture.png
 │       ├── fig2_system_comparison.png
@@ -44,9 +47,10 @@ rsi-survey/
 │       ├── fig4_paradigm_shift.png
 │       ├── fig5_shinkaevolve_inference_rsi.png
 │       ├── fig6_hermes_vs_rsi_moe_kv.png
-│       └── fig7_rl_posttrain_vs_rsi.png
+│       ├── fig7_rl_posttrain_vs_rsi.png
+│       └── fig8_flagship_rsi_architectures.png
 ├── scripts/
-│   ├── figures/                               # 全部 8 张图表的 Playwright 可复现渲染源码
+│   ├── figures/                               # 全部 9 张图表的 Playwright 可复现渲染源码
 │   └── export_docx_to_md.py                   # DOCX → GitHub Flavored Markdown 导出工具
 └── prototype/
     └── moe_kv_rsi_scheduler/                  # 第 4.9 节：GPU MoE+KV 并发安全 RSI 五面架构原型
@@ -71,8 +75,9 @@ rsi-survey/
 - **图 5**：[ShinkaEvolve / AlphaEvolve 优化分布式 MoE 推理系统的全栈架构、三级漏斗与四层存储栈](survey/figures/fig5_shinkaevolve_inference_rsi.png)
 - **图 6**：[GPU MoE + KV Cache 混合流量调度系统：Hermes 交互式 Agent vs. 红蓝对抗 RSI 改造架构](survey/figures/fig6_hermes_vs_rsi_moe_kv.png)
 - **图 7**：[传统强化学习后训练（RLHF / 静态 RLVR）vs. 递归自我改进（RSI）范式与系统压力代差](survey/figures/fig7_rl_posttrain_vs_rsi.png)
+- **图 8**：[ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱](survey/figures/fig8_flagship_rsi_architectures.png)
 
-![图 0：Meta KernelEvolve（ISCA 2026）软件架构、六步闭环计算流与算子加速实证](survey/figures/fig0_kernelevolve_anatomy.png)
+![图 8：ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱](survey/figures/fig8_flagship_rsi_architectures.png)
 
 ---
 
@@ -96,7 +101,7 @@ python3 -m unittest discover -s tests -v
 
 ## 重新渲染高清图表（可选）
 
-如需修改并重新生成 `survey/figures/` 中的 8 张高清配图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）：
+如需修改并重新生成 `survey/figures/` 中的 9 张高清配图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）：
 
 ```bash
 python3 scripts/figures/render_fig0.py
@@ -105,6 +110,7 @@ python3 scripts/figures/render_fig4.py
 python3 scripts/figures/render_fig5.py
 python3 scripts/figures/render_fig6.py
 python3 scripts/figures/render_fig7.py
+python3 scripts/figures/render_fig8.py
 ```
 
 ---

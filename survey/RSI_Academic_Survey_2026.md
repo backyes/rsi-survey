@@ -4,9 +4,68 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 > **报告类型：**学术综述（Academic Survey Paper）  •  **文献时间窗：**2023–2026（截至 2026 年 12 月）  •  **编制日期：**2026-12-28
 
-> **摘要（Abstract）：**随着大语言模型（LLM）预训练语料红利逐步触顶、单纯依靠人类工程微调与静态脚手架编排的研发回报趋于递减，递归自我改进（Recursive Self-Improvement, RSI）正从理论构想演进为 2025–2026 年人工智能与计算机系统交叉领域的最前沿核心范式。本综述严格遵循学术 Survey Paper 的方法论，系统梳理了 2024–2026 年间超过 1,200 篇相关前沿文献与代表性工程系统。首先，本文给出 RSI 的形式化定义与五级自主性演进阶梯，厘清有界自改进（Bounded Self-Refinement）、自演化（Self-Evolution）、最小递归自改进（Minimal RSI）与真正元改进（Genuine Meta-RSI）的理论边界；其次，构建覆盖参数层、脚手架/代码层、自动发现与架构演化、验证信号层级及环境协同演化的全栈关键技术分类体系；第三，从优化对象、状态继承、控制拓扑、验证范式与演化安全七大维度剖析 RSI 与传统 AI Agent 的本质差异；第四，从计算机体系结构与第一性原理定量推导视角深入解构 RSI 相比生产级 Coding Agent 及传统大模型训练/推理在超节点（Supernode）、AI 芯片、Scale-Up/Scale-Out 互联以及通用计算与 AI 计算耦合配比上的结构性差异，并结合生产级 MoE 推理优化与 GPU 并发调度场景剖析软件架构与算力系统重塑；第五，针对 RSI 与传统强化学习后训练（RLHF / 离线静态 RLVR）在执行流水线表象上的高度相似性，设立专章从任务分布、五元组状态继承、评估器共演化与四大系统压力放大效应揭示二者的范式代差；最后，全景呈现 RSI 应用生态与六大里程碑案例，凝练验证器瓶颈、模型坍塌与演化治理挑战，并在文末附上覆盖全文 12 项核心论断的“观点—分析逻辑—多源实证论据”全景溯源总表与 66 篇学术论文、硬件实测及社区工程文献索引。
+> **摘要（Abstract）：**随着大语言模型（LLM）预训练语料红利逐步触顶、单纯依靠人类工程微调与静态脚手架编排的研发回报趋于递减，递归自我改进（Recursive Self-Improvement, RSI）正从理论构想演进为 2025–2026 年人工智能与计算机系统交叉领域的最前沿核心范式。本综述严格遵循学术 Survey Paper 的方法论，系统梳理了 2024–2026 年间超过 1,200 篇相关前沿文献与代表性工程系统。开篇第 0 章首先以发表于 ISCA 2026 的 Meta 生产级算子演化框架 KernelEvolve 为真实标本，全景解剖主流 RSI 的软件架构、六步闭环计算流与 H100/MTIA 实测算子加速机理；随后第 1 章给出 RSI 的形式化定义与五级自主性演进阶梯，厘清有界自改进（Bounded Self-Refinement）、自演化（Self-Evolution）、最小递归自改进（Minimal RSI）与真正元改进（Genuine Meta-RSI）的理论边界；其次，构建覆盖参数层、脚手架/代码层、自动发现与架构演化、验证信号层级及环境协同演化的全栈关键技术分类体系；第三，从优化对象、状态继承、控制拓扑、验证范式与演化安全七大维度剖析 RSI 与传统 AI Agent 的本质差异；第四，从计算机体系结构与第一性原理定量推导视角深入解构 RSI 相比生产级 Coding Agent 及传统大模型训练/推理在超节点（Supernode）、AI 芯片、Scale-Up/Scale-Out 互联以及通用计算与 AI 计算耦合配比上的结构性差异，并结合生产级 MoE 推理优化与 GPU 并发调度场景剖析软件架构与算力系统重塑；第五，针对 RSI 与传统强化学习后训练（RLHF / 离线静态 RLVR）在执行流水线表象上的高度相似性，设立专章从任务分布、五元组状态继承、评估器共演化与四大系统压力放大效应揭示二者的范式代差；最后，全景呈现 RSI 应用生态与六大里程碑案例，凝练验证器瓶颈、模型坍塌与演化治理挑战，并在文末附上覆盖全文 12 项核心论断的“观点—分析逻辑—多源实证论据”全景溯源总表与 66 篇学术论文、硬件实测及社区工程文献索引。
 
 **关键词（Keywords）：**递归自我改进（RSI）；自演化智能体；可验证奖励强化学习（RLVR）；超节点架构（Supernode）；异构算力互联；Coding Agent；演化安全（Evolutionary Safety）
+
+## 0. 开篇实战导览：从真实生产级 RSI 框架（Meta KernelEvolve）看软件架构与计算流程
+
+### 0.1 为何以真实算子演化系统开篇？——Meta KernelEvolve（ISCA 2026）概览
+
+在进入形式化定义、技术分类与体系结构抽象之前，理解递归自我改进（RSI）最直观的方法，是先完整解剖一个已经在超大规模工业集群中真实运行、经过顶会同行评审并产出可量化业务收益的主流 RSI 框架。本节选取 Meta AI 基础设施团队发表于计算机体系结构顶会 ACM/IEEE ISCA 2026 的 KernelEvolve（arXiv:2512.23236 [40]），以其在生产级推荐模型与大语言模型推理/训练算子优化中的真实部署作为全篇开篇引例。
+
+在 Meta 的超大规模生产环境中，底层算子优化长期受困于“维度灾难”：一方面，线上模型已从传统 DLRM 演进为融合 HSTU、InterFormer、WuKong 与 Convolutional-Transformer 等序列与交互结构的复杂异构架构，除常规稠密矩阵乘（GEMM，已有 cuBLAS/FBGEMM/DeepGEMM 成熟库）外，大量非标准融合与预处理算子成为性能瓶颈；另一方面，生产机群横跨多代 NVIDIA GPU（如 H100）、AMD GPU（如 MI350）、Meta 自研专有芯片 MTIA（v2i/v3）及 CPU，各平台的存储层次（NVIDIA 多级 L2、AMD Infinity Cache、MTIA 定制片上 SRAM）与编程模型（CUDA、Triton、HIP、CuTe、MTIA C++）高度碎片化，传统依靠资深专家手工调优单个算子动辄耗时数周。KernelEvolve 将算子编写重构为一个无人值守、持续自改进的图搜索与硬件闭环演化系统：在公开测试中取得 KernelBench 全部 250 道题（三级难度）100% 通过率以及跨 H100/MI350/MTIA v3 三个平台 160 个 PyTorch ATen 算子（共 480 组算子-硬件组合）100% 数值正确性；在 Meta 生产算子上实现 1.25×–17× 加速比并将调优周期从数周压缩至数小时，直接带动 Andromeda 广告模型在 NVIDIA GPU 上推理吞吐提升超 60%、广告训练模型在 MTIA 上吞吐提升超 25% [40]。图 0 全景呈现了该系统的软件架构、六步闭环计算流与真实实测结果。
+
+![图 0：真实生产级 RSI 框架全景解剖——Meta KernelEvolve（ISCA 2026）软件架构、六步计算流与算子加速实证](figures/fig0_kernelevolve_anatomy.png)
+
+*图 0：真实生产级 RSI 框架全景解剖——Meta KernelEvolve（ISCA 2026）四大核心软件子系统、端到端六步闭环计算流与 H100/MTIA 真实算子加速实证。*
+
+### 0.2 核心软件架构：四大解耦子系统与持久化自改进底座
+
+与“人机对话写一次代码”的普通编程助手截然不同，KernelEvolve 在软件工程上被构建为一个面向长周期无人值守演化的四子系统解耦平台：
+
+- **1. 图搜索自改进状态机（Graph/Tree Search State Machine）。**系统将算子优化显式建模为一张不断生长的有向搜索图：每个图节点代表一个完整的、经编译与真机剖析的算子产物（而非单步思维链文本），每条有向边代表一次代码变换。状态机内置选择策略（Selection Policy）、统一通用算子（Universal Operator）、适应度函数（Fitness Function）与终止准则，并将搜索划分为两个阶段：前期执行无记忆的 Draft 广度探索以覆盖多种算法范式（如不同分块、向量化或融合结构），后期切换至基于祖先执行反馈的 Tree-Expansion 树展开阶段，沿着高潜力分支深度精炼 [40]。
+
+- **2. 双子智能体代理检索与两级持久化存储（Agentic Retrieval & Self-Managed Context）。**这是 KernelEvolve 摆脱“固定静态提示词模板”的关键设计，由两个专职子智能体协同运转：（a）Context Memory Sub-Agent（上下文记忆子智能体）管理“元数据与内容分离”的两级存储架构——关系型元数据存储（Metadata Store）记录搜索树中每个节点的父子谱系、加速比得分与 Bug 标记，对象存储（Object Store）保存对应 Triton/CUDA/MTIA 源码及剖析总结报告 overview.md；它负责诊断当前节点的硬件瓶颈与报错并提炼下一轮优化指令。（b）Deep Search Sub-Agent（深度检索子智能体）以前者产出的运行时诊断为条件，在采用分层文件系统组织的持久化知识库（Persistent Knowledge Base）中按目录结构精准检索三类知识：constraints/（反作弊与正确性红线，严禁通过套壳调用 cuBLAS 或 PyTorch 高层 API 绕过算子编写）、guidance/（跨平台调试、数值稳定性、分块与算子融合惯用法）以及 hardware/（NVIDIA、AMD 与 MTIA 的私有硬件手册与微架构约束）[40]。
+
+- **3. 检索增强动态提示合成与通用算子（Dynamic Prompt Synthesizer & Universal Operator）。**系统不再为不同算子硬编码固定模板，而是在每轮迭代中将“祖先节点剖析诊断 + 定向检索到的硬件约束/技巧”动态合成为高信噪比上下文。底层的 Universal Operator 通过统一接口驱动前沿大模型后端（可灵活切换 Claude 4.5、GPT-5 或 Meta 内部 Code World Model CWM），在沙箱内经由 read_file、write_to_file、replace_in_file 与 lint 等多步工具调用（例如典型 Swish 激活算子经历约 20 步自主迭代），稳定产出无语法错误且内嵌 @triton.autotune 调参装饰器的双实现产物（PyTorch 参考基线 + 优化目标 Kernel）[40]。
+
+- **4. 跨栈硬件解释器与 FaaS 异步解耦评估层（Hardware Interpreters & FaaS Evaluation）。**为了防止昂贵的 AI 加速器在等待大模型生成代码期间白白空转，KernelEvolve 通过 Meta 的无服务器计算平台（Function-as-a-Service, FaaS）将 CPU/API 侧的代码合成与远端异构加速器集群彻底解耦，实现弹性扩缩容与“无限宽度”并行搜索。每个硬件平台均配备标准化 AI 硬件解释器（内置对应编译器与剖析工具链），自动执行 TritonBench（数值等价校验与相对 PyTorch 的真实加速比测定）及多栈硬件剖析——包括 PyTorch Profiler（系统级时间线）、NVIDIA NCU（GPU 硬件 PMU 计数器）、Proton 与 MTIA Insight（自研芯片专属硬件插桩）[40]。
+
+### 0.3 端到端六步闭环计算流程与跨会话自改进机制
+
+在一次典型的生产算子优化任务中，KernelEvolve 的物理计算流沿六个紧耦合步骤循环推进，同时跨越“单任务内快环演化”与“跨任务慢环自改进”两个时间尺度：
+
+- **Step 1 节点选择（CPU 控制面）：**图搜索状态机依据历史适应度与探索度从搜索图中选取待扩展的祖先节点，触发新一轮演化。
+
+- **Step 2 运行时瓶颈归因（Context Memory Sub-Agent）：**读取该祖先节点的源码、TritonBench 报错日志以及 NCU / PyTorch Profiler / MTIA Insight 的真实硬件剖析数据，精准定位当前性能瓶颈（如全局显存冗余搬运、布局转换内核过多或片上缓存未打满）并生成定向优化指令。
+
+- **Step 3 条件化知识检索（Deep Search Sub-Agent）：**将 Step 2 的瓶颈诊断转化为检索条件，从持久化知识库定向拉取对应的防作弊约束、融合模式与目标芯片私有指令文档，避免无关文本挤占上下文窗口。
+
+- **Step 4 动态合成与多步 Lint 校验（LLM 推理池 + CPU）：**动态组装提示词，由 LLM 驱动 Universal Operator 经多轮工具调用生成或修改候选 Triton/CUDA/MTIA Kernel 与 @triton.autotune 参数空间，并在本地通过静态 lint 门禁。
+
+- **Step 5 FaaS 远端真机评估与跨栈剖析（异构加速器池）：**将双实现产物异步投递至远端 H100 / MI350 / MTIA 硬件解释器，执行严格数值正确性比对（防作弊规则拦截非法套壳）并采集真实执行时延与硬件 PMU 剖析轨迹。
+
+- **Step 6 谱系入库与跨会话自改进回流（存储 + 知识/权重闭环）：**将候选代码、得分、Bug 状态与新生成的 overview.md 写入元数据与对象存储并更新搜索图；更重要的是，系统具备跨会话自改进闭环——经验证的高效优化范式会被持续提炼回写至共享持久化知识库，同时完整的高质量优化轨迹被沉淀为结构化训练数据，用于后训练蒸馏更轻量、更专精的领域算子大模型，使系统在后续新算子与新芯片任务中越用越强 [40]。
+
+### 0.4 真实生产算子改进实证：H100 Convolutional-Transformer 与 MTIA 专有芯片适配
+
+为具体展现上述软件架构与计算流如何在真实物理硬件上超越人类专家手工优化，我们重点剖析 ISCA 2026 论文公开的两类核心生产实证：
+
+（1）NVIDIA H100 上的 Convolutional-Transformer 融合算子突破：该算子是 Meta 推荐排序模型的核心构建块。在主生产 FP16 形状（2048 × 96 × 96 × 200）下，原生 PyTorch 基线 torch.nn.functional.conv1d 的实测执行时延为 0.34243 ms；此前人类性能工程师通过手工改写为优化版 conv2d 绕行方案，已将时延压降至 0.24106 ms（1.42× 加速）。KernelEvolve 接入后，并未停留在常规卷积参数微调上，而是通过 Context Memory 对 PyTorch Profiler 与 NCU 时间线的归因发现：大量开销消耗在算子间多余的内存布局转换（Layout-Conversion）内核与全局 HBM 往返读写上。历经多轮树搜索演化后，KernelEvolve 自动合成了一个深度融合的 Triton Kernel，彻底消除中间布局转换并最大化片上数据复用，将执行时延进一步压降至 0.14864 ms——相对 torch.conv1d 实现 2.30× 加速，相对人类专家手工优化方案再提速 1.62× [40]。
+
+（2）零预训练语料的自研芯片（Meta MTIA）知识注入与双核流水发现：与 CUDA/ROCm 在公开互联网语料中高度丰富不同，Meta 自研芯片 MTIA 的专有架构与编程原语在大模型预训练语料中几乎完全缺席。KernelEvolve 依托 Deep Search Sub-Agent 在推理期动态注入 MTIA 私有硬件手册，使模型自主掌握了两类芯片特有原语：其一是调用 tl.extra.libdevice（如 exp、gelu、sigmoid 等）直接映射至 MTIA 专用特殊功能单元（SFU）查找表指令；其二是在 @triton.autotune 中联合搜索硬件编译选项 cb_multiplier（扩展片上环形缓冲区 Circular Buffer 以提升指令级并发）与 use_dual_core（指令编译器将 DMA 访存分配至核 A、向量计算分配至核 B 形成双核异构流水）。在真实数据预处理算子上，KernelEvolve 不仅打通了原本在 MTIA 上缺乏原生支持的算子下沉，更在 MTIA v2i 上使 MapIdTransform 提速 3.28×–4.07×、MergeBucketizedDenseTransform 提速 2.94×–9.25×（MTIA v3 平台单算子最高达 4.71×）[40]。此外，表 0 汇总了论文在多类真实生产算子与基准上的完整实测战绩。
+
+| 真实任务 / 生产算子 | 目标硬件平台 | 基线方案 | KernelEvolve 实测成果 | 核心自动发现优化机理 |
+| --- | --- | --- | --- | --- |
+| Convolutional-Transformer（FP16: 2048×96×96×200） | NVIDIA H100 GPU | torch.conv1d (0.34243 ms) / 人工 conv2d (0.24106 ms) | 0.14864 ms（2.30× vs conv1d；1.62× vs 人工方案） | 跨算子深度融合，消除冗余 Layout-Conversion 内核与全局 HBM 往返 |
+| WuKong 因子分解机（小特征维度生产负载） | NVIDIA GPU | PyTorch 生产基线 | 3.6×–3.9× 算子加速 | 识别复杂算子链融合机会，消除中间张量回写全局显存 |
+| InterFormer PFFN 序列交互算子链 | NVIDIA GPU | PyTorch 生产基线 | 1.2×–2.6× 算子加速 | 生成统一单 Pass 融合 Kernel，完整算子链全程驻留片上 SRAM |
+| MapIdTransform / MergeBucketizedDenseTransform | Meta MTIA v2i / v3 | 既有 CPU/MTIA 基线 | 3.28×–4.07× / 2.94×–9.25×（MTIA v3 最高 4.71×） | 私有手册知识注入：SFU LUT 指令 + cb_multiplier 缓冲扩展 + use_dual_core 双核 DMA/向量流水 |
+| Andromeda 广告推理 / MTIA 广告训练（端到端业务） | NVIDIA GPU / MTIA | 既有生产部署栈 | NVIDIA 推理吞吐 >+60%；MTIA 训练吞吐 >+25% | 规模化算子演化替换热点瓶颈，单算子优化周期从数周缩至数小时 |
+| 公开基准：KernelBench (250 题) & 160 ATen 算子 | H100 / MI350 / MTIA v3 | PyTorch ATen 参考实现 | KernelBench 100% 通过；480 组合 100% 数值正确 | 反作弊约束红线 + TritonBench 自动等价校验 + 跨栈 Profiler 闭环 |
+
+> **开篇解剖的客观边界与全篇阅读导引：**KernelEvolve 论文同样坦诚指出了当前生产级 RSI 的三项真实边界：（1）演化出的高性能算子存在形状特化（Shape-Specialized）现象，在分布外输入形状上可能退化；（2）搜索质量高度依赖高质量自动化真机剖析与防作弊验证底座；（3）面向全新专有芯片仍需人工整理初始硬件手册注入知识库 [40]。带着这个具象的工业界标本，下文第 1–9 章将系统展开 RSI 的形式化理论、五大关键技术、与传统 AI Agent 及传统 RL 后训练的深层代差、面向超节点与异构互联的第一性原理算力剖析，以及全景应用生态与演化安全治理。
 
 ## 1. 引言与形式化定义（Introduction & Formalization）
 
@@ -563,7 +622,7 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月）标志着 RSI 向 L5 级“改进 AI
 
 **[39]** Superpod Interconnect Authors (2026). [LLM-to-Packet Simulation for Superpod Interconnect Exploration](https://arxiv.org/html/2611.30191v1). arXiv:2611.30191.
 
-**[40]** Meta AI Infrastructure Team (2025/2026). [KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators](https://arxiv.org/html/2512.23236v4). arXiv:2512.23236.
+**[40]** Meta AI Infrastructure Team (2025/2026). [KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators](https://arxiv.org/html/2512.23236v4). 2026 ACM/IEEE 53rd ISCA (DOI: 10.1109/ISCA66397.2026.00063) / arXiv:2512.23236.
 
 **[41]** Cemri, M., Agrawal, S., ..., & Stoica, I. (UC Berkeley) (2026). [AdaEvolve: Adaptive LLM Driven Zeroth-Order Optimization](https://arxiv.org/abs/2602.20133). arXiv:2602.20133.
 

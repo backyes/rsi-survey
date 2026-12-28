@@ -14,6 +14,7 @@ NS = {
 }
 
 FIGURES_IN_ORDER = [
+    ("图 0：真实生产级 RSI 框架全景解剖——Meta KernelEvolve（ISCA 2026）软件架构、六步计算流与算子加速实证", "figures/fig0_kernelevolve_anatomy.png"),
     ("图 1：递归自我改进（RSI）双层嵌套闭环机制、验证信号强度层级与五级自主性演进图谱", "figures/fig1_rsi_architecture.png"),
     ("图 2：Coding Agent 与 RSI 计算系统架构对比", "figures/fig2_system_comparison.png"),
     ("图 3：Coding Agent 与 RSI 的六维计算系统负载画像对比及主流超节点架构能力映射", "figures/fig3_supernode_profile.png"),

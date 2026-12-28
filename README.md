@@ -3,17 +3,18 @@
 > **Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Academic Survey on Core Mechanisms, Computing Infrastructure, RL Post-Training Divergence, Multi-Source Evidence Ledger, and a Concurrency-Safe GPU Traffic Scheduling Prototype**
 
 [![Survey Version](https://img.shields.io/badge/Survey-2026%20Full%20Edition-1E2761)](#)
-[![Chapters](https://img.shields.io/badge/Structure-9%20Chapters%20%2B%20Evidence%20Ledger-0F5B78)](survey/RSI_Academic_Survey_2026.md)
-[![Figures & Tables](https://img.shields.io/badge/Visuals-7%20HD%20Figures%20%7C%2013%20Tables-137333)](#核心架构图谱一览)
+[![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%209%20Chapters%20%2B%20Evidence%20Ledger-0F5B78)](survey/RSI_Academic_Survey_2026.md)
+[![Figures & Tables](https://img.shields.io/badge/Visuals-8%20HD%20Figures%20%7C%2014%20Tables-137333)](#核心架构图谱一览)
 [![References](https://img.shields.io/badge/References-66%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（7 万余字、9 大主章 + 12 项核心观点全景论据溯源总表 + 66 篇多源可点击文献 + 7 张 2× 高清架构图 + 13 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
+本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（7.7 万余字、开篇第 0 章真实生产框架解剖 + 9 大主章 + 12 项核心观点全景论据溯源总表 + 66 篇多源可点击文献 + 8 张 2× 高清架构图 + 14 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
 
 ---
 
 ## 核心内容亮点
 
+0. **开篇真实工业标本解剖（第 0 章）**：以发表于 **ACM/IEEE ISCA 2026** 的 Meta 生产级算子演化框架 **KernelEvolve**（`arXiv:2512.23236`）为开篇导览，完整拆解其四大软件子系统（图搜索状态机、Context Memory / Deep Search 双子智能体、动态提示合成与通用算子、FaaS 解耦硬件解释器）、端到端六步计算流，以及在 NVIDIA H100（Convolutional-Transformer 融合算子 `0.34243 ms → 0.14864 ms`，提速 `2.30× / 1.62×`）、Andromeda 推理（吞吐 `>+60%`）与自研芯片 MTIA（`2.94×–9.25×`）上的真实生产实证。
 1. **形式化定义与五级自主性演进阶梯（第 1–2 章）**：给出五元组状态模型 `S(t) = (θ(t), H(t), M(t), V(t), U(t))`，严格区分有界自精炼、自演化、最小 RSI 与真正元改进（Meta-RSI），系统梳理参数层零数据自博弈 RLVR、Harness 自指重写、AI-for-AI 架构发现、五层验证信号强度及 Agent-环境协同演化。
 2. **RSI vs. 传统 AI Agent & 传统 RL 后训练双轴深层辨析（第 3 章、第 5 章）**：
    - 剖析 RSI 与传统 AI Agent / Coding Agent 的七维本质代差；
@@ -35,7 +36,8 @@ rsi-survey/
 ├── survey/
 │   ├── RSI_Academic_Survey_2026.md            # 完整精校 Markdown 学术综述（可直接在线阅读）
 │   ├── 14_RSI_Academic_Survey_2026.docx       # Word 成品版（与 Google Doc 同步）
-│   └── figures/                               # 全部 7 张 2× 高清 PNG 架构与范式对比图
+│   └── figures/                               # 全部 8 张 2× 高清 PNG 架构与范式对比图
+│       ├── fig0_kernelevolve_anatomy.png
 │       ├── fig1_rsi_architecture.png
 │       ├── fig2_system_comparison.png
 │       ├── fig3_supernode_profile.png
@@ -44,7 +46,7 @@ rsi-survey/
 │       ├── fig6_hermes_vs_rsi_moe_kv.png
 │       └── fig7_rl_posttrain_vs_rsi.png
 ├── scripts/
-│   ├── figures/                               # 全部 7 张图表的 Playwright 可复现渲染源码
+│   ├── figures/                               # 全部 8 张图表的 Playwright 可复现渲染源码
 │   └── export_docx_to_md.py                   # DOCX → GitHub Flavored Markdown 导出工具
 └── prototype/
     └── moe_kv_rsi_scheduler/                  # 第 4.9 节：GPU MoE+KV 并发安全 RSI 五面架构原型
@@ -54,13 +56,14 @@ rsi-survey/
         ├── evolve/                            # 蓝军调度变异、红军 RQGM 冲突注入器、多岛 MAP-Elites 归档
         ├── funnel/                            # 四级刚性并发验证漏斗（S0 静态门禁 -> S1 消毒门禁 -> S2/S3 遥测）
         ├── examples/run_coevolution_demo.py   # 一键端到端红蓝协同演化演示
-        └── tests/test_rsi_pipeline.py         # pytest 自动化验证套件
+        └── tests/test_rsi_pipeline.py         # unittest / pytest 自动化验证套件
 ```
 
 ---
 
 ## 核心架构图谱一览
 
+- **图 0**：[开篇实战解剖：Meta KernelEvolve（ISCA 2026）软件架构、六步计算流与 H100/MTIA 真实算子加速](survey/figures/fig0_kernelevolve_anatomy.png)
 - **图 1**：[RSI 双层嵌套闭环机制、验证信号强度层级与五级自主性演进图谱](survey/figures/fig1_rsi_architecture.png)
 - **图 2**：[Coding Agent（推理解耦+轻量沙箱型）vs. RSI（四池异构闭环+超节点强耦合型）架构对比](survey/figures/fig2_system_comparison.png)
 - **图 3**：[Coding Agent 与 RSI 六维系统压力画像及 2025–2026 主流超节点架构能力映射](survey/figures/fig3_supernode_profile.png)
@@ -69,7 +72,7 @@ rsi-survey/
 - **图 6**：[GPU MoE + KV Cache 混合流量调度系统：Hermes 交互式 Agent vs. 红蓝对抗 RSI 改造架构](survey/figures/fig6_hermes_vs_rsi_moe_kv.png)
 - **图 7**：[传统强化学习后训练（RLHF / 静态 RLVR）vs. 递归自我改进（RSI）范式与系统压力代差](survey/figures/fig7_rl_posttrain_vs_rsi.png)
 
-![图 7：传统强化学习后训练 vs. 递归自我改进范式与系统代差](survey/figures/fig7_rl_posttrain_vs_rsi.png)
+![图 0：Meta KernelEvolve（ISCA 2026）软件架构、六步闭环计算流与算子加速实证](survey/figures/fig0_kernelevolve_anatomy.png)
 
 ---
 
@@ -93,9 +96,10 @@ python3 -m unittest discover -s tests -v
 
 ## 重新渲染高清图表（可选）
 
-如需修改并重新生成 `survey/figures/` 中的 7 张高清配图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）：
+如需修改并重新生成 `survey/figures/` 中的 8 张高清配图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）：
 
 ```bash
+python3 scripts/figures/render_fig0.py
 python3 scripts/figures/render_figures.py
 python3 scripts/figures/render_fig4.py
 python3 scripts/figures/render_fig5.py

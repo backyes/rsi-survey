@@ -3,12 +3,12 @@
 > **Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Academic Survey on Core Mechanisms, Computing Infrastructure, RL Post-Training Divergence, Multi-Source Evidence Ledger, and a Concurrency-Safe GPU Traffic Scheduling Prototype**
 
 [![Survey Version](https://img.shields.io/badge/Survey-2026%20Full%20Edition-1E2761)](#)
-[![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%2010%20Chapters%20%2B%20Evidence%20Ledger-0F5B78)](survey/RSI_Academic_Survey_2026.md)
-[![Figures & Tables](https://img.shields.io/badge/Visuals-9%20HD%20Figures%20%7C%2015%20Tables-137333)](#核心架构图谱一览)
+[![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%2010%20Chapters%20%2B%20Appendices%20A%20%26%20B-0F5B78)](survey/RSI_Academic_Survey_2026.md)
+[![Figures & Tables](https://img.shields.io/badge/Visuals-9%20HD%20Figures%20%7C%2016%20Tables-137333)](#核心架构图谱一览)
 [![References](https://img.shields.io/badge/References-71%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（8.5 万余字、开篇第 0 章真实生产框架解剖 + 10 大主章 + 12 项核心观点全景论据溯源总表 + 71 篇多源可点击文献 + 9 张 2× 高清架构图 + 15 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
+本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（9.4 万余字、开篇第 0 章真实生产框架解剖 + 10 大主章 + 附录 A 全景论据溯源总表 + 附录 B 十二轮研究对话与核心基础观点演进纪要 + 71 篇多源可点击文献 + 9 张 2× 高清架构图 + 16 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
 
 ---
 
@@ -26,7 +26,7 @@
 4. **ShinkaEvolve（ICLR 2026）深度解剖与行业头部 RSI 架构全景解读（独立第 6 章）**：
    - 深度拆解 Sakana AI 开源框架 **ShinkaEvolve**（`arXiv:2509.19349`）的四大高样本效率机制（探索-利用自适应父代采样、代码 Embedding + LLM 新颖性拒绝采样、Bandit LLM 集成路由、三层在线 Meta-Scratchpad）及其在 MoE 负载均衡损失（30 代超越 DeepSeek Global LBL、泛化至 5× 模型）、Circle Packing（150 样本刷 SOTA）、AIME 推理脚手架与 ALE-Bench 上的实证；
    - 按“演化程序/算子发现系 × 自指元智能体系 × 参数闭环 RLVR 引擎系”三大流派横向解读 **Google DeepMind AlphaEvolve、OpenEvolve、UC Berkeley AdaEvolve & EvoX（SkyDiscover）、Meta KernelEvolve & ModelBlaster、Meta AI HyperAgents & DGM、veRL / AReaL / VenusRL / DeepSeek-V3.2** 八大头部架构（表 4B、图 8）。
-5. **应用生态、六大里程碑案例与全景论据溯源总表（第 7–10 章 + 附录）**：深度解剖 AlphaEvolve、DGM、AIDE²、AZR/TT-RSI、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **《全文核心观点—分析逻辑—实证论据全景溯源总表》**，确保全部 12 项核心论断均可追溯至 71 篇一手论文、硬件官方发布、分析机构报告、开源社区实测与前沿学者论述。
+5. **应用生态、六大里程碑案例与双附录体系（第 7–10 章 + 附录 A & B）**：深度解剖 AlphaEvolve、DGM、AIDE²、AZR/TT-RSI、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **附录 A（12 项核心观点—分析逻辑—71 篇多源实证论据全景溯源总表）** 与 **附录 B（十二轮研究对话脉络与核心基础观点演进纪要，表 7）**，完整沉淀全篇思考路径。
 
 ---
 

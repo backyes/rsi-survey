@@ -30,6 +30,7 @@ FIGURES_IN_ORDER = [
     ("原图 6-D：UC Berkeley EvoX（arXiv:2602.23413, Fig. 1）原始双层元演化搜索策略架构图", "figures/originals/orig_evox_arch.png"),
     ("原图 6-E：Meta AI HyperAgents（arXiv:2603.19461, Fig. 1）DGM vs. DGM-HyperAgents 元认知自修改架构对比原图", "figures/originals/orig_hyperagents_arch.png"),
     ("原图 6-F：AReaL（NeurIPS 2025, arXiv:2505.24298, Fig. 1）原始全异步解耦强化学习系统架构图", "figures/originals/orig_areal_arch.png"),
+    ("图 9：2025–2026 头部科技巨头（OpenAI、Anthropic、Amazon、Microsoft）RSI 落地实践、算力路线与治理博弈全景图谱", "figures/fig9_bigtech_rsi_practices.png"),
     ("原图 8-A：Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）原始开放式谱系归档与源码自修改闭环图", "figures/originals/orig_dgm_arch.png"),
     ("原图 8-B：Absolute Zero Reasoner（arXiv:2505.03335, Fig. 2）原始零数据 Proposer/Solver 自博弈三模态推理架构图", "figures/originals/orig_azr_arch.png"),
 ]

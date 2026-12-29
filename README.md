@@ -3,12 +3,12 @@
 > **Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Academic Survey on Core Mechanisms, Computing Infrastructure, RL Post-Training Divergence, Multi-Source Evidence Ledger, and a Concurrency-Safe GPU Traffic Scheduling Prototype**
 
 [![Survey Version](https://img.shields.io/badge/Survey-2026%20Full%20Edition-1E2761)](#)
-[![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%2010%20Chapters%20%2B%20Appendices%20A%20%26%20B-0F5B78)](survey/RSI_Academic_Survey_2026.md)
-[![Figures & Tables](https://img.shields.io/badge/Visuals-18%20HD%20Figures%20(9%20Synthesis%20%2B%209%20arXiv%20Originals)%20%7C%2016%20Tables-137333)](#核心架构图谱一览)
-[![References](https://img.shields.io/badge/References-71%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
+[![Chapters](https://img.shields.io/badge/Structure-Prelude%20Ch.0%20%2B%2011%20Chapters%20%2B%20Appendices%20A%20%26%20B-0F5B78)](survey/RSI_Academic_Survey_2026.md)
+[![Figures & Tables](https://img.shields.io/badge/Visuals-19%20HD%20Figures%20(10%20Synthesis%20%2B%209%20arXiv%20Originals)%20%7C%2017%20Tables-137333)](#核心架构图谱一览)
+[![References](https://img.shields.io/badge/References-91%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（10 万余字、开篇第 0 章真实生产框架解剖 + 10 大主章 + 附录 A 全景论据溯源总表 + 附录 B 十二轮研究对话与核心基础观点演进纪要 + 71 篇多源可点击文献 + **18 张高清图（9 张综合体系结构图 + 9 张从 arXiv LaTeX 源码无损提取并逐图复核的论文原始架构图）** + 16 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型**。
+本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（11 万余字、开篇第 0 章真实生产框架解剖 + 11 大主章 + 附录 A 全景论据溯源总表 + 附录 B 十二轮研究对话与核心基础观点演进纪要 + 91 篇多源可点击文献 + **19 张高清图（10 张综合体系结构图 + 9 张从 arXiv LaTeX 源码无损提取并逐图复核的论文原始架构图）** + 17 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型** 与 **18 页深水区演示文稿**。
 
 ---
 
@@ -26,7 +26,9 @@
 4. **ShinkaEvolve（ICLR 2026）与行业头部 RSI 架构原文精读专章（独立第 6 章）**：
    - 逐篇精读 arXiv LaTeX 原文并无损提取嵌入 **6 张官方原始架构图（原图 6-A 至 6-F）**，提炼 `ShinkaEvolve` MoE 奖励与三轴消融、`AlphaEvolve` 五维消融、`AdaEvolve` AdaGrad 风格统一信号公式、`EvoX` 难度加权策略目标公式、`HyperAgents` 元认知自修改与 5 种子 Bootstrap 实证，以及 `AReaL` 陈旧度上界与 Decoupled PPO 目标；
    - 按“演化程序/算子发现系 × 自指元智能体系 × 参数闭环 RLVR 引擎系”三大流派横向横评八大头部架构（表 4B、图 8）。
-5. **应用生态、六大里程碑案例与双附录体系（第 7–10 章 + 附录 A & B）**：深度解剖 AlphaEvolve、DGM（附原图 8-A 与双因素 Sigmoid 选择公式）、AIDE²、AZR（附原图 8-B 与 TRR++ 零数据自博弈公式）、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **附录 A（12 项核心观点—71 篇多源实证论据溯源总表）** 与 **附录 B（十二轮研究对话脉络与核心基础观点演进纪要，表 7）**。
+5. **头部科技巨头 RSI 工业实践与战略路线专章（独立第 7 章，图 9、表 4C）**：
+   - 综合 IPO S-1 招股书、季度财报电话会、X/Twitter 高管发言、METR 审计报告、AWS re:Invent / Microsoft Build & Ignite 2026 与一手论文，深度解剖 **OpenAI**（2028 全自动研究员路线图、Codex 16× 科研决策与 51% 察觉率审计盲区）、**Anthropic**（S-1 披露 >90% 代码自写、人均 45× 贡献、METR ~2× 能力加速与 Dario Amodei 60–90 天 RSI 限速期）、**Amazon AWS**（Kiro 6人×76天重构、Bedrock RFT +66%、AWS Greenlight 与 Andy Jassy Q3 财报“后训练/RL/Agent 工具主要跑在 CPU 上”的 Graviton 铁证）以及 **Microsoft**（MSRA 3,500 行开源 `Agent Lightning v1.0` Harnessed RL、`Microsoft IQ`、`Agent 365` 与 Suleyman/Nadella“人本超智能”治理交锋）。
+6. **应用生态、六大里程碑案例与双附录体系（第 8–11 章 + 附录 A & B）**：深度解剖 AlphaEvolve、DGM（附原图 8-A 与双因素 Sigmoid 选择公式）、AIDE²、AZR（附原图 8-B 与 TRR++ 零数据自博弈公式）、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **附录 A（12 项核心观点—91 篇多源实证论据溯源总表）** 与 **附录 B（研究对话脉络与核心基础观点演进纪要，表 7）**。
 
 ---
 
@@ -39,8 +41,8 @@ rsi-survey/
 ├── survey/
 │   ├── RSI_Academic_Survey_2026.md            # 完整精校 Markdown 学术综述（可直接在线阅读）
 │   ├── 14_RSI_Academic_Survey_2026.docx       # Word 成品版（与 Google Doc 同步）
-│   └── figures/                               # 18 张高清图（9 张综合图 + 9 张 arXiv 论文原图）
-│       ├── fig0_kernelevolve_anatomy.png ... fig8_flagship_rsi_architectures.png
+│   └── figures/                               # 19 张高清图（10 张综合图 + 9 张 arXiv 论文原图）
+│       ├── fig0_kernelevolve_anatomy.png ... fig9_bigtech_rsi_practices.png
 │       └── originals/                         # 从 arXiv /e-print/ LaTeX 源码无损提取的 9 张论文原图
 │           ├── orig_kernelevolve_arch.png     # Meta KernelEvolve (ISCA'26, arXiv:2512.23236)
 │           ├── orig_shinkaevolve_arch.png     # Sakana AI ShinkaEvolve (ICLR'26, arXiv:2509.19349)
@@ -54,7 +56,7 @@ rsi-survey/
 ├── slides/
 │   └── 14_RSI_Academic_Survey_2026_DeepDive.pptx # 18 页深水区主题演示文稿（含演讲备注与 9 篇 arXiv 原图）
 ├── scripts/
-│   ├── figures/                               # 9 张自绘综合图的 Playwright 可复现渲染源码
+│   ├── figures/                               # 10 张自绘综合图的 Playwright 可复现渲染源码
 │   ├── extract_original_paper_figures.py      # 从 arXiv /e-print/ 无损提取 9 张论文原图的可复现脚本
 │   ├── build_ppt_deck.py                      # 18 页深度汇报 PPTX 可复现生成脚本（python-pptx）
 │   └── export_docx_to_md.py                   # DOCX → GitHub Flavored Markdown 导出工具
@@ -73,7 +75,7 @@ rsi-survey/
 
 ## 核心架构图谱一览
 
-### 一、跨框架综合体系结构与范式对比图（9 张）
+### 一、跨框架综合体系结构与范式对比图（10 张）
 - **图 0**：[开篇实战解剖：Meta KernelEvolve（ISCA 2026）软件架构、六步计算流与 H100/MTIA 真实算子加速](survey/figures/fig0_kernelevolve_anatomy.png)
 - **图 1**：[RSI 双层嵌套闭环机制、验证信号强度层级与五级自主性演进图谱](survey/figures/fig1_rsi_architecture.png)
 - **图 2**：[Coding Agent（推理解耦+轻量沙箱型）vs. RSI（四池异构闭环+超节点强耦合型）架构对比](survey/figures/fig2_system_comparison.png)
@@ -83,6 +85,7 @@ rsi-survey/
 - **图 6**：[GPU MoE + KV Cache 混合流量调度系统：Hermes 交互式 Agent vs. 红蓝对抗 RSI 改造架构](survey/figures/fig6_hermes_vs_rsi_moe_kv.png)
 - **图 7**：[传统强化学习后训练（RLHF / 静态 RLVR）vs. 递归自我改进（RSI）范式与系统压力代差](survey/figures/fig7_rl_posttrain_vs_rsi.png)
 - **图 8**：[ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱](survey/figures/fig8_flagship_rsi_architectures.png)
+- **图 9**：[2025–2026 头部科技巨头（OpenAI、Anthropic、Amazon、Microsoft）RSI 落地实践、算力路线与治理博弈全景图谱](survey/figures/fig9_bigtech_rsi_practices.png)
 
 ### 二、arXiv 原文无损提取的官方核心架构原图（9 张）
 - **原图 0-A**：[Meta KernelEvolve（ISCA 2026, arXiv:2512.23236, Fig. 1）](survey/figures/originals/orig_kernelevolve_arch.png)
@@ -95,7 +98,7 @@ rsi-survey/
 - **原图 8-A**：[Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）](survey/figures/originals/orig_dgm_arch.png)
 - **原图 8-B**：[Absolute Zero Reasoner（arXiv:2505.03335, Fig. 2）](survey/figures/originals/orig_azr_arch.png)
 
-![图 8：ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱](survey/figures/fig8_flagship_rsi_architectures.png)
+![图 9：2025–2026 头部科技巨头 RSI 落地实践、算力路线与治理博弈全景图谱](survey/figures/fig9_bigtech_rsi_practices.png)
 
 ---
 
@@ -119,10 +122,10 @@ python3 -m unittest discover -s tests -v
 
 ## 重新渲染与提取高清图表（可选）
 
-如需重新生成 9 张综合架构图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）或从 arXiv `/e-print/` 重新无损提取 9 张官方论文原图（需 `pymupdf` + `Pillow`）：
+如需重新生成 10 张综合架构图（需 Python + Playwright + Chromium + Noto Sans CJK 字体）或从 arXiv `/e-print/` 重新无损提取 9 张官方论文原图（需 `pymupdf` + `Pillow`）：
 
 ```bash
-# 1. 重新渲染 9 张综合体系结构图
+# 1. 重新渲染 10 张综合体系结构图
 python3 scripts/figures/render_fig0.py
 python3 scripts/figures/render_figures.py
 python3 scripts/figures/render_fig4.py
@@ -130,6 +133,7 @@ python3 scripts/figures/render_fig5.py
 python3 scripts/figures/render_fig6.py
 python3 scripts/figures/render_fig7.py
 python3 scripts/figures/render_fig8.py
+python3 scripts/figures/render_fig9.py
 
 # 2. 从 arXiv LaTeX 源码无损提取 9 篇核心论文原始架构图
 python3 scripts/extract_original_paper_figures.py

@@ -374,7 +374,7 @@ def build_deck():
     # SLIDE 2: EXECUTIVE SUMMARY (3-Layer Paradigm Gap + 6-Stage Roadmap)
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "EXECUTIVE SUMMARY", "全篇核心结论总览：三层演进代差、双生态落地与四层底座重构", "浓缩全篇 12 大主章、15 项核心论断与 16 轮深度思辨的系统学判断——直击负载本质、超节点双异构与全球-国产实践", 2)
+    add_header(s, "EXECUTIVE SUMMARY", "全篇核心结论总览：三层演进代差、双生态落地与四层底座重构", "浓缩全篇 12 大主章、15 项核心论断与 18 轮深度思辨的系统学判断——直击负载本质、超节点双异构与全球-国产实践", 2)
 
     cols = [
         (
@@ -1263,7 +1263,7 @@ def build_deck():
     s = add_blank(prs, C_DARK_BG)
     add_rect(s, 0, 0, SLIDE_W, 0.08, fill=C_CYAN, border=None)
     add_text_box(s, 0.55, 0.25, 12.2, 0.44, "全篇实证闭环与开放研究资产总览（Evidence Ledger & Open Artifacts）", size=20, bold=True, color=C_WHITE)
-    add_text_box(s, 0.55, 0.72, 12.2, 0.30, "零孤证学术标准：15 项核心论断 × 112 篇可点击一手文献（112/112 全正文独立引用）× 16 轮思辨纪要 × 开源原型全面核验", size=10.3, color=RGBColor(0x94, 0xA3, 0xB8))
+    add_text_box(s, 0.55, 0.72, 12.2, 0.30, "零孤证学术标准：15 项核心论断 × 112 篇可点击一手文献（112/112 全正文独立引用）× 18 轮思辨纪要 × 开源原型全面核验", size=10.3, color=RGBColor(0x94, 0xA3, 0xB8))
 
     ev_cards = [
         ("① 112 篇顶会/arXiv 文献与 112/112 全正文独立引用", C_CYAN,
@@ -1273,7 +1273,7 @@ def build_deck():
         ("③ 国产昇腾开源仓群源码与一线线上故障铁证", RGBColor(0xFB, 0xBF, 0x24),
          "• 深度源码审计华为 gitcode.com/cann/cannbot-rsi 及 CANNBot 七仓矩阵与 CANN Bench 1–2（6,000 用例）\n• 交叉印证 SGLang GitHub Issue #33522、NVIDIA Dynamo Known Issues 与 Thinking Machines 确定性内核"),
         ("④ 双附录体系与第 4.9 节可运行原型闭环", RGBColor(0xC0, 0x84, 0xFC),
-         "• 附录 A（表 6）：15 项核心论断—物理/数学分析逻辑—112 篇多源实证论据全景溯源总表\n• 附录 B（表 7）：完整记录 16 轮研究对话脉络与基础观点演进 + 第 4.9 节 GPU 并发原型 5/5 单测全过"),
+         "• 附录 A（表 6）：15 项核心论断—物理/数学分析逻辑—112 篇多源实证论据全景溯源总表\n• 附录 B（表 7）：完整记录 18 轮研究对话脉络与基础观点演进 + 第 4.9 节 GPU 并发原型 5/5 单测全过"),
     ]
     ew = 6.02
     egap = 0.24

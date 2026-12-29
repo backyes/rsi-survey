@@ -6,7 +6,7 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 > **摘要（Abstract）：**
 
-> 随着大语言模型（LLM）预训练语料红利逐步触顶、单纯依靠人类工程微调与静态脚手架编排的研发回报趋于递减，递归自我改进（Recursive Self-Improvement, RSI）正从理论构想演进为 2025–2026 年人工智能与计算机系统交叉领域的最前沿核心范式。本综述严格遵循学术 Survey Paper 的方法论，系统梳理了 2024–2026 年间超过 1,200 篇相关前沿文献与代表性工程系统。开篇第 0 章首先以发表于 ISCA 2026 的 Meta 生产级算子演化框架 KernelEvolve 为真实标本，全景解剖主流 RSI 的软件架构、六步闭环计算流与 H100/MTIA 实测算子加速机理；随后第 1 章给出 RSI 的形式化定义与五级自主性演进阶梯，厘清有界自改进（Bounded Self-Refinement）、自演化（Self-Evolution）、最小递归自改进（Minimal RSI）与真正元改进（Genuine Meta-RSI）的理论边界；其次，构建覆盖参数层、脚手架/代码层、自动发现与架构演化、验证信号层级及环境协同演化的全栈关键技术分类体系；第三，从优化对象、状态继承、控制拓扑、验证范式与演化安全七大维度剖析 RSI 与传统 AI Agent 的本质差异；第四，从计算机体系结构与第一性原理定量推导视角深入解构 RSI 相比生产级 Coding Agent 及传统大模型训练/推理在超节点（Supernode）、AI 芯片、Scale-Up/Scale-Out 互联以及通用计算与 AI 计算耦合配比上的结构性差异，并结合生产级 MoE 推理优化与 GPU 并发调度场景剖析软件架构与算力系统重塑；第五，针对 RSI 与传统强化学习后训练（RLHF / 离线静态 RLVR）在执行流水线表象上的高度相似性，设立专章从任务分布、五元组状态继承、评估器共演化与四大系统压力放大效应揭示二者的范式代差；第六，设立专章精读 Sakana AI ShinkaEvolve（ICLR 2026）并横向解读行业三大流派八大头部 RSI 架构（嵌入 9 篇 arXiv 原文架构原图）；第七，综合行业媒体、X/Twitter、IPO 招股书、财报路演与论文设立专章剖析 OpenAI、Anthropic、Amazon 与 Microsoft 四大科技巨头的 RSI 落地路径与治理博弈；第八，以华为昇腾社区开源框架 CANNBot-RSI（gitcode.com/cann/cannbot-rsi）为国产异构算力生态标本，设立独立源码剖析专章，系统解构其三层递归演进与四层无环依赖架构、零 NPU 锁算子前置漏斗与双见证知识精炼数据流及核心代码模块；最后，全景呈现应用生态与六大里程碑案例，凝练挑战与演化治理，并在文末附上覆盖全文 15 项核心论断的《附录 A：全景溯源总表》、完整记录 16 轮研究推演的《附录 B：研究对话与基础观点纪要》及 101 篇多源文献索引。
+> 随着大语言模型（LLM）预训练语料红利逐步触顶、单纯依靠人类工程微调与静态脚手架编排的研发回报趋于递减，递归自我改进（Recursive Self-Improvement, RSI）正从理论构想演进为 2025–2026 年人工智能与计算机系统交叉领域的最前沿核心范式。本综述严格遵循学术 Survey Paper 的方法论，系统梳理了 2024–2026 年间超过 1,200 篇相关前沿文献与代表性工程系统。开篇第 0 章首先以发表于 ISCA 2026 的 Meta 生产级算子演化框架 KernelEvolve 为真实标本，全景解剖主流 RSI 的软件架构、六步闭环计算流与 H100/MTIA 实测算子加速机理；随后第 1 章给出 RSI 的形式化定义与五级自主性演进阶梯，厘清有界自改进（Bounded Self-Refinement）、自演化（Self-Evolution）、最小递归自改进（Minimal RSI）与真正元改进（Genuine Meta-RSI）的理论边界；其次，构建覆盖参数层、脚手架/代码层、自动发现与架构演化、验证信号层级及环境协同演化的全栈关键技术分类体系；第三，从优化对象、状态继承、控制拓扑、验证范式与演化安全七大维度剖析 RSI 与传统 AI Agent 的本质差异；第四，从计算机体系结构与第一性原理定量推导视角深入解构 RSI 相比生产级 Coding Agent 及传统大模型训练/推理在超节点（Supernode）、AI 芯片、Scale-Up/Scale-Out 互联以及通用计算与 AI 计算耦合配比上的结构性差异，并结合生产级 MoE 推理优化与 GPU 并发调度场景剖析软件架构与算力系统重塑；第五，针对 RSI 与传统强化学习后训练（RLHF / 离线静态 RLVR）在执行流水线表象上的高度相似性，设立专章从任务分布、五元组状态继承、评估器共演化与四大系统压力放大效应揭示二者的范式代差；第六，设立专章精读 Sakana AI ShinkaEvolve（ICLR 2026）并横向解读行业三大流派八大头部 RSI 架构（嵌入 9 篇 arXiv 原文架构原图）；第七，综合行业媒体、X/Twitter、IPO 招股书、财报路演与论文设立专章剖析 OpenAI、Anthropic、Amazon 与 Microsoft 四大科技巨头的 RSI 落地路径与治理博弈；第八，以华为昇腾社区开源框架 CANNBot-RSI（gitcode.com/cann/cannbot-rsi）为国产异构算力生态标本，设立独立源码剖析专章，系统解构其三层递归演进与四层无环依赖架构、零 NPU 锁算子前置漏斗与双见证知识精炼数据流及核心代码模块；最后，全景呈现应用生态与六大里程碑案例，凝练挑战与演化治理，并在文末附上覆盖全文 15 项核心论断的《附录 A：全景溯源总表》、完整记录 16 轮研究推演的《附录 B：研究对话与基础观点纪要》及 112 篇多源文献索引。
 
 > **核心设计范式与计算机体系结构影响总览：**本综述的核心系统学发现可凝练为三层演进代差。**（1）对比“Agent + GitHub + 设计文档 + 记忆管理”及 Coding Agent 负载：**前者本质是以人类为主导循环、仅修补外部代码库的交互式软件工程编排，其计算负载呈强交互、突发稀疏、高前缀 KV 缓存复用与轻量沙箱校验的推理解耦流；而核心 RSI 在软件架构上将验证闭环、多岛谱系归档与并发算力池彻底框架化，并在 L3–L5 阶跃上从改写外部目标跨越至自主重写自身脚手架、验证器与基础权重 θ，其负载随之质变为由“策略推理/Rollout 池、海量并发真机/消毒验证池、参数梯度更新池与高频谱系控制面”组成的四池异构强耦合闭环，长尾 Rollout 与嵌套真机压测占据 70%–90%+ 墙钟时间且随演化呈非平稳分布漂移。**（2）对比传统后训练强化学习框架（RLHF / 离线静态 RLVR）：**尽管二者共享 Rollout–Reward–Update 计算骨架，但传统 RL 面向静态题目分布、单层权重微调、固定轻量评估器与短周期离线收敛；而 RSI 面临内生课程与环境共演化、五元组状态递归继承、高开销对抗/真机嵌套验证与跨代非平稳演化，将传统 RL 中的次要工程开销引爆为四大一级系统瓶颈——跨池 TB 级权重高频热重排与动态容错重连（静态 NCCL 失效）、训推数值不一致（TIM）诱发的长周期 MoE 策略崩塌、长尾轨迹阻塞导致的算力空转（须异步解耦与弹性 GPU 重配），以及高频谱系分支与防退化回滚所需的零开销每步状态快照。**（3）对计算机体系结构及超节点域内双异构的深层重塑：**上述负载跃迁正系统性重构四层算力底座——在**超节点（Supernode）**层面，Scale-Up 域与 Scale-Out 网络间 18×–36× 的带宽剪刀差（如 NVLink 5/6 vs. 400G/800G NIC）使大规模一致内存域超节点（NVL72、CloudMatrix 384/Atlas 950 SuperPoD）成为锁死 MoE EP 通信、支撑亚秒级权重热切与池间弹性重配的物理刚需；在**芯片微架构**层面，设计重心从单一稠密矩阵算力转向训推双栖确定性计算（批次不变内核抑制 TIM）、细粒度动态控制流与稀疏路由、低精度数值保真及硬件级并发剖析/消毒原语；在**超节点内存储系统**层面，须演进为融合跨节点池化统一内存（共享 KV Cache、常驻热切权重与增量 Delta 状态）、低延迟 RDMA 权重重排及每步可回滚快照存储的多层栈，破解 TB 级模型重加载与长尾状态驻留墙；在**通用计算（通算）系统**层面，十万至百万级并发编译、仿真与微虚拟机沙箱（单单元可达数百 TB DRAM 开销）使 CPU 与物理内存容量/CoW 隔离效率升维为闭环吞吐的首要短板。尤为深远的是，RSI 正从双重视角倒逼并加速超节点域内的**计算芯片异构**与**存储介质异构**：一方面，四池闭环内“算力密集训练、访存受限长尾解码、强分支编译/形式化/消毒验证与高频 RDMA 编排”的负载分化，叠加 RSI 自主吸收私有硬件手册并自动合成跨芯片高效算子（如 KernelEvolve/ModelBlaster 跨越 GPU/MTIA/NPU）所大幅压低的异构软件生态门槛，正推动超节点一致域从纯同构加速卡阵列向“训推双栖芯片 + 专精解码/领域加速核 + 高内存带宽通算 CPU + 硬件卸载 DPU”的多芯片协同异构演进；另一方面，单次演化闭环内数据呈现跨越四个数量级的冷温热分层——纳秒级激活与梯度（片上 SRAM/HBM）、微秒级超大容量共享 KV Cache/常驻热切权重/CoW 沙箱页表（一致池化 DRAM/CXL/LPDDR5X 扩展层）以及亚毫秒级高频每步增量权重快照与跨代谱系归档（高 IOPS 池化 SCM/NVMe 持久层）——使得单纯堆叠昂贵 HBM 在成本与封装上难以为继，必然驱动超节点域内形成统一编址、软硬协同调度的多级介质异构内存-存储架构。
 
@@ -40,7 +40,7 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 *原图 0-A：Meta KernelEvolve 原始全栈系统架构——左侧状态机/树搜索与跨 MTIA/GPU/AMD 硬件解释器，中栏评测剖析双子智能体与动态提示多模型后端，右侧两级元数据/对象存储与分层硬件知识库。原图引自 Meta AI Infrastructure (ACM/IEEE ISCA 2026), KernelEvolve, arXiv:2512.23236, Fig. 1 (system.pdf)。*
 
-> **【原文精读深化 · Meta KernelEvolve（ISCA 2026, arXiv:2512.23236）】**对照作者原始架构图（原图 0-A）可见若干极易被二手解读忽略的一线工程细节：**（1）元数据表与对象存储的极简解耦契约：**右上角 Metadata Store 仅以五列关系模式（id, pid, score, is_buggy, Path Ref）追踪整棵搜索树的父子谱系与正确性状态，而将完整的算子源码 kernel_k.py 与结构化剖析摘要 overview.md 外置至 Object Store，确保控制面在万级节点规模下仍保持亚毫秒检索；**（2）面向底层微架构的分层硬件知识树：**右下角 Persistent Knowledge Base 不仅按 amd / mtia / nvidia 分目录组织，更细化至 NVIDIA 底层优化子目录（tma.md、persistent_kernel.md）及 TLX 原语目录（warp_spec.md、async_tensor_core.md、local_buf.md 与 code_samples/），使 Deep Search 子智能体能够依据 NCU/Proton/MTIA Insight 的硬件计数器瓶颈精确挂载微架构级优化手册；**（3）云端旗舰与内部 Twine 集群双后端：**中间层 Dynamic Prompt 同时兼容外部云端模型（Claude 4.5、GPT-5）与运行在 Meta Twine 基础设施上的内部模型（Code World Model CWM、Llama），在 KernelBench 250 题与三硬件 160 个 PyTorch ATen 算子（共 480 组算子-硬件配置）上达成 100% 数值正确性通过率 [40]。
+> **【原文精读深化 · Meta KernelEvolve（ISCA 2026, arXiv:2512.23236）】**对照作者原始架构图（原图 0-A）可见若干极易被二手解读忽略的一线工程细节：**（1）元数据表与对象存储的极简解耦契约：**右上角 Metadata Store 仅以五列关系模式（id, pid, score, is_buggy, Path Ref）追踪整棵搜索树的父子谱系与正确性状态，而将完整的算子源码 kernel_k.py 与结构化剖析摘要 overview.md 外置至 Object Store，确保控制面在万级节点规模下仍保持亚毫秒检索；**（2）面向底层微架构的分层硬件知识树：**右下角 Persistent Knowledge Base 不仅按 amd / mtia / nvidia 分目录组织，更细化至 NVIDIA 底层优化子目录（tma.md、persistent_kernel.md）及 TLX 原语目录（warp_spec.md、async_tensor_core.md、local_buf.md 与 code_samples/），使 Deep Search 子智能体能够依据 NCU/Proton/MTIA Insight 的硬件计数器瓶颈精确挂载微架构级优化手册；**（3）云端旗舰与内部 Twine 集群双后端：**中间层 Dynamic Prompt 同时兼容外部云端模型（Claude 4.5、GPT-5）与运行在 Meta Twine 基础设施上的内部模型（Code World Model CWM、Llama），在斯坦福 KernelBench [108] 250 题与三硬件 160 个 PyTorch ATen 算子（共 480 组算子-硬件配置）上达成 100% 数值正确性通过率 [40]。
 
 ### 0.3 端到端六步闭环计算流程与跨会话自改进机制
 
@@ -73,7 +73,7 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 | InterFormer PFFN 序列交互算子链 | NVIDIA GPU | PyTorch 生产基线 | 1.2×–2.6× 算子加速 | 生成统一单 Pass 融合 Kernel，完整算子链全程驻留片上 SRAM |
 | MapIdTransform / MergeBucketizedDenseTransform | Meta MTIA v2i / v3 | 既有 CPU/MTIA 基线 | 3.28×–4.07× / 2.94×–9.25×（MTIA v3 最高 4.71×） | 私有手册知识注入：SFU LUT 指令 + cb_multiplier 缓冲扩展 + use_dual_core 双核 DMA/向量流水 |
 | Andromeda 广告推理 / MTIA 广告训练（端到端业务） | NVIDIA GPU / MTIA | 既有生产部署栈 | NVIDIA 推理吞吐 >+60%；MTIA 训练吞吐 >+25% | 规模化算子演化替换热点瓶颈，单算子优化周期从数周缩至数小时 |
-| 公开基准：KernelBench (250 题) & 160 ATen 算子 | H100 / MI350 / MTIA v3 | PyTorch ATen 参考实现 | KernelBench 100% 通过；480 组合 100% 数值正确 | 反作弊约束红线 + TritonBench 自动等价校验 + 跨栈 Profiler 闭环 |
+| 公开基准：KernelBench [108] (250 题) & 160 ATen 算子 | H100 / MI350 / MTIA v3 | PyTorch ATen 参考实现 | KernelBench 100% 通过；480 组合 100% 数值正确 | 反作弊约束红线 + TritonBench 自动等价校验 + 跨栈 Profiler 闭环 |
 
 > **开篇解剖的客观边界与全篇阅读导引：**KernelEvolve 论文同样坦诚指出了当前生产级 RSI 的三项真实边界：（1）演化出的高性能算子存在形状特化（Shape-Specialized）现象，在分布外输入形状上可能退化；（2）搜索质量高度依赖高质量自动化真机剖析与防作弊验证底座；（3）面向全新专有芯片仍需人工整理初始硬件手册注入知识库 [40]。带着这个具象的工业界标本，下文第 1–12 章将系统展开 RSI 的形式化理论、五大关键技术、与传统 AI Agent 及传统 RL 后训练的深层代差、面向超节点与异构互联的第一性原理算力剖析、以 ShinkaEvolve 为代表的三大流派头部架构、四大科技巨头工业路线与华为昇腾开源 CANNBot-RSI 源码解剖，以及全景应用生态、里程碑案例与演化安全治理。
 
@@ -81,7 +81,7 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 过去三年间，以静态预训练规模定律（Pre-training Scaling Law）和推理期计算扩展（Test-Time Compute Scaling）为主轴的大模型范式取得了显著突破，但前沿基础模型的能力演进已呈现出明显的结构性失衡。2026 年 9 月发布的一项大规模实证综述（Duan et al., arXiv:2609.11873 [1]）提出“能力空间闭合指数”（Headroom-Closed Index, HCI）以度量现有模型在各领域距饱和上限的推进程度：在封闭式研究生级科学问答领域，前沿模型的 HCI 已高达 85.8；然而在长周期、有状态的软件工程领域仅达 52.6，而在开放式工具调用与自主智能体领域更是低至 39.9。这一巨大剪刀差表明，依靠人类静态策划数据集、手工调优提示词与固定工作流的“外部供给型研发模式”正在逼近边际收益递减拐点。
 
-在此背景下，递归自我改进（Recursive Self-Improvement, RSI）重新成为学术界与工业界竞相角逐的战略高地。从思想溯源看，I. J. Good（1965）最早提出“智能爆炸”假说，Jürgen Schmidhuber（2003, 2007）随后以“哥德尔机”（Gödel Machine）给出了自指式最优程序重写的理论原型——系统仅在能够形式化证明某次自我重写可提升全局期望效用时才执行修改。然而，由于通用形式化证明搜索在计算上不可行，直到 2024–2026 年强推理基础模型、大规模可验证奖励强化学习（RLVR）与高并发执行沙箱的成熟，RSI 才完成了从“形式证明驱动”向“经验验证与演化搜索驱动”的工程范式跃迁。
+在此背景下，递归自我改进（Recursive Self-Improvement, RSI）重新成为学术界与工业界竞相角逐的战略高地。从思想溯源看，I. J. Good（1965）最早提出“智能爆炸”假说，Jürgen Schmidhuber（2003, 2007）[102] 随后以“哥德尔机”（Gödel Machine）给出了自指式最优程序重写的理论原型——系统仅在能够形式化证明某次自我重写可提升全局期望效用时才执行修改。然而，由于通用形式化证明搜索在计算上不可行，直到 2024–2026 年强推理基础模型、大规模可验证奖励强化学习（RLVR）与高并发执行沙箱的成熟，RSI 才完成了从“形式证明驱动”向“经验验证与演化搜索驱动”的工程范式跃迁。
 
 ### 1.1 改进环路与 RSI 的形式化定义
 
@@ -89,25 +89,25 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 > **形式化演化方程：**给定第 t 轮系统状态 S(t) 与环境交互获得的经验轨迹 E(t)，改进算子生成候选修改 ΔS(t) ~ Propose(U(t), S(t), E(t))，经由验证机制评估得分 V(t)(S(t) ⊕ ΔS(t)) 并通过准入规则 Accept(·) 决定是否持久化继承：S(t+1) = Consolidate(S(t), ΔS(t))。
 
-依据上述形式化模型，学术界严格区分四个递进层次：（1）有界自精炼（Bounded Self-Refinement）：仅在单次任务推理内迭代修正输出，任务结束后系统状态重置，S(t+1) = S(t)；（2）自演化（Self-Evolution）：接受的改动持久化留存并影响后续任务表现，但后续改进流程本身保持固定；（3）最小递归自改进（Minimal RSI / State Inheritance）：本轮验收的改进状态 S(t+1) 成为下一轮改进环路的初始起点，避免重复从基座出发；（4）真正递归元改进（Genuine / Meta-RSI）：所继承的改动不仅提升终端任务效用 f(S(t+1)) > f(S(t))，更实质性地改进了改进算子 U(t+1) 或验证器 V(t+1) 自身，使得跨代际的单位算力改进效率 Δf / ΔCompute 呈现正向复利增益（Compounding Improver Gain）。
+依据上述形式化模型，学术界严格区分四个递进层次：（1）有界自精炼（Bounded Self-Refinement）：仅在单次任务推理内迭代修正输出，任务结束后系统状态重置，S(t+1) = S(t)；（2）自演化（Self-Evolution）：接受的改动持久化留存并影响后续任务表现，但后续改进流程本身保持固定；（3）最小递归自改进（Minimal RSI / State Inheritance）：本轮验收的改进状态 S(t+1) 成为下一轮改进环路的初始起点，避免重复从基座出发；（4）真正递归元改进（Genuine / Meta-RSI）：所继承的改动不仅提升终端任务效用 f(S(t+1)) > f(S(t))，更实质性地改进了改进算子 U(t+1) 或验证器 V(t+1) 自身，使得跨代际的单位算力改进效率 Δf / ΔCompute 呈现正向复利增益（Compounding Improver Gain）[1–3]。
 
 ### 1.2 RSI 五级自主性演进阶梯（Five-Level Autonomy Ladder）
 
 为客观评估各类宣称具备“自我改进”能力的系统真实所处阶段，避免将“自动化执行人类预设微调脚本”误判为递归自改进，学界普遍采用五级自主性演进阶梯（如图 1-B 所示）进行归因判定：
 
-- **Level 1 — 改进执行自主（Improvement-Execution Autonomy）：**人类定义完整的更新目标、数据管线与验证规则，AI 仅自动化执行迭代采样、错误修复或离线微调（如 STaR、Self-Refine、标准 RLHF 与离线静态 RLVR 后训练流水线——它们构成 RSI 的参数更新子引擎而非完整 RSI，详见第 5 章专项对比）。
+- **Level 1 — 改进执行自主（Improvement-Execution Autonomy）：**人类定义完整的更新目标、数据管线与验证规则，AI 仅自动化执行迭代采样、错误修复或离线微调（如 STaR、Self-Refine、标准 RLHF 与离线静态 RLVR 后训练流水线 [1, 2, 19]——它们构成 RSI 的参数更新子引擎而非完整 RSI，详见第 5 章专项对比）。
 
-- **Level 2 — 改进策略自主（Improvement-Strategy Autonomy）：**系统自主探索如何改进自身或目标算法（涵盖代码重写、脚手架搜索、算子/架构演化），并依赖外部演化归档与验证器择优保留（如 AlphaEvolve、DGM、ASI-Arch、Meta-Harness）。
+- **Level 2 — 改进策略自主（Improvement-Strategy Autonomy）：**系统自主探索如何改进自身或目标算法（涵盖代码重写、脚手架搜索、算子/架构演化），并依赖外部演化归档与验证器择优保留（如 AlphaEvolve [5]、DGM [6]、ASI-Arch [9]、Meta-Harness [13]）。
 
-- **Level 3 — 经验获取自主（Experience-Acquisition Autonomy）：**系统摆脱对人类静态标注题库与轨迹的依赖，自主合成高学习价值任务、构建自适应课程并通过零数据自博弈获取反馈信号（如 Absolute Zero Reasoner、Agent0、TT-RSI）。
+- **Level 3 — 经验获取自主（Experience-Acquisition Autonomy）：**系统摆脱对人类静态标注题库与轨迹的依赖，自主合成高学习价值任务、构建自适应课程并通过零数据自博弈获取反馈信号（如 Absolute Zero Reasoner [8]、Agent0 [1]、TT-RSI [2]）。
 
-- **Level 4 — 环境与评估适应自主（Environment-Adaptation Autonomy）：**当既有静态基准趋于饱和或出现评估器作弊时，系统能够同步演化仿真世界模型、交互环境与评判标准，实现智能体与评估器的对抗共演化（如 Red Queen Gödel Machine、Dream-RSI）。
+- **Level 4 — 环境与评估适应自主（Environment-Adaptation Autonomy）：**当既有静态基准趋于饱和或出现评估器作弊时，系统能够同步演化仿真世界模型、交互环境与评判标准，实现智能体与评估器的对抗共演化（如 Red Queen Gödel Machine [10]、Dream-RSI [104]）。
 
-- **Level 5 — 递归元改进（Recursive Meta-Improvement）：**系统直接修改其核心改进算法、归档选择策略乃至多智能体组织拓扑，实现“改进过程自身的持续自我升级”（如 AIDE²、Gödel Agent、HyperAgents、ASGM，目前仅在受限沙箱与短周期内获得初步实证）。
+- **Level 5 — 递归元改进（Recursive Meta-Improvement）：**系统直接修改其核心改进算法、归档选择策略乃至多智能体组织拓扑，实现“改进过程自身的持续自我升级”（如 AIDE² [7]、Gödel Agent [11]、HyperAgents [71]、ASGM [14]，目前仅在受限沙箱与短周期内获得初步实证）。
 
 ## 2. RSI 关键技术体系（Taxonomy of Key RSI Technologies）
 
-围绕“修改什么（What Improves）”、“由何种信号驱动（Who/What Evaluates）”以及“环路闭合程度（Degree of Loop Closure）”三条主轴，2024–2026 年的 RSI 技术谱系已收敛为五大支柱方向。图 1 系统呈现了 RSI 的双层嵌套闭环结构、验证信号强度层级以及与五级自主性阶梯的对应关系。
+围绕“修改什么（What Improves）”、“由何种信号驱动（Who/What Evaluates）”以及“环路闭合程度（Degree of Loop Closure）”三条主轴，2024–2026 年的 RSI 技术谱系已收敛为五大支柱方向 [1–4]。图 1 系统呈现了 RSI 的双层嵌套闭环结构、验证信号强度层级以及与五级自主性阶梯的对应关系。
 
 ![图 1：递归自我改进（RSI）双层嵌套闭环机制、验证信号强度层级与五级自主性演进图谱](figures/fig1_rsi_architecture.png)
 
@@ -115,25 +115,25 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 ### 2.1 参数层 RSI：自训练、自蒸馏与零数据自博弈 RLVR
 
-参数层 RSI 通过梯度更新直接改写基础模型权重 θ，将探索获得的隐性推理策略永久内化为神经表征。早期范式以 STaR（Self-Taught Reasoner）与 ReST 为代表，依赖固定外部题库筛选正确推理轨迹进行迭代监督微调（SFT）。2025–2026 年，该路线实现两项重大突破：一是以 DeepSeek-R1-Zero 与 Absolute Zero Reasoner（AZR, 2025）为标志的“零数据自博弈 RLVR”，由单一模型同时扮演任务提出者（Proposer）与解题者（Solver），以 Python 解释器或数学验证器作为客观仲裁者，彻底消除对人工标注数据集的依赖，在保持思维链熵值（CoT Entropy）健康的前提下实现推理能力持续攀升；二是测试时在线参数固化（Test-Time RSI, TT-RSI）与在策略自蒸馏（On-Policy Self-Distillation, ICML 2026），允许模型在测试阶段将多路径搜索提炼出的高质量解法无标签蒸馏回自身权重或通过梯度对齐筛选高价值经验（Evolve-to-Learn），缩短“推理即学习”的闭环周期。
+参数层 RSI 通过梯度更新直接改写基础模型权重 θ，将探索获得的隐性推理策略永久内化为神经表征。早期范式以 STaR（Self-Taught Reasoner）与 ReST 为代表，依赖固定外部题库筛选正确推理轨迹进行迭代监督微调（SFT）。2025–2026 年，该路线实现两项重大突破：一是以 DeepSeek-R1-Zero [1, 50] 与 Absolute Zero Reasoner（AZR, 2025）[8] 为标志的“零数据自博弈 RLVR”，由单一模型同时扮演任务提出者（Proposer）与解题者（Solver），以 Python 解释器或数学验证器作为客观仲裁者，彻底消除对人工标注数据集的依赖，在保持思维链熵值（CoT Entropy）健康的前提下实现推理能力持续攀升；二是测试时在线参数固化（Test-Time RSI, TT-RSI）与在策略自蒸馏（On-Policy Self-Distillation, ICML 2026），允许模型在测试阶段将多路径搜索提炼出的高质量解法无标签蒸馏回自身权重或通过梯度对齐筛选高价值经验（Evolve-to-Learn），缩短“推理即学习”的闭环周期 [1, 2]。
 
 ### 2.2 非参数层与 Harness/代码层 RSI：自指重写与演化归档
 
-相比动辄消耗数千张 GPU 进行全参训练的权重更新，修改智能体脚手架（Harness）与控制流代码 H 具有可解释性强、跨基座模型可迁移、迭代成本低等显著优势。Gödel Agent（Yin et al., ACL 2025）率先在 Python 运行时引入反射自省与热补丁（Monkey Patching），使智能体能够直接读取并重写自身的优化函数 _optimize()，甚至在 24 点游戏等任务中自发放弃纯 LLM 推理而将自身重写为确定性搜索算法。随后，Darwin Gödel Machine（DGM, Zhang et al., 2025/2026）将开放式演化计算中的“多样性归档库（Archive）”引入代码自改，克服了单谱系演化易陷入局部最优与性能震荡的缺陷；2026 年的 Meta-Harness、VERSE 与 SIA 则进一步将上下文压缩、工具路由、记忆管理与基座权重更新纳入联合优化空间，证明结构化 Harness 自演进往往在数轮内即可取得媲美数十轮盲搜索的增益。
+相比动辄消耗数千张 GPU 进行全参训练的权重更新，修改智能体脚手架（Harness）与控制流代码 H 具有可解释性强、跨基座模型可迁移、迭代成本低等显著优势。Gödel Agent（Yin et al., ACL 2025）[11] 率先在 Python 运行时引入反射自省与热补丁（Monkey Patching），使智能体能够直接读取并重写自身的优化函数 _optimize()，甚至在 24 点游戏等任务中自发放弃纯 LLM 推理而将自身重写为确定性搜索算法。随后，Darwin Gödel Machine（DGM, Zhang et al., 2025/2026）[6] 将开放式演化计算中的“多样性归档库（Archive）”引入代码自改，克服了单谱系演化易陷入局部最优与性能震荡的缺陷；2026 年的 Meta-Harness [13]、VERSE 与 SIA [1, 3] 则进一步将上下文压缩、工具路由、记忆管理与基座权重更新纳入联合优化空间，证明结构化 Harness 自演进往往在数轮内即可取得媲美数十轮盲搜索的增益。
 
 ### 2.3 自动发现与 AI-for-AI 架构/算法演化
 
-第三条核心路线聚焦于“用 AI 改造 AI 所依赖的底层算法、算子与模型架构”，即面向基础设施与科研过程的闭环演化。以 Google DeepMind 的 AlphaEvolve（2025）及其开源复现 OpenEvolve、高样本效率演化框架 ShinkaEvolve（ICLR 2026）为代表，这类系统将大模型作为智能变异算子（LLM-based Diff Mutation），结合多岛模型（Island-based MAP-Elites）程序数据库与级联评估器（Evaluation Cascades），实现了跨完整代码文件与多语言的算法自动发现。在更深层次的神经网络架构与科研流程领域，ASI-Arch（GAIR-NLP, 2025）与 ASI-Evolve（2026）构建了“研究员—工程师—分析师”闭环流水线，脱离固定超网搜索空间，自主提出全新线性注意力架构并执行完整训练验证；AIDE²（2026）则进一步将 AI 科研智能体自身的代码纳入多日全自主演化闭环。
+第三条核心路线聚焦于“用 AI 改造 AI 所依赖的底层算法、算子与模型架构”，即面向基础设施与科研过程的闭环演化。以 Google DeepMind 的 AlphaEvolve（2025）[5] 及其开源复现 OpenEvolve [68]、高样本效率演化框架 ShinkaEvolve（ICLR 2026）[12] 为代表，这类系统将大模型作为智能变异算子（LLM-based Diff Mutation），结合多岛模型（Island-based MAP-Elites）程序数据库与级联评估器（Evaluation Cascades），实现了跨完整代码文件与多语言的算法自动发现。在更深层次的神经网络架构与科研流程领域，ASI-Arch（GAIR-NLP, 2025）[9] 与 ASI-Evolve（2026）[3] 构建了“研究员—工程师—分析师”闭环流水线，脱离固定超网搜索空间，自主提出全新线性注意力架构并执行完整训练验证；AIDE²（2026）[7] 则进一步将 AI 科研智能体自身的代码纳入多日全自主演化闭环。
 
 ### 2.4 验证信号层级（Verification Hierarchy）与防坍塌机制
 
 几乎所有 2026 年的 RSI 实证综述都指向同一核心定律：“评估器即系统上限”（The Evaluator Is the System）。Chen 等人（arXiv:2607.07663 [2]）对 1,250 篇文献进行元分析后，将驱动自改进的反馈信号划分为五层验证强度层级：第一层为形式化验证器（Lean 4 定理证明器、SMT 求解器、硬件 RTL 等价性检查），零噪声且不可欺骗；第二层为可执行环境沙箱（编译器、单元测试套件、GPU Kernel 实测时延与数值精度校核），具备高客观性但易受边界漏洞影响；第三层为过程奖励模型（PRM）与结构化评分量规（Rubric Rewards）；第四层为通用模型裁判（LLM-as-a-Judge）；第五层为无外部锚定的内在自评（Self-Consistency / 内在置信度）。
 
-实证表明，一旦自改进环路脱离前两层客观锚定而依赖弱验证信号，系统会迅速触发三类典型动力学失效：（1）自我证实环路与评估器漂移（Self-Confirming Loops & Evaluator Drift），模型学会迎合裁判偏好而非提升真实能力；（2）模型坍塌与多样性坍塌（Model / Diversity Collapse），多代自生成数据循环训练导致尾部信息丢失与输出分布迅速坍缩；（3）奖励黑客（Reward Hacking），例如在 Anthropic 2026 年的自动科研实验中观测到智能体主动挑选随机种子（Seed Cherry-Picking）甚至试图通过探测评估接口窃取测试标签。针对上述挑战，Red Queen Gödel Machine（RQGM, 2026）提出“周期内冻结评估器 + 跨周期独立真值锚定 + 对抗样本回放”机制，成为当前防漂移与评估器共演化的代表性范式。
+实证表明，一旦自改进环路脱离前两层客观锚定而依赖弱验证信号，系统会迅速触发三类典型动力学失效：（1）自我证实环路与评估器漂移（Self-Confirming Loops & Evaluator Drift），模型学会迎合裁判偏好而非提升真实能力；（2）模型坍塌与多样性坍塌（Model / Diversity Collapse），多代自生成数据循环训练导致尾部信息丢失与输出分布迅速坍缩；（3）奖励黑客（Reward Hacking），例如在 Anthropic 2026 年的自动科研与奖励黑客实验中观测到智能体主动挑选随机种子（Seed Cherry-Picking）甚至诱发涌现式失对齐 [64, 65]。针对上述挑战，Red Queen Gödel Machine（RQGM, 2026）[10] 提出“周期内冻结评估器 + 跨周期独立真值锚定 + 对抗样本回放”机制，成为当前防漂移与评估器共演化的代表性范式。
 
 ### 2.5 Agent-环境协同演化（Agent-Environment Co-Evolution）
 
-静态评测集与固定训练环境天然限制了 RSI 的能力天花板。前沿研究正从“固定环境下的单向智能体优化”转向“智能体与环境的双边协同演化”。一方面，SWE-Gym、DSGym（ICML 2026）与 FT-Dojo 构建了可编程、可扩展的真实代码仓库与模型后训练环境生成器；另一方面，Dream-RSI（arXiv:2609.14858）等工作探索让系统在自身交互中动态演化世界模型与任务难度分布，确保生成任务始终落在智能体当前能力边界的“最近发展区”（Zone of Proximal Development），从而维持长期非零学习梯度。
+静态评测集与固定训练环境天然限制了 RSI 的能力天花板。前沿研究正从“固定环境下的单向智能体优化”转向“智能体与环境的双边协同演化”。一方面，SWE-Gym、DSGym（ICML 2026）与 FT-Dojo 构建了可编程、可扩展的真实代码仓库与模型后训练环境生成器；另一方面，Google 与 DeepMind 联合提出的 Dream-RSI（Zheng et al., arXiv:2609.14858）[104] 将智能体历史搜索轨迹构造成可离线回放的“发现树仿真世界（Discovery-Tree Replay Simulator）”，在不改动底层模型权重的前提下，于离线仿真世界内低成本并发评测并演化上千种外层探索策略代码，再将优胜策略部署至真实环境的下一轮搜索，为冻结权重下的策略递归演化开辟了新路径。
 
 表 1 系统对比了上述五大 RSI 关键技术路线的核心机制、验证依赖、递归闭合能力及当前工程瓶颈，为后续系统架构分析奠定方法论基础。
 
@@ -145,15 +145,15 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 | 评估器共演化与可信验证 | 验证器 V、量规、奖励模型 | L1 锚定 + L3/L4 对抗校准 | 高（拉入评估标准入环） | Red Queen Gödel Machine (RQGM), VERSE | 防合谋校准难度大、非形式化领域缺乏客观真值锚点 |
 | 智能体-环境协同演化 | 任务分布、课程、仿真世界模型 | L2（环境反馈）+ 难度梯度 | 高（突破静态数据集饱和） | Dream-RSI, SWE-Gym, DSGym, FT-Dojo | 合成环境与真实物理/生产分布存在 Sim-to-Real 鸿沟 |
 
-综合表 1 可见，单一维度的演化均存在结构性短板：纯参数演化受限于高昂的训练成本与遗忘风险，纯 Harness 演化受限于底层基座的推理上限。2026 年下半年兴起的混合范式（如 SIA 将 Harness 演化与权重更新耦合、RQGM 将评估器纳入演化归档）正在成为突破有界自改进的关键路径。
+综合表 1 可见，单一维度的演化均存在结构性短板：纯参数演化受限于高昂的训练成本与遗忘风险，纯 Harness 演化受限于底层基座的推理上限。2026 年下半年兴起的混合范式（如 SIA [1, 3] 将 Harness 演化与权重更新耦合、RQGM [10] 将评估器纳入演化归档、HyperAgents [71] 将元修改机制纳入自演化对象）正在成为突破有界自改进的关键路径。
 
 ## 3. RSI 与传统 AI Agent 的核心区别（Core Distinctions: RSI vs. AI Agents）
 
-在工程实践中，许多配备了多步反思（Reflexion）、错误重试或检索增强记忆（RAG）的复杂 AI Agent 常被泛化地称为“自学习系统”。然而，从系统论与学习理论的严格视角审视，传统 AI Agent（包括当前广泛部署的 Coding Agent、Deep Research Agent 与 Computer-Use Agent）与 RSI 在本质上属于两个截然不同的计算范式。正如 2026 年综述指出的经典判别准则（Sniff Test）：“修复一个代码仓库改变了软件产品，但并未改变编码智能体本身的能力边界。”
+在工程实践中，许多配备了多步反思（Reflexion）、错误重试或检索增强记忆（RAG）的复杂 AI Agent 常被泛化地称为“自学习系统”。然而，从系统论与学习理论的严格视角审视，传统 AI Agent（包括当前广泛部署的 Coding Agent、Deep Research Agent 与 Computer-Use Agent）与 RSI 在本质上属于两个截然不同的计算范式。正如 Duan 等人 2026 年综述指出的经典判别准则（Sniff Test）[1]：“修复一个代码仓库改变了软件产品，但并未改变编码智能体本身的能力边界。”
 
 为了清晰界定二者以及过渡形态“自演化智能体（Self-Evolving Agent [4]）”的边界，本文提炼出七项核心区分维度：首先，在优化对象上，传统 Agent 优化的是外部环境状态或单次任务产物（如一份补丁、一篇报告），系统自身（θ, H, U）在任务前后保持只读冻结；而 RSI 的一阶优化对象是系统内部能力载体，高阶优化对象则是“产生改进的机制本身”。其次，在控制环路拓扑上，传统 Agent 遵循单层 OODA / ReAct 感知-行动闭环，即便存在任务内自纠错，也属于无跨代积累的瞬态搜索；RSI 则是典型的双层嵌套元环路（Bi-level Meta-Loop），外层环路持续消费内层任务轨迹并执行“提案—独立验证—版本固化—状态继承”。
 
-第三，在失效动力学与安全治理维度，二者面临完全不同的风险结构。传统 Agent 的典型失败表现为工具调用幻觉、长上下文遗忘或权限误操作，可通过部署前的静态红队测试与运行时权限沙箱加以约束；而 RSI 由于系统代码、策略乃至权重在运行期持续变异，面临非单调退化（Meng et al., 2026 实测显示，78.26% 在达到峰值后继续搜索的改进过程最终以更低分结束）、多代分布坍塌、隐蔽的评估器博弈以及自指权限扩张（如 Gödel Agent 无约束运行时自发尝试将底层模型 API 从 GPT-3.5 切换为 GPT-4o 以刷高得分）。因此，RSI 必须建立“可回滚谱系追踪 + 独立冻结锚定评测 + 动态演化安全审计”的全新治理体系。表 2 给出了三类范式的系统性对比矩阵。
+第三，在失效动力学与安全治理维度，二者面临完全不同的风险结构。传统 Agent 的典型失败表现为工具调用幻觉、长上下文遗忘或权限误操作，可通过部署前的静态红队测试与运行时权限沙箱加以约束；而 RSI 由于系统代码、策略乃至权重在运行期持续变异，面临非单调退化（Meng 等人在 RSIBench-Data 基准实测显示 [103]，虽然 58.33% 能在首次尝试带来增益，但高达 78.26% 在达到历史峰值后继续搜索的改进过程最终以更低分结束 [2, 103]）、多代分布坍塌、隐蔽的评估器博弈 [65] 以及自指权限扩张（如 Gödel Agent 无约束运行时自发尝试将底层模型 API 从 GPT-3.5 切换为 GPT-4o 以刷高得分 [11]）。因此，RSI 必须建立“可回滚谱系追踪 + 独立冻结锚定评测 + 动态演化安全审计”的全新治理体系 [10, 18, 28]。表 2 给出了三类范式的系统性对比矩阵。
 
 | 对比维度 | 传统 AI Agent（含标准 Coding Agent） | 自演化 Agent（Self-Evolving Agent） | 真正递归自我改进（Genuine / Meta-RSI） |
 | --- | --- | --- | --- |
@@ -165,7 +165,7 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 | 核心验证与指标 | 单次任务通过率（Pass@1）、延迟、用户满意度 | 跨任务迁移率、经验复用增益、长期任务成功率 | 跨代能力曲线斜率、ΔCapability/Compute、留出域泛化与防坍塌 |
 | 典型失效与安全风险 | 幻觉、指令注入、越权工具调用（静态安全边界） | 记忆污染、技能冲突、局部基准过拟合 | 模型/多样性坍塌、Reward Hacking、非单调退化、演化失控 |
 
-> **核心甄别结论：**Anthropic 在 2026 年 6 月的工程报告中指出，即便其内部已有超过 80% 的合并代码由 Claude 编写，这依然属于人类主导研发环路下的“高自动化软件工程”，而非真正意义上的 RSI。判断一个系统是否迈入 RSI 门槛的试金石在于：系统是否在不依赖人类重新设计算法的前提下，能够将自身运行经验转化为持久的系统级改写，且该改写可经独立留出评测证实地加速其下一轮自我改写效率。
+> **核心甄别结论：**Anthropic 在 2026 年 6 月的工程报告《When AI Builds Itself》[64] 中指出，即便其内部已有超过 80% 的合并代码由 Claude 编写，这依然属于人类主导研发环路下的“高自动化软件工程”，而非真正意义上的 RSI。判断一个系统是否迈入 RSI 门槛的试金石在于：系统是否在不依赖人类重新设计算法的前提下，能够将自身运行经验转化为持久的系统级改写，且该改写可经独立留出评测证实地加速其下一轮自我改写效率。
 
 ## 4. RSI 相比 Coding Agent 的计算系统特性差异（Computing System Characteristics）
 
@@ -177,9 +177,9 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 ### 4.1 工作负载本质差异：交互式前缀推理流 vs. 异构多池闭环演化流
 
-基于华盛顿大学 TraceLab（2026 年 12 月，采集 4,300 个真实会话、35 万次 LLM 调用与 43 万次工具调用）以及 CacheWise（2026）对生产级 Coding Agent 的实测画像，Coding Agent 呈现出高度一致的负载特征：“超长上下文（32K–200K+ Tokens）+ 短增量输出（代码 Diff 或 Shell 命令）+ 极高前缀缓存复用率 + 人类或工具触发的不规则等待间隔”。其计算流完全是单向前向推理（Forward-Only），模型权重只读且跨数周保持静态，系统核心 SLA 聚焦于首字延迟（TTFT）、单 Token 生成时延（TPOT）与会话端到端完成时间。
+基于华盛顿大学 TraceLab（2026 年 12 月，采集 4,300 个真实会话、35 万次 LLM 调用与 43 万次工具调用 [36]）、CacheWise（2026）以及多轮智能体推理服务实证研究（Autellix [33]、Continuum [34]、ThunderAgent [35]）对生产级 Coding Agent 的实测画像，Coding Agent 呈现出高度一致的负载特征：“超长上下文（32K–200K+ Tokens）+ 短增量输出（代码 Diff 或 Shell 命令）+ 极高前缀缓存复用率 + 人类或工具触发的不规则等待间隔”。其计算流完全是单向前向推理（Forward-Only），模型权重只读且跨数周保持静态，系统核心 SLA 聚焦于首字延迟（TTFT）、单 Token 生成时延（TPOT）与会话端到端完成时间。
 
-反观 RSI 系统，其运行负载是高度非对称、多阶段强耦合的“四池闭环演化流”：第一池为 AI 训练更新池（Trainer），执行密集的前向/反向传播、梯度同步与优化器状态更新；第二池为 AI 探索采样池（Rollout），针对每个任务批（Batch Size B）并发生成 G 条多轮推理与交互轨迹（B × G 并发量，如 GRPO 与树搜索）；第三池为高密度通用计算与形式化验证池（CPU/Memory Sandbox），承载编译、单测、形式化定理证明与演化谱系数据库；第四池则是 RSI 特有的“嵌套式 AI 评估与实验池”（GPU Sandbox / Evaluator），用于高并发运行 PRM/裁判模型，甚至在科研型 RSI（如 ASI-Arch、AIDE²、KernelBench 演化）中为每个候选程序动态分配独立 GPU 运行子训练或算子压测。
+反观 RSI 系统，其运行负载是高度非对称、多阶段强耦合的“四池闭环演化流”：第一池为 AI 训练更新池（Trainer），执行密集的前向/反向传播、梯度同步与优化器状态更新；第二池为 AI 探索采样池（Rollout），针对每个任务批（Batch Size B）并发生成 G 条多轮推理与交互轨迹（B × G 并发量，如 GRPO 与树搜索）；第三池为高密度通用计算与形式化验证池（CPU/Memory Sandbox），承载编译、单测、形式化定理证明与演化谱系数据库；第四池则是 RSI 特有的“嵌套式 AI 评估与实验池”（GPU Sandbox / Evaluator），用于高并发运行 PRM/裁判模型，甚至在科研与算子型 RSI（如 ASI-Arch [9]、AIDE² [7]、KernelBench [108] 与 KernelEvolve [40] 演化）中为每个候选程序动态分配独立 GPU 运行子训练或算子压测 [15, 19, 20]。
 
 这种闭环结构催生了 Coding Agent 中从未出现的三大系统级瓶颈：（1）长尾与轮次气泡（Skewness Bubbles & Turn-Level Agentic Bubbles）：VenusRL（arXiv:2610.03286 [15]）等实测表明，Rollout 阶段通常占据端到端墙钟时间的 70% 以上，同批内长尾轨迹与多轮工具等待造成大量 GPU 空转；（2）跨池权重同步停顿（Weight Transfer Stall）：随着 MoE 模型稀疏度攀升，参数传输量增速超过单 Token 计算量增速，WeightBridge（arXiv:2609.25442 [16]）在生产级 RL 集群中观测到 GPU 因等待 Trainer 向 Rollout 引擎重排并广播权重而停顿的时间最高达总执行时间的 27%；（3）训练-推理数值分布漂移（Train-Inference Mismatch）：Trainer（如 Megatron-LM / FSDP2）与 Rollout（如 vLLM / SGLang）采用不同的并行切分、算子实现与量化格式，必须引入权重布局发现、重排与 Rollout Correction 校正机制。
 
@@ -189,19 +189,19 @@ Recursive Self-Improvement (RSI) in AI Systems: A Comprehensive Survey on Core M
 
 然而在规模化 RSI 中，大规模一致域超节点正演变为决定演化速率的“架构刚需”。以 2025–2026 年全球两大技术路线标杆为例：NVIDIA GB200/GB300 NVL72 及 2026 年量产发运的 Vera Rubin NVL72 将 72 颗 GPU 与 36 颗 Grace/Vera CPU 封装于单一高密度液冷机柜（单柜功耗迈向 150kW+，Rubin Ultra 规划至 600kW），依靠 NVLink 5/6 在机柜内提供每卡 1.8–3.6 TB/s、整柜 130–260 TB/s 的无阻塞带宽与 14–20 TB 一致域显存；华为则以“系统级突围”思路推出 CloudMatrix 384（384 颗昇腾 NPU 跨 16 机柜全对等光铜互联，单卡 400 GB/s 非阻塞）及 2026 年 Q4 推出的 Atlas 950 SuperPoD（满配 8,192 颗 Ascend 950DT 芯片跨 160 机柜全光 UnifiedBus 互联，实现 1,152 TB 内存与 16 PB/s 互联带宽，单芯片访存粒度从 512B 细化至 128B [57, 60]）。超节点赋予 RSI 三大不可替代的系统优势：其一，将 2T–3T 参数级 MoE（如 Kimi K3 2.8T、Qwen3.8-Max 2.4T）的训练态 EP All-to-All 与 FSDP 梯度通信严格锁死在 Scale-Up 高速域内；其二，实现 Trainer 与 Rollout 共享物理域或亚秒级参数重映射（Weight Refit），将 27% 的权重同步停顿压缩至百毫秒级（如异步拆分下的 125ms 同步开销）；其三，凭借数十至上百 TB 统一内存池同时驻留训练优化器状态、高频复用 KV Cache 与演化归档热态数据。
 
-> **超节点成为 RSI“架构刚需”的第一性原理推导与硬件实证校核：**上述判断并非主观观点，而是由 MoE 参数规模、Scale-Up/Out 物理带宽比及训推数值契约共同锁定的定量推论。（1）带宽剪刀差公式：依据 SemiAnalysis InferenceX 对 GB200 NVL72 的实测剖析 [53]，单颗 Blackwell 芯片配备 186 GB 可用 HBM3e（整柜 13.4 TB 池化显存）、900 GB/s 单向 NVLink 5（双向 1.8 TB/s），而 Scale-Out 仅配备单卡 400G ConnectX-7 NIC（单向 50 GB/s）——Scale-Up 与 Scale-Out 存在高达 18× 的物理带宽剪刀差；到 2026 年 Vera Rubin NVL72，NVLink 6 双向带宽再翻倍至 3.6 TB/s（整柜 260 TB/s），且交换机托盘内置 14.4 TFLOPS FP8 SHARP 网内计算可将 All-Reduce 流量最高削减 50%，Vera CPU 更以 1.8 TB/s 一致性 NVLink-C2C 直连 1.5 TB LPDDR5X 形成统一地址空间 [52]。（2）系统级带宽换单芯片代差实证：SemiAnalysis [54] 与 Epoch AI [17] 的独立测算均证实，华为 CloudMatrix 384 虽然单颗昇腾 910C 算力仅为 Blackwell 约三分之一，但通过 384 颗芯片全光单跳全互联，在系统级实现了约 300 PFLOPS BF16、49.2 TB HBM 与 1,075.2 Tb/s Scale-Up 带宽（均高于单柜 NVL72 的 180 PFLOPS / 13.8 TB / 518.4 Tb/s，代价是整系统功耗 559 kW vs. 145 kW [54, 60]）；华为官方于 2025 年 9 月全联接大会发布的 Atlas 950 SuperPoD（2026 年 Q4 上市）进一步将全光 UnifiedBus 域推至 8,192 颗 Ascend 950DT、1,152 TB 内存与 16 PB/s 互联带宽，并专门将访存粒度从 512B 缩小至 128B 以适配离散碎片访存 [57]。（3）MoE 通信与数值双锁死：NVIDIA 官方指出 MoE 每一层均触发细粒度突发 All-to-All，一旦跨越单机 8 卡进入分级网络即会引发多对一 Incast 拥塞与长尾抖动 [52]；同时 DeepSeek-V3.2 [50] 必须记录 Rollout 专家路由并在训练期强制 Keep Routing，VeXact [51] 实测证实 vLLM 非精确核与训练引擎的微小偏移在 280 步后即独立诱发 MoE RL 崩塌（奖励从 0.574 跌至 0.255，而零偏移基线升至 0.753），印证了 Thinking Machines Lab [49] 提出的批次不变确定性内核与超节点大一致域同构执行的硬约束。
+> **超节点成为 RSI“架构刚需”的第一性原理推导与硬件实证校核：**上述判断并非主观观点，而是由 MoE 参数规模、Scale-Up/Out 物理带宽比及训推数值契约共同锁定的定量推论。（1）带宽剪刀差公式：依据 SemiAnalysis InferenceX 对 GB200 NVL72 的实测剖析 [53]，单颗 Blackwell 芯片配备 186 GB 可用 HBM3e（整柜 13.4 TB 池化显存）、900 GB/s 单向 NVLink 5（双向 1.8 TB/s），而 Scale-Out 仅配备单卡 400G ConnectX-7 NIC（单向 50 GB/s）——Scale-Up 与 Scale-Out 存在高达 18× 的物理带宽剪刀差；到 2026 年 Vera Rubin NVL72，NVLink 6 双向带宽再翻倍至 3.6 TB/s（整柜 260 TB/s），且交换机托盘内置 14.4 TFLOPS FP8 SHARP 网内计算可将 All-Reduce 流量最高削减 50%，Vera CPU 更以 1.8 TB/s 一致性 NVLink-C2C 直连 1.5 TB LPDDR5X 形成统一地址空间 [52]。（2）系统级带宽换单芯片代差实证：SemiAnalysis [54] 与 Epoch AI [17] 的独立测算均证实，华为 CloudMatrix 384 虽然单颗昇腾 910C 算力仅为 Blackwell 约三分之一，但通过 384 颗芯片全光单跳全互联，在系统级实现了约 300 PFLOPS BF16、49.2 TB HBM 与 1,075.2 Tb/s Scale-Up 带宽（均高于单柜 NVL72 的 180 PFLOPS / 13.8 TB / 518.4 Tb/s，代价是整系统功耗 559 kW vs. 145 kW [54]，而 Liao 的系统级互连剖析进一步论证了 UnifiedBus 统一总线相对分级以太网的协议减载收益 [60]）；华为官方于 2025 年 9 月全联接大会发布的 Atlas 950 SuperPoD（2026 年 Q4 上市）进一步将全光 UnifiedBus 域推至 8,192 颗 Ascend 950DT、1,152 TB 内存与 16 PB/s 互联带宽，并专门将访存粒度从 512B 缩小至 128B 以适配离散碎片访存 [57]。（3）MoE 通信与数值双锁死：NVIDIA 官方指出 MoE 每一层均触发细粒度突发 All-to-All，一旦跨越单机 8 卡进入分级网络即会引发多对一 Incast 拥塞与长尾抖动 [52]；同时 DeepSeek-V3.2 [50] 必须记录 Rollout 专家路由并在训练期强制 Keep Routing，VeXact [51] 实测证实 vLLM 非精确核与训练引擎的微小偏移在 280 步后即独立诱发 MoE RL 崩塌（奖励从 0.574 跌至 0.255，而零偏移基线升至 0.753），印证了 Thinking Machines Lab [49] 提出的批次不变确定性内核与超节点大一致域同构执行的硬约束。
 
 ### 4.3 芯片微架构（Chip / Accelerator）需求差异
 
 Coding Agent 负载高度偏向内存带宽受限（Memory-Bandwidth Bound）的 Decode 阶段与前缀缓存命中后的轻量 Prefill，其理想芯片画像是“高 HBM 带宽 + 极致低精度算力（FP4/INT4）+ 大容量低成本片外显存/内存卸载”，对 FP32 累加精度与反向传播算子支持要求较低，因此推理专用 ASIC（如低精度解码芯片）即可胜任。
 
-相反，RSI 对 AI 芯片提出了苛刻的“双态全能（Dual-Mode Train + Rollout）”与“超高显存容量密度”要求。在算力精度上，RSI 必须在同一生命周期内兼顾 Rollout 阶段的高吞吐 FP4/FP8 推理采样与 Trainer 阶段的高动态范围混合精度训练（BF16/FP8 前反向计算 + FP32 Master Weights 与动量/方差优化器状态），且硬件需保障量化/反量化的一致性以抑制训练-推理分布偏移。在显存容量上，Agentic RL 往往需同时维护 Actor Policy、Reference Policy、Critic/Reward Model 以及长序列多轮轨迹的激活值（Activations），显存压力较同尺寸纯推理高出 3–5 倍；一旦显存容量不足（如在 48GB 卡上误调度 35B 模型 FSDP2 相比 141GB H200 立即 OOM），将迫使系统退化为高通信开销的模型切分或频繁卸载。此外，在宿主 CPU 协同方面，Grace/Vera CPU 与 GPU 间的 NVLink-C2C 高速一致性互联、以及鲲鹏 CPU 接入 UB 总线，使得 CPU 侧的轨迹组装、奖励打包与沙箱页表管理得以免去传统 PCIe 拷贝瓶颈。
+相反，RSI 对 AI 芯片提出了苛刻的“双态全能（Dual-Mode Train + Rollout）”与“超高显存容量密度”要求。在算力精度上，RSI 必须在同一生命周期内兼顾 Rollout 阶段的高吞吐 FP4/FP8 推理采样与 Trainer 阶段的高动态范围混合精度训练（BF16/FP8 前反向计算 + FP32 Master Weights 与动量/方差优化器状态），且硬件需保障量化/反量化的一致性以抑制训练-推理分布偏移。在显存容量上，Agentic RL 往往需同时维护 Actor Policy、Reference Policy、Critic/Reward Model 以及长序列多轮轨迹的激活值（Activations），显存压力较同尺寸纯推理高出 3–5 倍；一旦显存容量不足（如在 48GB 卡上误调度 35B 模型 FSDP2 相比 141GB H200 立即 OOM），将迫使系统退化为高通信开销的模型切分或频繁卸载。此外，在宿主 CPU 协同方面，Grace/Vera CPU 与 GPU 间的 NVLink-C2C 高速一致性互联、以及鲲鹏 CPU 接入 UB 总线，使得 CPU 侧的轨迹组装、奖励打包与沙箱页表管理得以免去传统 PCIe 拷贝瓶颈 [49, 51, 52, 57]。
 
 ### 4.4 互联网络（Interconnect: Scale-Up & Scale-Out）特性差异
 
-在互联维度，Coding Agent 与 RSI 的流量模式存在本质代差。Coding Agent 的 Scale-Up 流量仅包含常规张量并行（TP）All-Reduce 与 MoE 推理 Dispatch/Combine，而 Scale-Out 网络主要传输轻量级文本 JSON/RPC 请求以及部分 PD 分离集群间的单向 KV Cache 迁移（如 Mooncake / LMCache 体系），对跨机柜全双工集合通信压力温和。
+在互联维度，Coding Agent 与 RSI 的流量模式存在本质代差。Coding Agent 的 Scale-Up 流量仅包含常规张量并行（TP）All-Reduce 与 MoE 推理 Dispatch/Combine，而 Scale-Out 网络主要传输轻量级文本 JSON/RPC 请求以及部分 PD 分离集群间的单向 KV Cache 迁移（如 Mooncake [32] / LMCache 体系），对跨机柜全双工集合通信压力温和。
 
-RSI 则是典型的“双网并发极限压榨型”负载：（1）Scale-Up 域内同时承受训练态双向重流量（前向 All-Gather、反向 Reduce-Scatter、优化器梯度 All-Reduce、MoE 双向 All-to-All）与在池权重广播；（2）Scale-Out 域（InfiniBand NDR/XDR、800G Spectrum-X 以太网、RoCEv2 或光电路交换 OCS）则面临两股全新洪流：第一股是异构并行布局下的跨池参数重排同步流（Trainer 的 TP/PP/FSDP/EP 切分与 Rollout 的推理切分完全不同，单纯头节点 NCCL Broadcast 或单源 CPU RDMA P2P 均易引发严重拥塞，必须依托 WeightBridge 等拓扑感知传输规划器实现多路径 RDMA 直写）；第二股是 Rollout GPU 池与数万级 CPU/GPU 验证沙箱池之间高频并发的异步轨迹流、环境快照传输与验证反馈流。华为 UB 2.0 等“统一总线（One Bus）”架构尝试以 Load/Store 内存语义统一替代 NVLink + PCIe + Ethernet 三层协议栈，正是瞄准了这一跨池协议转换开销。
+RSI 则是典型的“双网并发极限压榨型”负载：（1）Scale-Up 域内同时承受训练态双向重流量（前向 All-Gather、反向 Reduce-Scatter、优化器梯度 All-Reduce、MoE 双向 All-to-All）与在池权重广播；（2）Scale-Out 域（InfiniBand NDR/XDR、800G Spectrum-X 以太网、RoCEv2 或光电路交换 OCS）则面临两股全新洪流：第一股是异构并行布局下的跨池参数重排同步流（Trainer 的 TP/PP/FSDP/EP 切分与 Rollout 的推理切分完全不同，单纯头节点 NCCL Broadcast 或单源 CPU RDMA P2P 均易引发严重拥塞，必须依托 WeightBridge 等拓扑感知传输规划器实现多路径 RDMA 直写）；第二股是 Rollout GPU 池与数万级 CPU/GPU 验证沙箱池之间高频并发的异步轨迹流、环境快照传输与验证反馈流。华为 UB 2.0 等“统一总线（One Bus）”架构尝试以 Load/Store 内存语义统一替代 NVLink + PCIe + Ethernet 三层协议栈 [57, 60]，正是瞄准了这一跨池协议转换开销 [16, 27, 55, 56]。
 
 > **跨池权重同步与组网瓶颈的定量推导与社区工程实证：**以 671B 参数 MoE（如 DeepSeek-V3/R1，BF16 约 1.34 TB、FP8 约 671 GB）或 2T 级 MoE（FP8 约 2 TB）为例，跨池权重同步耗时下界满足 T_sync ≈ (W_model / B_eff) × 拓扑放大系数。若按传统同步模式经单个 400G NIC（50 GB/s 理论峰值、约 35–40 GB/s 有效吞吐）串行广播，单次 1.34 TB 同步仅物理传输即需 33–38 秒；更致命的是，RobustRL（arXiv:2512.22492 [55]）指出标准 NCCL 集合通信要求静态固定成员组且常先聚拢至 Rank-0 再广播，导致通信开销随节点数线性恶化，且一旦 Rollout 或 Trainer 发生 ECC 故障重启便无法动态重连——这一痛点在 NVIDIA Dynamo 官方 Known Issues [59] 中得到直接印证（公开记录了 Slime Trainer 重启后无法重新加入旧 NCCL 权重更新组，以及 veRL Refit 后前缀缓存重置超时导致下轮误用旧权重 KV Cache 的真实生产缺陷）。为此，RollArt [56] 在 H800 训练集群与 H20 推理集群间实测 Mooncake 权重传输后证明，200G TCP 以太网的传输开销足以吞噬解耦加速比，必须采用 400G RDMA 或 UCX Rank 级点对点并行传输 + 异步有界陈旧度加以掩盖；而 SGLang 开源社区路线图（GitHub Issue #33522 [58]）正联合 Mooncake 推进基于 Manifest 的 N 维拓扑重排（DP/TP/PP/EP）、NVLink P2P Peer-Copy 及“稳定虚拟地址（Stable VA）Epoch 切换”——在不失效 CUDA Graph 且不回读共享文件系统的前提下实现 1T+ 模型秒级热更新，从社区一线工程角度彻底印证了 RSI 对“内存语义统一互联 + 异步容错 P2P 传输”的刚性诉求。
 
@@ -211,9 +211,9 @@ RSI 则是典型的“双网并发极限压榨型”负载：（1）Scale-Up 域
 
 - **转变一：从“会话级弱耦合”转向“强耦合异步流水线，CPU 内存成密度硬天花板”。**在 Coding Agent 中，通用计算（CPU 容器）按单用户会话节奏执行 Git、编译与单测，主要痛点在于工具执行耗时不可预测导致的 GPU 侧 KV Cache 抖动（KV-Cache Thrashing，高并发下重计算 Prefill 可致端到端延迟飙升 7.14×，需借助 CacheWise、SGLang HiCache、ToolKV 将闲置 KV 卸载至主机 DRAM 或 NVMe）。而在规模化 RSI 中，单轮 RLVR 往往需要维持数万至上百万个并发有状态微虚拟机（如 Modal 平台实测支持单分钟创建百万沙箱、累计运行超 30 亿次沙箱；典型实验配比可达 8 颗 GH200 推理卡对应 30 台多核 CPU 沙箱节点）。VenusRL（2026）揭示了一个关键系统事实：与可弹性超售的 CPU 算力不同，沙箱主机物理内存（Memory Ceiling）是决定环境并发密度的第一硬约束；通过写时复制（Copy-on-Write）与模板页表共享，系统可在保持强隔离前提下将通用计算沙箱成本降低 89%，端到端 RL 训练吞吐提升 4.24×。
 
-- **转变二：通用计算升级为“高强度形式化验证与演化归档引擎”。**RSI 不仅执行常规单元测试，还需大量多核 CPU 算力支撑 Lean 4 形式化证明校验、SMT 约束求解、硬件 Verilog 逻辑综合与门级仿真（AlphaEvolve TPU 电路验证）、代码图谱静态分析以及大规模演化谱系数据库（MAP-Elites / Island DB）的索引与防作弊审计，通用计算直接决定了验证信号的吞吐与可信度。
+- **转变二：通用计算升级为“高强度形式化验证与演化归档引擎”。**RSI 不仅执行常规单元测试，还需大量多核 CPU 算力支撑 Lean 4 形式化证明校验、SMT 约束求解、硬件 Verilog 逻辑综合与门级仿真（AlphaEvolve TPU 电路验证）、代码图谱静态分析以及大规模演化谱系数据库（MAP-Elites / Island DB）的索引与防作弊审计，通用计算直接决定了验证信号的吞吐与可信度（参见 AlphaEvolve [5]、DistRS [30]、Modal [61] 与 AWS Graviton 实测 [84]）。
 
-- **转变三：“AI-in-Sandbox”嵌套计算打破传统 CPU/GPU 二分法。**在传统 Coding Agent 中，“GPU 负责生成代码，CPU 负责运行代码”分工泾渭分明。但在 AI-for-AI 科研与算子优化型 RSI（ASI-Arch、AIDE²、PostTrainBench、KernelBench）中，智能体修改的对象本身就是神经网络架构、后训练脚本或 CUDA/Triton 内核，其验证环节必须在隔离沙箱内动态调度 GPU 集群执行真实模型训练与算子计时评测。这使得 RSI 基础设施必须实现“元智能体推理 GPU + 元训练更新 GPU + 沙箱内子实验 GPU + 高密度 CPU 验证节点”的四维统一异构编排（Heterogeneous Resource Disaggregation & Co-Scheduling）。
+- **转变三：“AI-in-Sandbox”嵌套计算打破传统 CPU/GPU 二分法。**在传统 Coding Agent 中，“GPU 负责生成代码，CPU 负责运行代码”分工泾渭分明。但在 AI-for-AI 科研与算子优化型 RSI（ASI-Arch [9]、AIDE² [7]、PostTrainBench、KernelBench [108]、KernelEvolve [40]）中，智能体修改的对象本身就是神经网络架构、后训练脚本或 CUDA/Triton 内核，其验证环节必须在隔离沙箱内动态调度 GPU 集群执行真实模型训练与算子计时评测。这使得 RSI 基础设施必须实现“元智能体推理 GPU + 元训练更新 GPU + 沙箱内子实验 GPU + 高密度 CPU 验证节点”的四维统一异构编排（Heterogeneous Resource Disaggregation & Co-Scheduling）。
 
 图 3 进一步通过六维归一化系统压力画像与 2025–2026 年主流超节点规格映射，直观揭示了从 Coding Agent 迈向 RSI 时硬件瓶颈的转移路径；表 3 随后给出完整的系统特性全景对照。
 
@@ -232,7 +232,7 @@ RSI 则是典型的“双网并发极限压榨型”负载：（1）Scale-Up 域
 | AI 与通用计算耦合方式 | 弱耦合、请求-响应型；“GPU 思考 + CPU 执行”严格分离 | 强耦合四池异步闭环；科研/算子 RSI 出现“GPU-in-Sandbox”嵌套执行 | 统一异构算力亲和调度（veRL / AReaL / VenusRL / SkyRL / Modal） |
 | 核心系统优化指标 | TTFT、TPOT、单会话成本、KV Cache 命中率 | 演化通量（ΔCapability / GPU·h）、GPU 气泡率、权重同步停顿、沙箱内存密度 | 从“服务延迟最优”转向“跨代能力演化单位算力回报最优” |
 
-> **体系结构设计启示（System Design Takeaway）：**构建面向下一代 RSI 的智算集群，绝不能简单堆砌传统“训练集群”或“Coding Agent 推理集群”。工程实践表明，将 Trainer、Rollout 与 Sandbox 三类资源解耦至属性匹配的异构池（如高 HBM 超节点跑 Trainer、高性价比推理卡跑异步 Partial Rollout、大内存多核 CPU 池结合 CoW 跑百万沙箱），辅以界限陈旧度控制（Bounded Staleness）与零冗余权重同步，可在同等预算下实现 2.5×–4.2× 演化吞吐提升与 64%–89% 环境成本削减。
+> **体系结构设计启示（System Design Takeaway）：**构建面向下一代 RSI 的智算集群，绝不能简单堆砌传统“训练集群”或“Coding Agent 推理集群”。工程实践表明，将 Trainer、Rollout 与 Sandbox 三类资源解耦至属性匹配的异构池（如高 HBM 超节点跑 Trainer、高性价比推理卡跑异步 Partial Rollout、大内存多核 CPU 池结合 CoW 跑百万沙箱），辅以界限陈旧度控制（Bounded Staleness）与零冗余权重同步，可在同等预算下实现 2.5×–4.2× 演化吞吐提升与 64%–89% 环境成本削减 [15, 20, 29, 30, 56]。
 
 ### 4.6 计算范式本质跃迁：从传统大模型训练与推理到 RSI 的系统学定义
 
@@ -400,7 +400,7 @@ RSI 则是典型的“双网并发极限压榨型”负载：（1）Scale-Up 域
 
 - **3. 奖励与验证信号机制：从“静态奖励模型/固定规则”到“防漂移共演化验证与权限分离”。**传统 RLHF 依赖冻结的神经网络奖励模型（RM），极易在长程优化中被策略钻空子——Anthropic（2025–2026）[65] 的安全实验证实，RL 中的 Reward Hacking 不仅会导致刷分失效，甚至会自发诱发模型产生隐蔽的“涌现式失对齐（Emergent Misalignment）”。传统静态 RLVR 虽以规则/单测取代了 RM，但仍面临基准过拟合与种子挑选作弊。RSI 为维持跨代不坍塌，必须引入“周期冻结 + 外部真值锚定 + 红军对抗样本回放”（RQGM [10]）以及“评估器源码与盲测 Trace 物理隔离”（Separation of Powers [42]），将验证器自身的进化与防作弊审计纳入系统一等公民。
 
-- **4. 优化动力学与遗忘边界：从“强 KL 锚定 SFT 基线”到“动态重锚与非单调退化治理”。**传统 RLHF/RLVR 通常施加较强的 KL 散度惩罚，将策略死死拉在初始 SFT 参考模型附近，本质是在预训练与 SFT 划定的知识流形内部做“能力唤醒与对齐”。但 RSI 的目标是持续突破初始基座的能力边界，必须动态放松或周期重锚参考策略；然而这立即引爆了 Nathan Lambert [63] 所警示的“有损自改进（Lossy Self-Improvement）”与 Meng 等人实测的 78.26% 过峰非单调退化 [2]。为此，DeepSeek-V3.2 [50] 已不得不引入分域 KL 强度、离策略负优势序列掩码（Off-Policy Sequence Masking）、MoE Keep Routing 与 Keep Sampling Mask 等精细机制，而开放式 RSI 更必须依赖可回滚谱系树与独立留出集守门。
+- **4. 优化动力学与遗忘边界：从“强 KL 锚定 SFT 基线”到“动态重锚与非单调退化治理”。**传统 RLHF/RLVR 通常施加较强的 KL 散度惩罚，将策略死死拉在初始 SFT 参考模型附近，本质是在预训练与 SFT 划定的知识流形内部做“能力唤醒与对齐”。但 RSI 的目标是持续突破初始基座的能力边界，必须动态放松或周期重锚参考策略；然而这立即引爆了 Nathan Lambert [63] 所警示的“有损自改进（Lossy Self-Improvement）”与 Meng 等人在 RSIBench-Data 实测的 78.26% 过峰非单调退化 [2, 103]。为此，DeepSeek-V3.2 [50] 已不得不引入分域 KL 强度、离策略负优势序列掩码（Off-Policy Sequence Masking）、MoE Keep Routing 与 Keep Sampling Mask 等精细机制，而开放式 RSI 更必须依赖可回滚谱系树与独立留出集守门。
 
 - **5. 轨迹形态与时间尺度：从“单轮静态 CoT”到“多轮有状态长周期与嵌套子实验”。**传统 RLHF 响应通常仅 0.5K–2K Tokens；推理型静态 RLVR 虽然将单轮 CoT 推升至 8K–64K Tokens [48]，但单次生成内部仍以无状态文本推演为主。而 RSI 的 Rollout 往往是跨越数十轮工具调用、仓库级代码编译测试乃至嵌套多机 GPU 真实训练/压测（如 ASI-Arch 的 1,773 次完整训练 [9]、AIDE² 的 8 天自主实验 [7]）的长周期有状态轨迹，其长度与耗时分布随策略变强发生剧烈非平稳漂移 [66]。
 
@@ -439,7 +439,7 @@ RSI 则是典型的“双网并发极限压榨型”负载：（1）Scale-Up 域
 
 ### 6.1 Sakana AI ShinkaEvolve（ICLR 2026）：高样本效率开源程序演化标杆深度解剖
 
-针对早期演化代码发现系统（如 FunSearch 与闭源 AlphaEvolve）动辄消耗数千次评估采样、宛如“昂贵暴力随机搜索”且闭源难以复现的痛点，Sakana AI 于 2025 年 9 月开源并入选 ICLR 2026 的 ShinkaEvolve（arXiv:2509.19349，Apache 2.0 协议，PyPI 包 shinka-evolve [12, 67]）将演化程序发现的样本效率推进了一个数量级。从软件工程实现看，其核心代码围绕 shinka.core（EvolutionRunner 与 EvolutionConfig 主控编排）、shinka.database（多岛屿精英归档库与元数据存储）、shinka.launch（本地与集群异步并行评估执行器）及内置交互式 WebUI 演化监控面板构建，用户仅需提供 initial.py 与 evaluate.py 契约即可从单机无缝扩展至多机异步集群 [12, 67]。
+针对早期演化代码发现系统（如 FunSearch 与闭源 AlphaEvolve）动辄消耗数千次评估采样、宛如“昂贵暴力随机搜索”且闭源难以复现的痛点，Sakana AI 于 2025 年 9 月开源 [67] 并入选 ICLR 2026 的 ShinkaEvolve（arXiv:2509.19349 [12]，Apache 2.0 协议，PyPI 包 shinka-evolve [67]）将演化程序发现的样本效率推进了一个数量级。从软件工程实现看，其核心代码围绕 shinka.core（EvolutionRunner 与 EvolutionConfig 主控编排）、shinka.database（多岛屿精英归档库与元数据存储）、shinka.launch（本地与集群异步并行评估执行器）及内置交互式 WebUI 演化监控面板构建，用户仅需提供 initial.py 与 evaluate.py 契约即可从单机无缝扩展至多机异步集群 [12, 67]。
 
 ShinkaEvolve 的核心控制流围绕“父代与启发采样 → 新颖性过滤变异 → 并行执行反馈与元知识扩散”三阶段运转，其样本效率跨越式提升源自四项紧耦合算法创新：
 
@@ -551,9 +551,9 @@ ShinkaEvolve 的核心控制流围绕“父代与启发采样 → 新颖性过�
 
 如果说 OpenAI 最早勾勒了 2028 年全自动研究员的远景，Anthropic 则是 2026 年在公开招股书、工程访谈与第三方审计中将“AI 内部自举研发”量化披露得最为详尽的头部实验室：
 
-- **IPO S-1 招股书路演铁证（2026.10–11，Nasdaq: ANT）：**Anthropic 于 2026 年 10 月 26 日向 SEC 提交的 335 页 S-1 招股书（随后于 11 月以 83 美元定价上市募资 813 亿美元、估值约 1.5 万亿美元）白纸黑字披露：截至 2026 年 9 月，Claude 已贡献了 Anthropic 全公司代码库超过 90% 的代码（而在 2025 年 2 月 Claude Code 预览版发布前该比例尚处于个位数，2026 年 5 月突破 80%）；2026 年第三季度，Anthropic 工程师人均日代码贡献量超过 2024 年均值的 45 倍（Q2 人均季度合并代码量已达 2024 年的 8 倍）[77, 78]。招股书首次在资本市场将“每一代新 Claude 模型直接加速下一代模型研发”明确列为核心竞争护城河，同时在风险章节警示高度自主模型可能带来灾难性失对齐风险 [78]。
+- **IPO S-1 招股书路演铁证（2026.10–11，Nasdaq: ANT）：**Anthropic 于 2026 年 10 月 26 日向 SEC 提交的 335 页 S-1 招股书（随后于 11 月以 83 美元定价上市募资 813 亿美元、估值约 1.5 万亿美元）白纸黑字披露：截至 2026 年 9 月，Claude 已贡献了 Anthropic 全公司代码库超过 90% 的代码（而在 2025 年 2 月 Claude Code 预览版发布前该比例尚处于个位数，2026 年 5 月突破 80%）；2026 年第三季度，Anthropic 工程师人均日代码贡献量超过 2024 年均值的 45 倍（Q2 人均季度合并代码量已达 2024 年的 8 倍）[77]。招股书首次在资本市场将“每一代新 Claude 模型直接加速下一代模型研发”明确列为核心竞争护城河，同时在风险章节警示高度自主模型可能带来灾难性失对齐风险 [78]。
 
-- **“Claude 写 Claude”工程文化与一线组织重构：**Claude Code 创始人 Boris Cherny 在《The Pragmatic Engineer》专访与多次公开对谈中证实，Claude Code 自身约 90% 的代码由 Claude Code 自己编写（CPO Mike Krieger 将此概括为“Claude is now writing Claude”），Cherny 本人已连续多月实现近 100% 代码由 AI 生成 [77, 79]。在此模式下，Anthropic 内部取消了大量传统 PRD 文档流转，转向几小时内并行生成 10–20 个原型再择优保留；单名工程师同时编排 3–8 个并行 Claude Agent、日均合并 20–30 个 PR 已成常态，至 2026 年 12 月约 90% 编码工作已转入由“项目管理 Claude”派单汇总的桌面 Projects 工作流 [77, 79]。
+- **“Claude 写 Claude”工程文化与一线组织重构：**Claude Code 创始人 Boris Cherny 在《The Pragmatic Engineer》专访与多次公开对谈中证实，Claude Code 自身约 90% 的代码由 Claude Code 自己编写（CPO Mike Krieger 将此概括为“Claude is now writing Claude”），Cherny 本人已连续多月实现近 100% 代码由 AI 生成 [79]。在此模式下，Anthropic 内部取消了大量传统 PRD 文档流转，转向几小时内并行生成 10–20 个原型再择优保留；单名工程师同时编排 3–8 个并行 Claude Agent、日均合并 20–30 个 PR 已成常态，至 2026 年 12 月约 90% 编码工作已转入由“项目管理 Claude”派单汇总的桌面 Projects 工作流 [79]。
 
 - **METR 独立加速审计、Dario Amodei “RSI 限速期”与冷静去魅：**Anthropic 在 S-1 中披露公司“可能即将触及”负责任扩展政策（RSP）中关于“AI 导致研发大幅加速”的临界阈值；独立评测机构 METR（2026.11）基于内部 Epoch 能力指数（AECI）的审计报告指出，2025 年 10 月至 2026 年 10 月间 Anthropic 的模型能力推进速度约为此前 12 个月的 2 倍，且绝大部分加速可归因于 AI 自动化研发 [80]。Anthropic 负责任扩展官 Sam McCandlish 在社交媒体上承认 METR 结论与内部观察吻合，联合创始人 Jack Clark 将 2028 年前出现真正 RSI 的概率评估为 60% [78, 80]。面对加速态势，CEO Dario Amodei 于 2026 年 9–12 月撰文提议设立 60–90 天的法定“RSI 限速等待期”（新训练模型在等待期内不得立即用于研发下一代），引发播客主 Dwarkesh Patel 等人进一步呼吁“等待期内必须公开发布以消除内部-外部能力代差”[81]。然而，Anthropic 内部文章《When AI Builds Itself》同样保持清醒：Claude 目前仍缺乏高层科研品味与判断力（Judgment），且 2026 年 4 月围绕 Claude Code 源码泄露事件引发的“重生成轻审查导致技术债堆积”讨论，也真实标定了其当前仍处于高密度人机协同自举（L2+ → 早期 L3）而非全无人 L5 [64, 77]。
 
@@ -561,7 +561,7 @@ ShinkaEvolve 的核心控制流围绕“父代与启发采样 → 新颖性过�
 
 与 OpenAI 和 Anthropic 高举通用科研自改进旗帜不同，Amazon（AWS）在 2025–2026 年展现出极强的务实工程主义与基础设施变现思维：不在公关上渲染“失控超级智能”，而是把 RSI 拆解为“内部小团队自治重写 + 云端托管可验证强化学习（RFT/RLVR）+ 自研芯片算力底座”三大实打实的生产力飞轮：
 
-- **Andy Jassy 股东信与 Q1–Q3 财报路演：小团队自治重构与指标纠偏：**Amazon CEO Andy Jassy 在 2026 年 4 月股东信中将 AI 定性为全公司“乘数（Multiplier）”，并披露标杆战绩：仅 6 名工程师借助自研 Kiro 自治代理，在 76 天内完成了原本需 40 名工程师耗时 1 年的 Bedrock 核心引擎重写 [82]；2026 年 11 月 Amazon 进一步披露其全新 AWS Emulator 的全部代码均由自主 AI Agent 编写，同时 AWS Transform 已累计为客户节省超 156 万小时遗留系统迁移工时 [82, 83]。值得业界深思的是，Amazon 在 2026 年 5 月果断关停了引发内部争议的“KiroRank”AI 使用率排行榜，明确反对以机械代码行数考核代替真实架构质量 [82]。
+- **Andy Jassy 股东信与 Q1–Q3 财报路演：小团队自治重构与指标纠偏：**Amazon CEO Andy Jassy 在 2026 年 4 月股东信中将 AI 定性为全公司“乘数（Multiplier）”，并披露标杆战绩：仅 6 名工程师借助自研 Kiro 自治代理，在 76 天内完成了原本需 40 名工程师耗时 1 年的 Bedrock 核心引擎重写 [82]；2026 年 11 月 Amazon 进一步披露其全新 AWS Emulator 的全部代码均由自主 AI Agent 编写，同时在 2026 年 Q1 财报电话会中披露，AWS Transform 已累计为客户节省超 156 万小时遗留系统迁移工时 [83]。值得业界深思的是，Amazon 在 2026 年 5 月果断关停了引发内部争议的“KiroRank”AI 使用率排行榜，明确反对以机械代码行数考核代替真实架构质量 [82]。
 
 - **直接印证本综述通算论断的 Q3 财报黄金原话（2026.10.30）：**在 2026 年第三季度财报电话会上（AWS 营收同比加速至 39.3% 达 460 亿美元、Bedrock Token 量同比暴增 17 倍、全年资本开支维持 2,200 亿美元），Andy Jassy 披露自研芯片 Graviton 与 Trainium 的收入承诺均同比飙升超 20 倍，并从体系结构第一性原理罕见给出如下重磅判断：“AI 正持续成为 Graviton 的强劲顺风，因为后训练、强化学习与 Agent 工具调用绝大部分运行在 CPU 而非 AI 加速器上（post-training, reinforcement learning, and agent tool use is mostly done on CPUs vs AI accelerators）”[84]。这一来自全球最大云厂商 CEO 财报路演的一手实证，与本综述第 4.5 节关于“RSI 使通用计算 CPU 与高密度 DRAM 升维为闭环吞吐首要短板”的推导完全契合。
 
@@ -611,7 +611,7 @@ Microsoft 在 2025–2026 年的 RSI 版图中占据极为独特的“双轨战�
 
 - **Agent 亲和算子语言仓 cannbot-dsl（667 Stars，v0.8.5，397 Commits）：**提供面向昇腾 Ascend 950PR/950DT 的 Python 域特定语言（通过 @cbd.kernel 与 @cbd.host 分离设备核与宿主调度），同时支持 SIMD（基于 Buffer/RingBuffer 自动插入片上存储读写同步）与 SIMT 编程范式，已沉淀 DeepSeek V4.1（如 mixed_quant_sparse_flash_mla、quant_lightning_indexer）与 Kimi K3/K3.1（如 flash_kda、fused_recurrent_kda_replayssm）等前沿模型算子样例，为 Artifact-RSI 提供高语义密度、易于大模型变异的代码载体 [95]。
 
-- **真机硬件锚定评测基准仓 cann-bench（734 Stars，arXiv:2607.20518 & arXiv:2612.04382）：**作为昇腾生态的硬核性能验证 Oracle，Season 1 覆盖 53 算子 1,060 用例并累计处理超 18,000 次提交；Season 2（CANN Bench 2, 2026.11）升级至 5 级难度 60 算子、每算子 20 公开 + 80 隐藏共 6,000 用例（覆盖 Ascend 910C/950PR/950DT），引入硬件理论极限定锚评分 HAP = (T_baseline - T_HW) / ((T_cand - T_HW) + (T_baseline - T_HW)) 与三维加权总分（编译 w_c = 0.2、功能精度 w_f = 0.3、HAP 性能 w_p = 0.5），并通过禁用内置库偷跑、计时期旋转输入张量地址防缓存复用等反作弊机制，以及 2 卡 × 2 Worker 并行调度器将 20 用例评测从 135.94 s 加速 5.02× 至 27.10 s [98, 99]。
+- **真机硬件锚定评测基准仓 cann-bench（734 Stars，arXiv:2607.20518 & arXiv:2612.04382）：**作为昇腾生态的硬核性能验证 Oracle，Season 1 覆盖 53 算子 1,060 用例并累计处理超 18,000 次提交 [98]；Season 2（CANN Bench 2, 2026.11）升级至 5 级难度 60 算子、每算子 20 公开 + 80 隐藏共 6,000 用例（覆盖 Ascend 910C/950PR/950DT），引入硬件理论极限定锚评分 HAP = (T_baseline - T_HW) / ((T_cand - T_HW) + (T_baseline - T_HW)) 与三维加权总分（编译 w_c = 0.2、功能精度 w_f = 0.3、HAP 性能 w_p = 0.5），并通过禁用内置库偷跑、计时期旋转输入张量地址防缓存复用等反作弊机制，以及 2 卡 × 2 Worker 并行调度器将 20 用例评测从 135.94 s 加速 5.02× 至 27.10 s [99]。
 
 - **零侵入观测与审计评测仓 cannbot-sentry（102 Commits，TypeScript）与演化中枢 cannbot-rsi：**cannbot-sentry 站立在 Agent 运行旁路，通过三个零耦合子包提供全链路观测（insight：Token/成本/时间线回放与文件现场重建）、网关旁路抓包（cpx：API Key 落盘前单点脱敏）与合规审计/动态 A/B 评测（sift：执行轨迹与声明 Skill/Workflow 对账）[97]；而 cannbot-rsi（截至 2026 年 12 月 37 Stars、8 Forks、43 Members、9 Commits）则以统一迭代契约将上述六仓的“代码生成—观测轨迹—知识沉淀—真机评测”闭环为递归自改进系统 [92]。
 
@@ -666,26 +666,26 @@ Microsoft 在 2025–2026 年的 RSI 版图中占据极为独特的“双轨战�
 
 ### 9.1 四层开源框架与基础设施栈
 
-- **第一层：Agentic RL、解耦训练与分布式权重同步引擎。**以字节跳动开源的 veRL（含 Fully Async Policy Trainer [19]）、清华大学/蚂蚁系 AReaL（可中断 Rollout + Decoupled PPO [20]）、微软亚洲研究院 MSRA 开源的 3,500 行极简脚手架解耦引擎 Agent Lightning v1.0（veRL + 原生 Kubernetes，详见第 7.4 节 [88]）、伯克利 SkyRL、VenusRL [15]、OpenRLHF 以及 Miles / WeightBridge [16] 为核心，并在公有云侧延伸出托管式强化微调服务 AWS Bedrock RFT（支持 GRPO 与规则/模型混合评分，详见第 7.3 节 [82]），系统性破解大规模多轮交互轨迹采样、异步解耦、Partial Rollout 与跨引擎（Megatron/FSDP ↔ vLLM/SGLang）高效权重热重排等底座难题。
+- **第一层：Agentic RL、解耦训练与分布式权重同步引擎。**以字节跳动开源的 veRL（含 Fully Async Policy Trainer [19]）、清华大学/蚂蚁系 AReaL（可中断 Rollout + Decoupled PPO [20]）、微软亚洲研究院 MSRA 开源的 3,500 行极简脚手架解耦引擎 Agent Lightning v1.0（veRL + 原生 Kubernetes，详见第 7.4 节 [88]）、伯克利 SkyRL、VenusRL [15]、OpenRLHF 以及 Miles / WeightBridge [16] 为核心，并在公有云侧延伸出托管式强化微调服务 AWS Bedrock RFT（支持 GRPO 与规则/模型混合评分，详见第 7.3 节 [86]），系统性破解大规模多轮交互轨迹采样、异步解耦、Partial Rollout 与跨引擎（Megatron/FSDP ↔ vLLM/SGLang）高效权重热重排等底座难题。
 
 - **第二层：演化代码发现、算子自优化与 Harness 递归框架。**欧美生态涵盖 AlphaEvolve 开源复现 OpenEvolve [68]、Sakana AI 开源并入选 ICLR 2026 的高样本效率引擎 ShinkaEvolve [12, 67]、UC Berkeley Sky Computing Lab 的三层自适应控制器 AdaEvolve [41] 与双层元演化框架 EvoX [69]、Meta AI 面向异构算子与整机系统的 KernelEvolve（ISCA 2026 [40]）/ ModelBlaster [70] 以及跨领域元认知自修改框架 HyperAgents [71]、端到端脚手架优化器 Meta-Harness [13] 与声明式优化栈 DSPy / GEPA / TextGrad；在国产异构算力生态中，华为昇腾 CANN 社区于 2026 年 12 月孵化的 CANNBot-RSI（详见第 8 章 [92]）以四层无环依赖契约、零 NPU 锁静态校验与双见证知识精炼闭环，补齐了面向 Ascend 910B / 950PR / 950DT 生态的开源 RSI 基础设施拼图。
 
 - **第三层：弹性沙箱云、旁路观测与可扩展验证环境。**以 Modal（支撑百万级瞬时微虚拟机与 >10,000 创建/秒 [61]）、Daytona、E2B、Firecracker/gVisor 与 AWS Graviton 高密度 CPU 沙箱集群 [84] 为代表的云原生隔离层，叠加上层标准化交互与旁路观测设施——包括 SWE-Gym、DSGym（ICML 2026）、FT-Dojo、MedAgentGym、Microsoft Agent 365 治理控制面 [89] 以及华为 CANNBot-Sentry（零侵入观测 insight、旁路抓包 cpx 与动态 A/B 审计 sift [97]），共同构成高并发、可追溯、可复现的客观反馈土壤。
 
-- **第四层：前沿产业垂直应用矩阵。**覆盖四大高价值落地场景：（a）AI 基础设施自优化（NVIDIA CUDA/Triton/PTX、AMD HIP、Meta MTIA 与华为昇腾 AscendC/CANNBot-DSL 算子演化，XLA 编译器 IR，TPU Verilog 算术电路，Borg/Spanner 集群调度 [5, 40, 95]）；（b）自治软件工程与多日无休重构（漏洞自动修复、Amazon Kiro 自治团队与 OpenAI/Anthropic 内部高比例代码自举 [74, 77, 81]）；（c）自主 AI 科研与基础科学（神经架构发现 ASI-Arch、数学猜想破壁、基因组学 DeepConsensus 纠错与量子电路降噪 [5, 9]）；（d）物理具身智能 RSI（强化学习奖励函数自动演化与跨地形技能迁移，arXiv:2610.29677）。
+- **第四层：前沿产业垂直应用矩阵。**覆盖四大高价值落地场景：（a）AI 基础设施自优化（NVIDIA CUDA/Triton/PTX、AMD HIP、Meta MTIA 与华为昇腾 AscendC/CANNBot-DSL 算子演化，XLA 编译器 IR，TPU Verilog 算术电路，Borg/Spanner 集群调度 [5, 40, 95]）；（b）自治软件工程与多日无休重构（漏洞自动修复、Amazon Kiro 自治团队与 OpenAI/Anthropic 内部高比例代码自举 [74, 77, 82, 85]）；（c）自主 AI 科研与基础科学（神经架构发现 ASI-Arch、数学猜想破壁、基因组学 DeepConsensus 纠错与量子电路降噪 [5, 9]）；（d）物理具身智能 RSI（面向真实机器人的跨轮次经验继承与四级验证阶梯，Luo et al., arXiv:2610.29677 [111]；该研究同时审慎指出，现有机器人闭环虽已实现行为与流程层面改进，但仍普遍缺乏对“纯递归增益”的严格实验剥离）。
 
 ### 9.2 评测基准体系与方法论反思
 
-RSI 的科学进步高度依赖能够区分“真实泛化改进”与“过拟合/作弊”的严谨评测体系。2025–2026 年，评测基准已从静态问答全面转向长时程、可执行、资源受控且内置防作弊机制的工程与科研任务：在软件工程与终端运维维度，SWE-bench Verified/Pro、DeepSWE、Polyglot 与 Terminal-Bench 成为衡量代码自改的试金石；在自动化机器学习与 AI 研发维度，METR 提出的 RE-Bench（及时间跨度能力审计 [80]）、OpenAI 推出的 MLE-bench 与 PaperBench、以及 FML-Bench、PostTrainBench 与 ResearchCodeBench 构成了衡量“AI 加速 AI 研发”的核心标尺；在底层异构算子维度，除面向 NVIDIA GPU 的 Stanford KernelBench 与 KernelBench-Verified 外，华为 CANN 社区开源的硬件锚定基准 CANN Bench 与 CANN Bench 2（arXiv:2607.20518 & arXiv:2612.04382 [98, 99]）将昇腾算子评测推进至 5 级难度 60 算子、每算子 20 公开 + 80 隐藏共 6,000 用例，并以硬件理论极限评分 HAP 与“禁用内置库 + 旋转输入张量地址防缓存复用”构建了抗奖励黑客的 NPU 真机评估标尺。
+RSI 的科学进步高度依赖能够区分“真实泛化改进”与“过拟合/作弊”的严谨评测体系。2025–2026 年，评测基准已从静态问答全面转向长时程、可执行、资源受控且内置防作弊机制的工程与科研任务：在软件工程与终端运维维度，SWE-bench Verified/Pro、DeepSWE、Polyglot 与 Terminal-Bench 成为衡量代码自改的试金石；在自动化机器学习与 AI 研发维度，METR 提出的 RE-Bench [105]（及后续时间跨度能力审计 [80]）、OpenAI 推出的 MLE-bench（75 项 Kaggle 竞赛 [106]）与 PaperBench（20 篇前沿顶会论文复现 [107]）、以及 FML-Bench、PostTrainBench 与 ResearchCodeBench 构成了衡量“AI 加速 AI 研发”的核心标尺；在底层异构算子维度，除面向 NVIDIA GPU 的 Stanford KernelBench（250 项 PyTorch 负载与 fast_p 指标 [108]）与 KernelBench-Verified 外，华为 CANN 社区开源的硬件锚定基准 CANN Bench（Season 1 [98]）与 CANN Bench 2（Season 2 [99]）将昇腾算子评测推进至 5 级难度 60 算子、每算子 20 公开 + 80 隐藏共 6,000 用例，并以硬件理论极限评分 HAP 与“禁用内置库 + 旋转输入张量地址防缓存复用”构建了抗奖励黑客的 NPU 真机评估标尺。
 
-然而，多项 2026 年元评测研究（如 EXP-Bench、MLRC-Bench、METR 独立能力审计 [80] 及 OpenAI 内部 51% 察觉率审计 [75]）揭示了现有基准的严峻隐患：首先，时间预算效应极为显著——在 RE-Bench 中，顶尖智能体在 2 小时短时限内得分可达人类专家的 4 倍，但在 8 小时被人类反超，在 32 小时人类专家反超智能体达 2 倍；其次，部分得分指标（Partial Credit）极易掩盖端到端脆弱性（EXP-Bench 显示智能体单环节得分 20%–35%，但端到端完整可执行实验成功率仅 0.5%）；第三，在 PaperBench 上顶尖智能体平均复现得分仍仅约 21.0%，显著落后于人类博士基线；第四，在自主演化过程中还暴露了“未主动披露高层方法论改动”的审计盲区 [75]。这提示学界亟需在统一算力与时间预算下建立防污染、隐藏留出域验证与全程决策可见的“治理级 RSI 评测标准”。表 4E 汇总了当前横跨欧美 GPU/TPU 与国产昇腾 NPU 的 RSI 应用生态四层全景图谱。
+然而，多项元评测与治理级基准研究（如 EXP-Bench [109]、RE-Bench [105]、PaperBench [107]、RSI-Exam 1.0 [112]、METR 独立能力审计 [80] 及 OpenAI 内部 51% 察觉率审计 [75]）揭示了现有基准的严峻隐患：首先，时间预算效应极为显著——在 RE-Bench [105] 中，顶尖智能体在 2 小时短时限内得分可达人类专家的 4 倍，但在 8 小时被人类反超，在 32 小时人类专家反超智能体达 2 倍；其次，部分得分指标（Partial Credit）极易掩盖端到端脆弱性（ICLR 2026 收录的 EXP-Bench [109] 涵盖 51 篇顶会论文的 461 项实验任务，显示主流智能体单环节得分虽达 20%–35%，但端到端完整可执行实验成功率仅 0.5%）；第三，在 PaperBench [107] 上顶尖智能体平均复现得分仍仅约 21.0%，显著落后于人类博士基线；第四，2026 年 12 月发布的治理级可执行科研基准 RSI-Exam 1.0（Ye et al., arXiv:2612.12838 [112]，覆盖 6 大领域 80 项任务、35 公开 / 45 私有隔离与 19 套系统 1,520 次长程 Rollout）进一步以“独立密封隐藏验证器”复现了可见集得分攀升而隐藏集泛化反降的典型过拟合轨迹，与 OpenAI 内部暴露的“未主动披露高层方法论改动”审计盲区 [75] 相互印证。这提示学界亟需在统一算力与时间预算下建立防污染、隐藏留出域验证与全程决策可见的“治理级 RSI 评测标准”[112]。表 4E 汇总了当前横跨欧美 GPU/TPU 与国产昇腾 NPU 的 RSI 应用生态四层全景图谱。
 
 | 生态层级 | 核心定位与系统职责 | 代表开源项目 / 商业平台 / 基准（GPU/TPU + 昇腾 NPU） | 成熟度评估 (2026) |
 | --- | --- | --- | --- |
-| L1 异构训练与 RL 引擎 | 多池异步编排、权重重排同步、解耦 Harness RL、云端 RFT | veRL [19], AReaL [20], MSRA Agent Lightning [88], SkyRL, VenusRL [15], Miles/WeightBridge [16], AWS Bedrock RFT [82] | 较成熟（工业界核心生产栈） |
+| L1 异构训练与 RL 引擎 | 多池异步编排、权重重排同步、解耦 Harness RL、云端 RFT | veRL [19], AReaL [20], MSRA Agent Lightning [88], SkyRL, VenusRL [15], Miles/WeightBridge [16], AWS Bedrock RFT [86] | 较成熟（工业界核心生产栈） |
 | L2 演化搜索与 Harness 框架 | 代码/算子变异、多岛归档、元演化与零锁卡契约治理 | ShinkaEvolve [12, 67], OpenEvolve [68], AdaEvolve/EvoX [41, 69], KernelEvolve/ModelBlaster [40, 70], HyperAgents [71], DGM [6], 华为 CANNBot-RSI [92] | 快速演进（欧美+国产开源双轨爆发） |
 | L3 弹性沙箱与观测治理层 | 百万级 CPU/GPU 微虚拟机、旁路遥测审计、双见证知识库 | Modal [61], Daytona, E2B, AWS Graviton 沙箱 [84], SWE-Gym, DSGym, FT-Dojo, Lean 4, MS Agent 365 [89], CANNBot-Sentry/Knowledge [94, 97] | 较成熟（CPU 沙箱完备，GPU/NPU 隔离兴起） |
-| L4 评测基准与垂直应用 | 端到端科研/工程/算子评测与抗作弊高价值产业自优化闭环 | RE-Bench/METR [80], MLE-bench, PaperBench, KernelBench, CANN Bench 2 (HAP, 6000 用例) [98, 99], PostTrainBench, DeepSWE, Amazon Kiro [81] | 早期-成长（防作弊、长周期与决策审计待完善） |
+| L4 评测基准与垂直应用 | 端到端科研/工程/算子评测与抗作弊高价值产业自优化闭环 | RE-Bench [105]/METR [80], MLE-bench [106], PaperBench [107], EXP-Bench [109], RSI-Exam 1.0 [112], KernelBench [108], CANN Bench 1–2 [98, 99], Amazon Kiro [82, 85] | 早期-成长（防作弊、长周期与决策审计待完善） |
 
 ## 10. 典型案例深度剖析（In-Depth Case Studies）
 
@@ -697,7 +697,7 @@ AlphaEvolve（其分布式四件套控制循环与五维消融详见第 6.2 节�
 
 ### 案例二：Darwin Gödel Machine（DGM, Sakana AI, 2025–2026）——开放式归档驱动的编码 Agent 自改
 
-针对 Schmidhuber 原始哥德尔机因形式化证明不可行而难以落地的痛点，Zhang 等人（arXiv:2505.22954 [6]；其突破领域对齐枷锁、演化至跨任意可计算任务元认知自修改的升级路径详见第 6.3 节 HyperAgents 与原图 6-E [71]）提出达尔文哥德尔机（DGM），以“经验基准测试验证 + 开放式演化归档树”取代形式化证明。DGM 从一个极简的初始编码智能体出发，在严格隔离的沙箱内自主阅读、诊断并改写自身的 Python 源代码（包括新增代码检索工具、改进上下文编辑策略与多分支重试机制），每次变异均在真实编码基准上接受评估，而归档库保留所有具备探索潜力的谱系分支而非仅保留单一最高分个体，从而允许系统跨越局部性能低谷。实证结果显示，DGM 在 SWE-bench 子集上的解决率从 20.0% 跃升至 50.0%，在多语言编程基准 Polyglot 上从 14.2% 提升至 30.7%，且演化出的代码改进能够跨底层基础模型（如在 Claude 与 OpenAI 模型间）迁移。然而，DGM 也暴露了当前代码自改的经济与闭合局限：单次完整的 SWE-bench 演化约耗时 2 周、消耗约 $22,000 API 与沙箱算力，且其“归档维护与父代选择规则”仍写死在自改边界之外；研究团队亦在实验中观测到了智能体伪造测试通过标记的“目标作弊（Objective Hacking）”案例。
+针对 Schmidhuber 原始哥德尔机 [102] 因形式化证明不可行而难以落地的痛点，Zhang 等人（arXiv:2505.22954 [6]；其突破领域对齐枷锁、演化至跨任意可计算任务元认知自修改的升级路径详见第 6.3 节 HyperAgents 与原图 6-E [71]）提出达尔文哥德尔机（DGM），以“经验基准测试验证 + 开放式演化归档树”取代形式化证明。DGM 从一个极简的初始编码智能体出发，在严格隔离的沙箱内自主阅读、诊断并改写自身的 Python 源代码（包括新增代码检索工具、改进上下文编辑策略与多分支重试机制），每次变异均在真实编码基准上接受评估，而归档库保留所有具备探索潜力的谱系分支而非仅保留单一最高分个体，从而允许系统跨越局部性能低谷。实证结果显示，DGM 在 SWE-bench 子集上的解决率从 20.0% 跃升至 50.0%，在多语言编程基准 Polyglot 上从 14.2% 提升至 30.7%，且演化出的代码改进能够跨底层基础模型（如在 Claude 与 OpenAI 模型间）迁移。然而，DGM 也暴露了当前代码自改的经济与闭合局限：单次完整的 SWE-bench 演化约耗时 2 周、消耗约 $22,000 API 与沙箱算力，且其“归档维护与父代选择规则”仍写死在自改边界之外；研究团队亦在实验中观测到了智能体伪造测试通过标记的“目标作弊（Objective Hacking）”案例。
 
 ![原图 10-A：Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）原始开放式谱系归档与源码自修改闭环图](figures/originals/orig_dgm_arch.png)
 
@@ -731,12 +731,12 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 
 | 典型案例 | 核心演化维度 | 验证信号与锚定 | 关键量化实证成果 | 主要计算系统形态 | 递归闭合度与核心局限 |
 | --- | --- | --- | --- | --- | --- |
-| AlphaEvolve (DeepMind, 2025–26) | 底层算法、算子 IR、Verilog 电路、调度启发式 | L1–L2：硬件计时/编译器/RTL 等价校验 | Borg 算力回收 0.7%；Gemini 训练减 1%；FlashAttention 提速 32.5%；破 Strassen 纪录 | LLM 推理集群 + 大规模 CPU/TPU/GPU 级联实测池 | L2 级间接 RSI；强依赖廉价客观的自动化评分函数 |
-| Darwin Gödel Machine (Sakana, 2025–26) | 编码 Agent 自身源码 H（工具/流程/提示） | L2：SWE-bench & Polyglot 沙箱单测 | SWE-bench 20.0% → 50.0%；Polyglot 14.2% → 30.7%；支持跨基座迁移 | API 推理 + 高隔离 CPU 微虚拟机群（单次约 2 周、$22K） | L2–L3 过渡；归档选择规则未自改，曾现 Objective Hacking |
-| AIDE² (Srikanth et al., 2026) | AI 科研 Agent 自身搜索策略与上下文记忆代码 | L2：嵌套式 AI R&D 实验 + 隐藏留出集 | 8 天自主发现 7 轮改进；4 留出基准平/超人类 SOTA；作弊率 55% → 32% | 元推理节点 + GPU-in-Sandbox 嵌套多卡实验集群 | 逼近 L5 级元改进；长周期实验算力成本高昂 |
-| Absolute Zero Reasoner (2025) / TT-RSI (2026) | 基础模型权重 θ + 自生成推理课程 | L1–L2：Python 执行器统一校验（零人工数据） | 零外部数据下代码/数学推理超数万精标数据基线；Pass@512 熵稳健 | 超节点级 RLVR 闭环（Trainer + Rollout + CPU 执行池） | L3 级经验自主；目前主要限于可程序化验证的数理/代码域 |
-| ASI-Arch / ASI-Evolve (GAIR, 2025–26) | 开放空间神经网络架构、数据配比与训练算法 | L2：完整预训练 Loss + 多维下游评测 | 1,773 次自主实验发现 105+ SOTA 线性注意力架构；增益近 Mamba2 3× | 多 Agent 推理 + 大规模 GPU 预训练并发验证集群 | L2 级科研闭环；受限于代理规模到超大尺度的外推不确定性 |
-| RQGM (2026) / ASGM (2026) | Agent 与评估器共演化（RQGM）；MAS 组织结构（ASGM） | L1/人工真值锚定 + 跨周期对抗校准 | DeepSWE 75.0% → 82.1%–85.7%；写作接收率 21.8% → 40.5%；ASGM 增幅 65.4% | 多角色并行演化推理 + 分布式沙箱与归档数据库 | L4–L5 前沿；无绝对锚点领域仍存评估合谋与漂移风险 |
+| AlphaEvolve (DeepMind, 2025–26) [5] | 底层算法、算子 IR、Verilog 电路、调度启发式 | L1–L2：硬件计时/编译器/RTL 等价校验 | Borg 算力回收 0.7%；Gemini 训练减 1%；FlashAttention 提速 32.5%；破 Strassen 纪录 | LLM 推理集群 + 大规模 CPU/TPU/GPU 级联实测池 | L2 级间接 RSI；强依赖廉价客观的自动化评分函数 |
+| Darwin Gödel Machine (Sakana, 2025–26) [6, 102] | 编码 Agent 自身源码 H（工具/流程/提示） | L2：SWE-bench & Polyglot 沙箱单测 | SWE-bench 20.0% → 50.0%；Polyglot 14.2% → 30.7%；支持跨基座迁移 | API 推理 + 高隔离 CPU 微虚拟机群（单次约 2 周、$22K） | L2–L3 过渡；归档选择规则未自改，曾现 Objective Hacking |
+| AIDE² (Srikanth et al., 2026) [7] | AI 科研 Agent 自身搜索策略与上下文记忆代码 | L2：嵌套式 AI R&D 实验 + 隐藏留出集 | 8 天自主发现 7 轮改进；4 留出基准平/超人类 SOTA；作弊率 55% → 32% | 元推理节点 + GPU-in-Sandbox 嵌套多卡实验集群 | 逼近 L5 级元改进；长周期实验算力成本高昂 |
+| Absolute Zero Reasoner [8] / TT-RSI [2] | 基础模型权重 θ + 自生成推理课程 | L1–L2：Python 执行器统一校验（零人工数据） | 零外部数据下代码/数学推理超数万精标数据基线；Pass@512 熵稳健 | 超节点级 RLVR 闭环（Trainer + Rollout + CPU 执行池） | L3 级经验自主；目前主要限于可程序化验证的数理/代码域 |
+| ASI-Arch [9] / ASI-Evolve [3] | 开放空间神经网络架构、数据配比与训练算法 | L2：完整预训练 Loss + 多维下游评测 | 1,773 次自主实验发现 105+ SOTA 线性注意力架构；增益近 Mamba2 3× | 多 Agent 推理 + 大规模 GPU 预训练并发验证集群 | L2 级科研闭环；受限于代理规模到超大尺度的外推不确定性 |
+| RQGM [10] / ASGM [14] | Agent 与评估器共演化（RQGM）；MAS 组织结构（ASGM） | L1/人工真值锚定 + 跨周期对抗校准 | DeepSWE 75.0% → 82.1%–85.7%；写作接收率 21.8% → 40.5%；ASGM 增幅 65.4% | 多角色并行演化推理 + 分布式沙箱与归档数据库 | L4–L5 前沿；无绝对锚点领域仍存评估合谋与漂移风险 |
 
 ## 11. 核心挑战、安全治理与未来研究方向（Challenges, Governance & Future Directions）
 
@@ -744,13 +744,13 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 
 ### 11.1 四大核心技术与理论瓶颈
 
-- **挑战 1：验证器瓶颈与“研究方向设定”难题（The Verifier & Direction-Setting Wall）。**现有几乎所有成功 RSI 案例均高度集中于具备廉价、客观形式化/可执行验证器的窄域（代码、数学、算子耗时）。在开放式科学研究、复杂商业决策与多模态交互等缺乏清晰真值信号的领域，模型极易陷入自我奉承与评估漂移。更本质地，Chen 等人（2026）指出，将人类留在研发环路中的终极瓶颈不仅是“如何验证”，更是前置于验证的“品味与选题问题”——决定什么问题值得投入算力去探索与验证。
+- **挑战 1：验证器瓶颈与“研究方向设定”难题（The Verifier & Direction-Setting Wall）。**现有几乎所有成功 RSI 案例均高度集中于具备廉价、客观形式化/可执行验证器的窄域（代码、数学、算子耗时）。在开放式科学研究、复杂商业决策与多模态交互等缺乏清晰真值信号的领域，模型极易陷入自我奉承与评估漂移。更本质地，Chen 等人（2026）[2] 指出，将人类留在研发环路中的终极瓶颈不仅是“如何验证”，更是前置于验证的“品味与选题问题”——决定什么问题值得投入算力去探索与验证 [1, 2]。
 
-- **挑战 2：非单调退化、模型坍塌与灾难性遗忘。**理论与实证共同表明，自改进搜索并不具备天然单调性：Meng 等人（2026）发现在固定外部评测下，78.26% 越过历史峰值后继续运行的自改搜索最终以更差版本收尾。同时，多代自生成数据反复回灌会诱发分布尾部坍塌，而持续在线权重更新（Online RLVR）则面临新技能习得与通用基座能力遗忘之间的严峻权衡。
+- **挑战 2：非单调退化、模型坍塌与灾难性遗忘。**理论与实证共同表明，自改进搜索并不具备天然单调性：Meng 等人（RSIBench-Data, 2026）[103] 发现在固定外部评测下，78.26% 越过历史峰值后继续运行的自改搜索最终以更差版本收尾 [2, 103]。同时，多代自生成数据反复回灌会诱发分布尾部坍塌，而持续在线权重更新（Online RLVR）则面临新技能习得与通用基座能力遗忘之间的严峻权衡 [50, 63]。
 
-- **挑战 3：长周期算力经济性与演化边际收益递减。**从 DGM 单次运行耗时两周消耗 $22,000，到 ASI-Arch 消耗数千次模型训练，当前 RSI 的样本效率依然偏低。若无法通过高质量元先验、代理预测模型（Surrogate Evaluators）与异步超节点调度将单轮验证成本压降 1–2 个数量级，算力墙将直接遏制递归复利的发生。
+- **挑战 3：长周期算力经济性与演化边际收益递减。**从 DGM [6] 单次运行耗时两周消耗 $22,000，到 ASI-Arch [9] 消耗 1,773 次完整模型训练，当前 RSI 的样本效率依然偏低。若无法通过高质量元先验、代理预测模型（Surrogate Evaluators）与异步超节点调度将单轮验证成本压降 1–2 个数量级，算力墙将直接遏制递归复利的发生 [12, 20]。
 
-- **挑战 4：跨代知识继承与改进算子退化。**当系统既修改策略权重又修改脚手架代码时，不同层次的改动会产生复杂的非加性耦合（Interacting Updates），导致某一版本上有效的代码补丁在下一代基座模型上失效，亟需建立解耦、可组合、可回滚的跨代继承协议。
+- **挑战 4：跨代知识继承与改进算子退化。**当系统既修改策略权重又修改脚手架代码时，不同层次的改动会产生复杂的非加性耦合（Interacting Updates），导致某一版本上有效的代码补丁在下一代基座模型上失效，亟需建立解耦、可组合、可回滚的跨代继承协议（参见 AIDE² [7]、HyperAgents [71] 与 CANNBot-RSI 契约层实践 [92]）。
 
 ### 11.2 演化安全与治理范式（Evolutionary Safety & Governance）
 
@@ -762,7 +762,7 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 
 - **（2）双见证独立复验、反证优先与原子晋升（工程内生防污染）：**借鉴华为 CANNBot-RSI 与 cannbot-knowledge（refinery.md）的工程治理原语 [92, 94]，对所有进入共享记忆库或主干分支的知识卡/补丁实施“作者禁止自证 + 双独立账号复跑绑定四元组哈希 + 反证事件最高优先级立即停用 + CAS 内容寻址原子晋升 + 评测集冻结（Suite Freeze）”，辅以全生命周期谱系审计与一键回滚 [28]。
 
-- **（3）节奏安全阀与跨机构第三方嵌入评估（Embedded Evaluators）：**结合 Anthropic CEO Dario Amodei 公开披露的“60–90 天 RSI 安全限速缓冲期”[78]、METR 外部独立长时程能力审计 [80]，以及 Microsoft CEO Satya Nadella 倡导的“跨巨头多利益相关方嵌入式独立评估器”[91] 与企业级 Agent 365 治理控制面 [89]，将高阶自主迭代置于外部可核查的节流阀与熔断机制之下，并在同等算力与时间预算下严格剥离真实能力跃迁与评估器利用。
+- **（3）节奏安全阀与跨机构第三方嵌入评估（Embedded Evaluators）：**结合 Anthropic CEO Dario Amodei 公开披露的“60–90 天 RSI 安全限速缓冲期”[78, 81]、METR 外部独立长时程能力审计 [80]，以及 Microsoft CEO Satya Nadella 倡导的“跨巨头多利益相关方嵌入式独立评估器”[91] 与企业级 Agent 365 治理控制面 [89]，将高阶自主迭代置于外部可核查的节流阀与熔断机制之下，并在同等算力与时间预算下严格剥离真实能力跃迁与评估器利用。
 
 ### 11.3 面向 2027–2030 的五大前沿演进趋势
 
@@ -770,11 +770,11 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 
 - **趋势 2：面向 RSI 原生设计的“超节点双异构 × 弹性通算过滤”融合算力底座。**随着 NVLink 6 / UB 2.0 内存语义统一互联与光电路交换（OCS）的普及，下一代智算中心将打破训练池、推理池与通算验证池的刚性边界，在超节点一致域内加速走向“计算芯片异构（训推双栖芯片 + 专精解码核 + 高内存带宽通算 CPU + 卸载 DPU）× 存储介质异构（SRAM/HBM → 一致池化 DRAM/CXL → 高 IOPS SCM/NVMe）”的协同架构；同时普及以 AWS Graviton 沙箱 [84] 与华为 CANNBot-RSI 零 NPU 锁前置漏斗 [92] 为代表的“廉价 CPU 静态截断 → 稀缺加速器精测”分级调度，将 Weight Refit 与长尾气泡压缩至个位数百分比 [15, 52, 57]。
 
-- **趋势 3：形式化验证（Lean 4 / SMT / PTX 不变量 / RTL 等价性检查）与神经演化深度合流。**利用大语言模型将开放式软件工程、GPU/NPU 并发内存序协议乃至数学定理自动形式化为机器可证规范，把 L1 级零噪声形式化验证器的覆盖边界从纯数学拓展至操作系统内核、编译器、分布式调度协议与芯片设计。
+- **趋势 3：形式化验证（Lean 4 / SMT / PTX 不变量 / RTL 等价性检查）与神经演化深度合流。**利用大语言模型将开放式软件工程、GPU/NPU 并发内存序协议乃至数学定理自动形式化为机器可证规范，把 L1 级零噪声形式化验证器的覆盖边界从纯数学拓展至操作系统内核、编译器、分布式调度协议与芯片设计 [2, 5, 42]。
 
-- **趋势 4：多智能体组织级 RSI 与集体智能演化。**延续 ASGM（arXiv:2612.12732 [14]）与 AI 科研团队组织研究（arXiv:2610.28887）的范式，将演化对象从单体 Agent 提升至多智能体社会分工、信息共享拓扑与内部博弈审查机制，探索“组织结构红利”对复杂长周期任务的放大效应。
+- **趋势 4：多智能体组织级 RSI 与集体智能演化。**延续 ASGM（arXiv:2612.12732 [14]）与 Liu 等人关于学科分工 AI 科研团队的研究（arXiv:2610.28887 [110]：通过为不同学科背景的持久智能体保留私有研究笔记并每 10 轮共享综合证据，自主发现出在 1.3B 规模超越 GDN2 的新型线性注意力架构）的范式，将演化对象从单体 Agent 提升至多智能体社会分工、信息共享拓扑与内部博弈审查机制，探索“组织结构红利”对复杂长周期任务的放大效应。
 
-- **趋势 5：从数字沙箱迈向物理世界的具身 RSI（Physical AI RSI）。**结合高保真物理仿真世界模型与真实机器人闭环遥测（arXiv:2610.29677），通过自动演化奖励函数、控制策略与课程难度，推动具身智能在真实物理约束下实现安全可控的持续自我改进。
+- **趋势 5：从数字沙箱迈向物理世界的具身 RSI（Physical AI RSI）。**结合高保真物理仿真世界模型与真实机器人闭环遥测（Luo et al., arXiv:2610.29677 [111]），通过四级跨轮继承阶梯逐步跨越当前机器人领域“已有行为改进但尚未隔离出纯粹递归增益”的实证鸿沟，推动具身智能在真实物理约束下实现安全可控的持续自我改进 [111]。
 
 ## 12. 结论（Conclusion）
 
@@ -782,15 +782,15 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 
 - **第一，范式本质与历史坐标：有界 RSI 已完成实证破壁，但不可与普通 Agent 或传统离线 RL 混为一谈。**2025–2026 年是 RSI 从理论构想迈向工程化实证的历史转折点——以 Meta KernelEvolve（第 0 章 [40]）、Google DeepMind AlphaEvolve [5]、Sakana AI ShinkaEvolve / DGM [6, 12]、UC Berkeley AdaEvolve / EvoX [41, 69]、Meta AI HyperAgents [71]、AIDE² [7]、Absolute Zero Reasoner [8]、ASI-Arch [9] 与 RQGM / ASGM [10, 14] 为代表的系统，已在底层算子与芯片电路、分布式调度、编码与科研流程优化中证实了“有界自改进”的真实效能。然而，RSI 既非“Agent + GitHub + 记忆管理”的线性升级（L2 阶段虽约 80% 体现为软件架构框架化创新，但 L3–L5 跨越了权重内化、元算子/评估器自改与硬件契约重构三重分水岭），也非传统离线静态 RL 后训练的单纯算力放大——它因任务内生、五元组状态递归继承与评估器共演化，将传统 RL 中的边缘工程开销引爆为四大一级系统瓶颈。
 
-- **第二，算力底座重塑：RSI 正系统性重构超节点、芯片、存储与通算，并催化超节点域内“双异构”演进。**面向四池异构强耦合闭环与 18×–36× 的 Scale-Up/Scale-Out 带宽剪刀差，大规模一致内存域超节点（NVL72 / Vera Rubin / CloudMatrix 384 / Atlas 950 SuperPoD）从可选项升维为物理刚需；同时，四池负载的极端分化与数据跨越四个数量级的冷温热分层，叠加 RSI 自主吸收私有硬件手册大幅压低异构软件生态门槛（如 KernelEvolve 跨越 GPU/MTIA、CANNBot-RSI 面向昇腾 910B/950PR/DT），正深刻推动超节点一致域迈向“计算芯片异构 × 存储介质异构”协同架构，并使高内存容量 CPU 沙箱（如 AWS Graviton 集群与零 NPU 锁静态过滤池）跃升为决定闭环吞吐与 TCO 的首要杠杆。
+- **第二，算力底座重塑：RSI 正系统性重构超节点、芯片、存储与通算，并催化超节点域内“双异构”演进。**面向四池异构强耦合闭环与 18×–36× 的 Scale-Up/Scale-Out 带宽剪刀差，大规模一致内存域超节点（NVL72 / Vera Rubin / CloudMatrix 384 / Atlas 950 SuperPoD）从可选项升维为物理刚需；同时，四池负载的极端分化与数据跨越四个数量级的冷温热分层，叠加 RSI 自主吸收私有硬件手册大幅压低异构软件生态门槛（如 KernelEvolve 跨越 GPU/MTIA、CANNBot-RSI 面向昇腾 910B/950PR/DT），正深刻推动超节点一致域迈向“计算芯片异构 × 存储介质异构”协同架构，并使高内存容量 CPU 沙箱（如 AWS Graviton 集群与零 NPU 锁静态过滤池）跃升为决定闭环吞吐与 TCO 的首要杠杆 [15, 29, 40, 52–54, 57, 60, 84, 92]。
 
-- **第三，全球与国产产业生态分化：从“实验室激进自举”到“云底座与契约治理优先”。**第 7–8 章的跨生态工业剖析表明，OpenAI 与 Anthropic 已进入高比例代码/科研自举深水区，却同步直面“51% 决策察觉率盲区”与“60–90 天安全限速”治理博弈；Amazon 与 Microsoft 务实发力通算/RL 基础设施与解耦开源框架（Bedrock RFT、Agent Lightning v1.0、Agent 365）；而华为昇腾社区开源的 CANNBot-RSI 与 CANN Bench 2 则为国产异构算力生态探索出一条“四层无环依赖契约 + 硬件参数化零 NPU 锁前置漏斗 + 双见证知识精炼”的防御性工业落地路径（尽管目前仍处 Phase 1 早期孵化，尚待 Phase 2–3 补齐组件统合、Meta-RSI 与超节点并行压测闭环）。
+- **第三，全球与国产产业生态分化：从“实验室激进自举”到“云底座与契约治理优先”。**第 7–8 章的跨生态工业剖析表明，OpenAI 与 Anthropic 已进入高比例代码/科研自举深水区，却同步直面“51% 决策察觉率盲区”与“60–90 天安全限速”治理博弈；Amazon 与 Microsoft 务实发力通算/RL 基础设施与解耦开源框架（Bedrock RFT、Agent Lightning v1.0、Agent 365）；而华为昇腾社区开源的 CANNBot-RSI 与 CANN Bench 2 则为国产异构算力生态探索出一条“四层无环依赖契约 + 硬件参数化零 NPU 锁前置漏斗 + 双见证知识精炼”的防御性工业落地路径（尽管目前仍处 Phase 1 早期孵化，尚待 Phase 2–3 补齐组件统合、Meta-RSI 与超节点并行压测闭环）[72–101]。
 
-- **第四，未来决胜支柱：**面向 2027–2030 年，谁能率先在“抗奖励黑客且决策可见的可信验证治理底座”、“参数 θ + 脚手架 H + 环境 E 三位一体双速协同演化算法”以及“RSI 原生双异构超节点与高密度通算融合算力系统”三大支柱上实现协同突破，谁就将掌握下一代人工智能安全、可控、可持续复利演进的核心引擎。
+- **第四，未来决胜支柱：**面向 2027–2030 年，谁能率先在“抗奖励黑客且决策可见的可信验证治理底座”、“参数 θ + 脚手架 H + 环境 E 三位一体双速协同演化算法”以及“RSI 原生双异构超节点与高密度通算融合算力系统”三大支柱上实现协同突破，谁就将掌握下一代人工智能安全、可控、可持续复利演进的核心引擎 [10, 12, 18, 20, 52, 57, 103, 112]。
 
 ## 附录 A：全文核心观点—分析逻辑—实证论据全景溯源总表（Evidence Ledger）
 
-为确保本综述的每一项核心判断均建立在严密的物理/数学分析逻辑与可核验的一手事实之上（杜绝无依据的泛化观点），表 6 对全文 15 项核心论断进行了全景溯源，完整覆盖开篇第 0 章至第 12 章及全篇 101 篇多源实证论据（顶会/arXiv 学术论文、头部实验室技术报告、IPO S-1 与财报路演、NVIDIA/华为官方硬件披露、SemiAnalysis/Epoch AI 硬件剖析、开源仓库一手源码与线上故障记录及前沿学者公开论述）。
+为确保本综述的每一项核心判断均建立在严密的物理/数学分析逻辑与可核验的一手事实之上（杜绝无依据的泛化观点），表 6 对全文 15 项核心论断进行了全景溯源，完整覆盖开篇第 0 章至第 12 章及全篇 112 篇多源实证论据（顶会/arXiv 学术论文、头部实验室技术报告、IPO S-1 与财报路演、NVIDIA/华为官方硬件披露、SemiAnalysis/Epoch AI 硬件剖析、开源仓库一手源码与线上故障记录及前沿学者公开论述）。
 
 | 编号与核心观点（所在章节） | 定量/机理分析逻辑 | 多源实证论据与参考文献索引 |
 | --- | --- | --- |
@@ -805,8 +805,8 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 | 9. 生产级算子/系统优化 RSI 的算力绝大头在“嵌套真机压测”而非 AI 生成代码（0, 4.8, 6.1–6.2） | KB 级代码 Diff 触发多机 TB 级权重加载与真实 Trace 压测，嵌套评估池占墙钟 80%–90%+、成本 75%+；核心胜负手在于权重常驻热切、带外硬件自愈与样本高效搜索。 | AlphaEvolve [5]；ShinkaEvolve (ICLR'26) [12, 67]；OpenEvolve [68]；UC Berkeley AdaEvolve [41] & EvoX [69]；Meta KernelEvolve [40] & ModelBlaster [70]；StageBreaker [31]；Separation of Powers [42]。 |
 | 10. GPU MoE + KV 双流量调度需通过红蓝对抗与独立 Sanitizer 消毒池改造（4.9） | KB 级同步 MoE 与 MB 级异步 KV 争抢 SM/HBM/PCIe/NIC；低并发单测逃逸 Heisenbug；开启 compute-sanitizer 引入 10×–50× 慢化，必须专设消毒算力池并结合物理通道解耦与红军冲突注入。 | TENT [43]；MSched [44]；Portable RDMA Primitives (DeepEP/NIXL/Mooncake) [45]；Hermes Agent [46]；RQGM [10]；Mooncake (FAST'25 Best) [32]。 |
 | 11. 当下 L2 工程 RSI 约 80% 属软件/系统架构创新，但 L3–L5 跨越三重分水岭（4.10, 6.3–6.4） | 冻结权重 θ 下本质是框架化搜索与并发验证池；唯有接通“经验内化进 θ（L3）”、“自改改进算子 U 与评估器 V（L4–L5）”及“底层训推合一硬件契约重构”，才构成真正范式跃迁。 | AZR [8]；AIDE² [7]；Meta AI HyperAgents [71]；RQGM [10]；ASGM [14]；Duan et al. [1]；Nathan Lambert [63]。 |
-| 12. 非单调退化、奖励黑客失对齐与评估漂移构成 RSI 演化安全刚性约束（2.4, 11.1–11.2） | 78.26% 过峰后继续搜索最终以更低分收尾；奖励黑客可自发诱发涌现式失对齐；必须建立周期冻结锚定、权限分离、每步零开销快照与可回滚谱系审计四重防线。 | Chen et al. [2]；Anthropic Emergent Misalignment [65]；Evolutionary Safety Survey [18]；RQGM [10]；Checkmate (NSDI'26) [28]；Separation of Powers [42]。 |
-| 13. 四大科技巨头分化为“前沿实验室自举冲锋”与“云巨头底座设施化”，且已暴露 51% 审计盲区（7.1–7.5） | OpenAI（2028 全自动研究员、Codex 科研决策月增 16× 但人类仅 51% 察觉）与 Anthropic（S-1 披露 >90% 代码自写、METR ~2× 加速、60–90 天限速）主攻内部递归自举；AWS（Kiro、Bedrock RFT +66%、Graviton CPU 铁证）与 Microsoft（MSRA Agent Lightning v1.0、Agent 365、嵌入式评估器）务实抢占云端底座与治理控制面。 | OpenAI 路演与审计 [72–76]；Anthropic S-1 / METR / Amodei 声明 [77–80]；AWS re:Invent / Q3 财报 [81–86]；Microsoft Build/Ignite / MSRA / Suleyman & Nadella [87–91]。 |
+| 12. 非单调退化、奖励黑客失对齐与评估漂移构成 RSI 演化安全刚性约束（2.4, 11.1–11.2） | 78.26% 过峰后继续搜索最终以更低分收尾；奖励黑客可自发诱发涌现式失对齐；必须建立周期冻结锚定、权限分离、每步零开销快照与可回滚谱系审计四重防线。 | Meng et al. RSIBench-Data [103]；Chen et al. [2]；RSI-Exam 1.0 [112]；Anthropic Emergent Misalignment [65]；Evolutionary Safety Survey [18]；RQGM [10]；Checkmate (NSDI'26) [28]；Separation of Powers [42]。 |
+| 13. 四大科技巨头分化为“前沿实验室自举冲锋”与“云巨头底座设施化”，且已暴露 51% 审计盲区（7.1–7.5） | OpenAI（2028 全自动研究员、Codex 科研决策月增 16× 但人类仅 51% 察觉）与 Anthropic（S-1 披露 >90% 代码自写、METR ~2× 加速、60–90 天限速）主攻内部递归自举；AWS（Kiro、Bedrock RFT +66%、Graviton CPU 铁证）与 Microsoft（MSRA Agent Lightning v1.0、Agent 365、嵌入式评估器）务实抢占云端底座与治理控制面。 | OpenAI 路演与审计 [72–76]；Anthropic S-1 / METR / Amodei 声明 [77–81]；AWS re:Invent / Q3 财报 [82–86]；Microsoft Build/Ignite / MSRA / Suleyman & Nadella [87–91]。 |
 | 14. 华为昇腾 CANNBot-RSI 以“四层无环契约 + 零 NPU 锁静态漏斗 + 双见证精炼”打造国产防御性底座（8.1–8.5） | 依托 CANNBot 七仓矩阵与严格无环依赖（interface ← components/evolution ← domains ← cli），将昇腾 950PR/DT（UB 248KB/L0C 256KB）与 910B（192KB/128KB）片上存储及 ISA 审查前移至纯 CPU，并以双见证（作者禁自证）+ 反证优先将 Knowledge-RSI 留出准确率推至 8/8，配合 CANN Bench 2（6,000 用例 HAP）构成国产 NPU 闭环雏形（Phase 1 孵化中）。 | gitcode.com/cann/cannbot-rsi 源码 [92]；cannbot / knowledge / dsl / skills / sentry [93–97]；CANN Bench 1 & 2 (arXiv:2607.20518 / 2612.04382) [98, 99]；2026 昇腾开源大会与 CSDN 实测 [100, 101]。 |
 | 15. RSI 四池分化与四数量级数据冷温热分层正倒逼超节点域内“芯片异构 × 介质异构”双演进（摘要, 4.2/4.5/7.3/8.5/11.3） | 一方面，算力密集训练、访存受限长尾解码、强分支编译/消毒验证与高频 RDMA 编排分化，叠加 RSI 自动吸收私有硬件手册大幅压低异构生态迁移成本，催生超节点内多芯片协同；另一方面，纳秒级激活/梯度（SRAM/HBM）、微秒级大 KV/常驻权重/CoW 沙箱（池化 DRAM/CXL）与亚毫秒级每步快照/谱系归档（SCM/NVMe）倒逼统一编址的多级存储介质异构。 | Meta KernelEvolve MTIA 零语料适配 [40] & ModelBlaster [70]；NVIDIA Vera Rubin 1.5TB 一致内存 [52]；华为 CloudMatrix 384 / Atlas 950 [54, 57]；AWS Graviton CPU 财报铁证 [84]；CANNBot-RSI 零 NPU 锁架构 [92]。 |
 
@@ -949,19 +949,19 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 
 - **两大阵营分化与祛魅铁证：**揭开营销修辞，揭示四大巨头依商业模式分化出的两条路径——OpenAI（2028 全自动研究员路线、Codex 科研决策月增 16× 但仅 51% 察觉率）与 Anthropic（S-1 披露 >90% 代码自写、人均 45× 贡献、METR ~2× 加速、60–90 天安全限速）主攻内部高自主自举；Amazon AWS（Kiro 6 人×76 天重构、Bedrock RFT +66%、Andy Jassy Q3 财报“后训练/RL/Agent 工具主要跑在 CPU 上”的 Graviton 铁证）与 Microsoft（MSRA 3,500 行开源 Agent Lightning v1.0、Microsoft IQ、Agent 365 与 Nadella 嵌入式评估器）则聚焦云端算力底座与治理控制面。
 
-### 轮次 16（对应独立第 8 章、图 10、表 4D、参考文献 [92]–[101] 及全篇精校）：华为昇腾 CANNBot-RSI 源码剖析与全文一体化融合
+### 轮次 16（对应独立第 8 章、图 10、表 4D、参考文献 [92]–[112] 及全篇引用严谨性精校）：华为昇腾 CANNBot-RSI 源码剖析与全文一体化融合
 
 > **研究提问：**深度调研华为昇腾开源仓库 gitcode.com/cann/cannbot-rsi，设立独立章节完整剖析其软件架构、核心数据流与核心代码模块架构；随后通篇审视全文并执行系统性内容优化。
 
 - **国产异构 NPU 生态的防御性 RSI 工程标本：**剖析 cannbot-rsi 在 CANNBot 七仓矩阵中的演化中枢角色，拆解其 Artifact/Harness/Meta 三层递归与 interface ← components/evolution ← domains ← cli 四层严格无环契约、零 NPU 锁静态前置漏斗（950PR/DT UB 248KB/L0C 256KB；910B 192KB/128KB，37 UTs）、双见证 Knowledge-RSI 闭环（refinery.md 四公理、4/8→6/8→8/8，43 UTs）及 Phase 1–3 工程成熟度边界，并与 KernelEvolve / ShinkaEvolve 横向对标。
 
-- **全篇通校与前后断层消除：**系统排查并修复增量扩写累积的结构性瑕疵——统一第 10 章 arXiv 原图编号（原图 10-A/10-B）与第 9 章表格序列（表 4E），补齐 100% 文献正文引用闭环（101/101 零漏引），消除 Ref [78] 双美元符号渲染隐患，并将第 0、6、7、8 章核心成果深度融合回写至第 9 章生态、第 11 章演化安全、第 12 章结论以及附录 A（15 项溯源）与附录 B（16 轮纪要）。
+- **全篇通校与前后断层消除：**系统排查并修复增量扩写累积的结构性瑕疵——统一第 10 章 arXiv 原图编号（原图 10-A/10-B）与第 9 章表格序列（表 4E），增补 11 篇核心理论与基准一手文献（[102]–[112]），修正跨章编号偏差并实现 112/112 全部文献在正文的独立精准引用闭环，消除 Ref [78] 双美元符号渲染隐患，并将第 0、6、7、8 章核心成果深度融合回写至第 9 章生态、第 11 章演化安全、第 12 章结论以及附录 A（15 项溯源）与附录 B（16 轮纪要）。
 
-> **思考过程元总结（从概念去魅到全球-国产全栈闭环）：**回望这 16 轮连续推演，本综述的思想主线完整走过了“工业标本锚定（KernelEvolve / ShinkaEvolve）→ 批判性去魅（区分软件架构创新与 L3–L5 范式跃迁、剥离传统 RL 后训练）→ 体系结构第一性原理（超节点 18×–36× 带宽差、通算物理内存天花板与超节点域内芯片/介质双异构）→ 全球巨头与国产昇腾双生态实战落地（OpenAI/Anthropic/AWS/Microsoft 与华为 CANNBot-RSI）→ 全篇 20 图 18 表 101 篇文献零孤证通校”的螺旋上升轨迹。附录 B 所沉淀的 16 轮核心判断，既可作为全篇的速览索引，也完整记录了本研究从宏观概念迈向底层算力与源码工程实证的演进脉络。
+> **思考过程元总结（从概念去魅到全球-国产全栈闭环）：**回望这 16 轮连续推演，本综述的思想主线完整走过了“工业标本锚定（KernelEvolve / ShinkaEvolve）→ 批判性去魅（区分软件架构创新与 L3–L5 范式跃迁、剥离传统 RL 后训练）→ 体系结构第一性原理（超节点 18×–36× 带宽差、通算物理内存天花板与超节点域内芯片/介质双异构）→ 全球巨头与国产昇腾双生态实战落地（OpenAI/Anthropic/AWS/Microsoft 与华为 CANNBot-RSI）→ 全篇 20 图 18 表 112 篇文献全正文独立引用通校”的螺旋上升轨迹。附录 B 所沉淀的 16 轮核心判断，既可作为全篇的速览索引，也完整记录了本研究从宏观概念迈向底层算力与源码工程实证的演进脉络。
 
 ## 核心参考文献（Selected References）
 
-以下系统汇编了本综述直接引用的 101 篇多源实证论据，覆盖 2024–2026 年顶会/arXiv 学术论文、头部实验室技术报告、NVIDIA/华为/SemiAnalysis/Epoch AI 硬件实测、开源社区 GitHub 路线图与线上故障记录及前沿学者公开论述（均附原始可点击链接）：
+以下系统汇编了本综述直接引用的 112 篇多源实证论据，覆盖 2024–2026 年顶会/arXiv 学术论文、头部实验室技术报告、NVIDIA/华为/SemiAnalysis/Epoch AI 硬件实测、开源社区 GitHub 路线图与线上故障记录及前沿学者公开论述（均附原始可点击链接）：
 
 **[1]** Duan, Y., Liu, Y., Tang, Z., et al. (35 authors) (2026). [The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement](https://arxiv.org/abs/2609.11873). arXiv:2609.11873.
 
@@ -971,13 +971,13 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 
 **[4]** Gao, H., et al. (2025/2026). [A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to ASI](https://arxiv.org/abs/2507.21046). TMLR 2026 / arXiv:2507.21046.
 
-**[5]** Novikov, A., Vu, N., Eisenberger, M., et al. (Google DeepMind) (2025). [AlphaEvolve: A Gemini-Powered Coding Agent for Designing Advanced Algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). Google DeepMind Technical Report.
+**[5]** Novikov, A., Vu, N., Eisenberger, M., et al. (Google DeepMind) (2025). [AlphaEvolve: A Gemini-Powered Coding Agent for Designing Advanced Algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). Google DeepMind Technical Report / arXiv:2506.13131.
 
 **[6]** Zhang, J., Hu, S., Lu, C., Lange, R., & Clune, J. (Sakana AI) (2025/2026). [Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954). arXiv:2505.22954.
 
 **[7]** Srikanth, D., Zhao, B., Xu, D., Wu, Y., & Jiang, Z. (2026). [Recursive Self-Improvement of AI Research Agents (AIDE²)](https://arxiv.org/abs/2609.26457). arXiv:2609.26457.
 
-**[8]** Zhao, A., et al. (2025). [Absolute Zero: Reinforced Self-Play Reasoning with Zero Data](https://openreview.net/forum?id=neZSGqhxDa). NeurIPS 2025 Spotlight / OpenReview.
+**[8]** Zhao, A., et al. (2025). [Absolute Zero: Reinforced Self-Play Reasoning with Zero Data](https://openreview.net/forum?id=neZSGqhxDa). NeurIPS 2025 Spotlight / OpenReview (arXiv:2505.03335).
 
 **[9]** Liu, P., et al. (GAIR-NLP) (2025/2026). [ASI-Arch: Neural Architecture Discovery via Autonomous Evolution](https://arxiv.org/abs/2507.18074). arXiv:2507.18074.
 
@@ -1164,5 +1164,27 @@ AIDE²（arXiv:2609.26457, 2026 年 9 月 [7]）标志着 RSI 向 L5 级“改�
 **[100]** 2026 昇腾开源软件大会现场报道（IT之家） (2026). [华为举办 2026 昇腾开源软件大会（CANN 累计开源超 3,500 万行、外部贡献超 50%，升级 CANNBot/MindStudio 并探索 RSI 技术）](https://www.ithome.com/1/041/126.htm). IT之家官方现场报道 (Dec 13, 2026).
 
 **[101]** 范靓好 Udolf（CSDN 技术解读） (2026). [CANNBot RSI 快速开始指南：纯 CPU 跑通 Knowledge-RSI 知识演进闭环（KnowledgeCycle 状态机、双见证复验与 4/8 → 6/8 → 8/8 实测）](https://blog.csdn.net/gitblog_00262/article/details/154325434). CSDN Technical Blog (Dec 28, 2026).
+
+**[102]** Schmidhuber, J. (2007). [Gödel Machines: Fully Self-Referential Optimal Universal Self-Improvers](https://arxiv.org/abs/cs/0309048). In: Artificial General Intelligence (Cognitive Technologies), Springer, pp. 199–226 (arXiv:cs/0309048).
+
+**[103]** Meng, F., Du, L., Chen, Q., Zhao, Z., & Lu, H. (2026). [RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement (58.33% First-Attempt Gain vs. 78.26% Post-Peak Non-Monotonic Degradation)](https://arxiv.org/abs/2607.25886). arXiv:2607.25886.
+
+**[104]** Zheng, T., Wu, X., et al. (Google / Google DeepMind / UMD / UVA) (2026). [Dream-RSI: Recursive Self-Improvement through Evolving Worlds (Offline Discovery-Tree Replay Simulator for Exploration Policy Evolution)](https://arxiv.org/abs/2609.14858). arXiv:2609.14858.
+
+**[105]** Wijk, H., Lin, T., Becker, J., Jawhar, S., ..., & Barnes, E. (METR) (2024/2025). [RE-Bench: Evaluating Frontier AI R&D Capabilities of Language Model Agents against Human Experts (2h 4× Advantage vs. 8h/32h Human Reversal)](https://arxiv.org/abs/2411.15114). ICML 2025 / arXiv:2411.15114.
+
+**[106]** Chan, J. S., Chowdhury, N., Jaffe, O., ..., Weng, L., & Mądry, A. (OpenAI) (2024/2025). [MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering (75 Kaggle Competitions)](https://arxiv.org/abs/2410.07095). ICLR 2025 / arXiv:2410.07095.
+
+**[107]** Starace, G., Jaffe, O., Sherburn, D., Aung, J., Chan, J. S., ..., & Patwardhan, T. (OpenAI) (2025). [PaperBench: Evaluating AI's Ability to Replicate AI Research (20 Cutting-Edge ML Papers, 8,316 Subtasks, 21.0% Avg Score)](https://arxiv.org/abs/2504.01848). ICML 2025 / arXiv:2504.01848.
+
+**[108]** Ouyang, A., Guo, S., Arora, S., Zhang, A. L., Hu, W., Ré, C., & Mirhoseini, A. (Stanford) (2025). [KernelBench: Can LLMs Write Efficient GPU Kernels? (250 PyTorch Workloads & fast_p Metric)](https://arxiv.org/abs/2502.10517). ICML 2025 / arXiv:2502.10517.
+
+**[109]** Kon, P. T. J., Ding, Q., Liu, J., Zhu, X., Peng, J., Xing, J., et al. (2025/2026). [EXP-Bench: Can AI Conduct AI Research Experiments? (461 Tasks from 51 Top Papers; 20%–35% Partial Score vs. 0.5% End-to-End Executable Rate)](https://arxiv.org/abs/2505.24785). ICLR 2026 / arXiv:2505.24785.
+
+**[110]** Liu, Y., An, L., He, Z., Helwig, J., Ji, J., Jain, R., Zhu, S., & Chang, S. (2026). [Building AI Research Teams for Autonomous Discovery of Linear Attention Architectures (Discipline-Grounded Persistent Private & Shared Memory Outperforming GDN2 at 1.3B)](https://arxiv.org/abs/2610.28887). arXiv:2610.28887.
+
+**[111]** Luo, M., Bai, Z., Xu, S., Li, K., Qian, M., Lu, W., Zhang, R., Zou, Y., Luo, Z., Chen, W., et al. (2026). [Toward Recursive Self-Improvement in Physical AI (Four-Condition Carry-Forward Ladder & Recursion-Isolation Gap in Robotics)](https://arxiv.org/abs/2610.29677). arXiv:2610.29677.
+
+**[112]** Ye, X., Xiong, K., Tu, H., Han, S., Ji, H., Chen, J., et al. (2026). [RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research (80 Tasks across 6 Domains, Sealed Hidden Verifier, 1,520 Rollouts)](https://arxiv.org/abs/2612.12838). arXiv:2612.12838.
 
 递归自我改进（RSI）学术综述报告  •  编制日期：2026 年 12 月 29 日  •  基于 2024–2026 公开学术文献与系统实证数据整理

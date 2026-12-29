@@ -8,7 +8,7 @@
 [![References](https://img.shields.io/badge/References-112%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（15.6 万字符、开篇第 0 章真实生产框架解剖 + 12 大主章 + 附录 A 15 项核心论断全景溯源总表 + 附录 B 16 轮研究对话与核心基础观点演进纪要 + **112 篇多源可点击一手文献（112/112 全正文独立精准引用闭环）** + **20 张高清图（11 张综合体系结构图 + 9 张从 arXiv LaTeX 源码无损提取并逐图复核的论文原始架构图）** + 18 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型** 与 **18 页深水区演示文稿**。
+本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（15.6 万字符、开篇第 0 章真实生产框架解剖 + 12 大主章 + 附录 A 15 项核心论断全景溯源总表 + 附录 B 16 轮研究对话与核心基础观点演进纪要 + **112 篇多源可点击一手文献（112/112 全正文独立精准引用闭环）** + **20 张高清图（11 张综合体系结构图 + 9 张从 arXiv LaTeX 源码无损提取并逐图复核的论文原始架构图）** + 18 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型** 与 **22 页深水区演示文稿**。
 
 ---
 
@@ -57,11 +57,11 @@ rsi-survey/
 │           ├── orig_dgm_arch.png              # Sakana AI DGM (arXiv:2505.22954)
 │           └── orig_azr_arch.png              # Absolute Zero Reasoner (arXiv:2505.03335)
 ├── slides/
-│   └── 14_RSI_Academic_Survey_2026_DeepDive.pptx # 18 页深水区主题演示文稿（含演讲备注与 9 篇 arXiv 原图）
+│   └── 14_RSI_Academic_Survey_2026_DeepDive.pptx # 22 页完整版深水区主题演示文稿（含演讲备注、图 9/10 与 9 篇 arXiv 原图）
 ├── scripts/
 │   ├── figures/                               # 11 张自绘综合图的 Playwright 可复现渲染源码
 │   ├── extract_original_paper_figures.py      # 从 arXiv /e-print/ 无损提取 9 张论文原图的可复现脚本
-│   ├── build_ppt_deck.py                      # 18 页深度汇报 PPTX 可复现生成脚本（python-pptx）
+│   ├── build_ppt_deck.py                      # 22 页完整版深度汇报 PPTX 可复现生成脚本（python-pptx）
 │   └── export_docx_to_md.py                   # DOCX → GitHub Flavored Markdown 导出工具
 └── prototype/
     └── moe_kv_rsi_scheduler/                  # 第 4.9 节：GPU MoE+KV 并发安全 RSI 五面架构原型

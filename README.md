@@ -8,7 +8,7 @@
 [![References](https://img.shields.io/badge/References-101%20Verified%20Multi--Source-B06000)](survey/RSI_Academic_Survey_2026.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（12 万余字、开篇第 0 章真实生产框架解剖 + 12 大主章 + 附录 A 全景论据溯源总表 + 附录 B 十二轮研究对话与核心基础观点演进纪要 + 101 篇多源可点击文献 + **20 张高清图（11 张综合体系结构图 + 9 张从 arXiv LaTeX 源码无损提取并逐图复核的论文原始架构图）** + 18 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型** 与 **18 页深水区演示文稿**。
+本仓库包含一份严格遵循学术 Survey Paper 方法论编写的 **《递归自我改进（RSI）学术综述：关键技术、范式演进、异构算力系统特性与生态案例研究》**（15 万字符、开篇第 0 章真实生产框架解剖 + 12 大主章 + 附录 A 15 项核心论断全景溯源总表 + 附录 B 16 轮研究对话与核心基础观点演进纪要 + 101 篇多源可点击文献（100% 正文引用闭环）+ **20 张高清图（11 张综合体系结构图 + 9 张从 arXiv LaTeX 源码无损提取并逐图复核的论文原始架构图）** + 18 张系统对照表），以及与综述第 4.9 节配套的 **GPU MoE + KV Cache 混合流量调度并发安全 RSI 五面架构工程脚手架原型** 与 **18 页深水区演示文稿**。
 
 ---
 
@@ -31,7 +31,7 @@
 6. **华为昇腾开源 CANNBot-RSI 深度源码剖析专章（独立第 8 章，图 10、表 4D）**：
    - 基于 `gitcode.com/cann/cannbot-rsi` 与 CANNBot 七仓矩阵（`cannbot` / `cannbot-skills` / `cannbot-knowledge` / `cannbot-dsl` / `cann-bench` / `cannbot-sentry`）一手源码，系统解剖其 **Artifact-RSI / Harness-RSI / Meta-RSI 三层递归演进** 与 **`interface ← components / evolution ← domains ← cli` 四层严格无环依赖契约**；
    - 拆解 **零 NPU 锁算子前置漏斗**（`dsl_lint` 针对 950PR/DT UB 248KB/L0C 256KB 与 910B 192KB/128KB 静态约束 + `isa_audit` + `verdict_gate`，37 UTs）、**双见证 Knowledge-RSI 闭环**（`refinery.md` 四公理、`KnowledgeCycle` 与 4/8→6/8→8/8 留出实测，43 UTs）及八大代码模块 Phase 1–3 落地状态（表 4D），并与 KernelEvolve / ShinkaEvolve 横向对标。
-7. **应用生态、六大里程碑案例与双附录体系（第 9–12 章 + 附录 A & B）**：深度解剖 AlphaEvolve、DGM（附原图 8-A 与双因素 Sigmoid 选择公式）、AIDE²、AZR（附原图 8-B 与 TRR++ 零数据自博弈公式）、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；文末附 **附录 A（12 项核心观点—101 篇多源实证论据溯源总表）** 与 **附录 B（研究对话脉络与核心基础观点演进纪要，表 7）**。
+7. **双生态全景、六大里程碑案例与双附录体系（第 9–12 章 + 附录 A & B）**：第 9 章融通欧美 GPU/TPU 与国产昇腾 NPU 四层生态与 `CANN Bench 2` 基准（表 4E）；第 10 章深度解剖 AlphaEvolve、DGM（附原图 10-A 与双因素 Sigmoid 选择公式）、AIDE²、AZR（附原图 10-B 与 TRR++ 零数据自博弈公式）、ASI-Arch/ASI-Evolve 与 RQGM/ASGM；第 11–12 章贯通 OpenAI 51% 审计盲区、Anthropic 60–90 天限速、Nadella 嵌入式评估器与 CANNBot-RSI 双见证治理防线；文末附 **附录 A（15 项核心观点—101 篇多源实证论据溯源总表）** 与 **附录 B（16 轮研究对话脉络与核心基础观点演进纪要，表 7）**。
 
 ---
 
@@ -99,8 +99,8 @@ rsi-survey/
 - **原图 6-D**：[UC Berkeley EvoX（arXiv:2602.23413, Fig. 1）](survey/figures/originals/orig_evox_arch.png)
 - **原图 6-E**：[Meta AI HyperAgents（arXiv:2603.19461, Fig. 1）](survey/figures/originals/orig_hyperagents_arch.png)
 - **原图 6-F**：[AReaL（NeurIPS 2025, arXiv:2505.24298, Fig. 1）](survey/figures/originals/orig_areal_arch.png)
-- **原图 8-A**：[Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）](survey/figures/originals/orig_dgm_arch.png)
-- **原图 8-B**：[Absolute Zero Reasoner（arXiv:2505.03335, Fig. 2）](survey/figures/originals/orig_azr_arch.png)
+- **原图 10-A**：[Sakana AI Darwin Gödel Machine（arXiv:2505.22954, Fig. 1）](survey/figures/originals/orig_dgm_arch.png)
+- **原图 10-B**：[Absolute Zero Reasoner（arXiv:2505.03335, Fig. 2）](survey/figures/originals/orig_azr_arch.png)
 
 ![图 10：华为昇腾 CANNBot-RSI 软件架构、七仓生态与双核数据流全景](survey/figures/fig10_cannbot_rsi_architecture.png)
 

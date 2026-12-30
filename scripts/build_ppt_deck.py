@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the flagship 24-slide deep-dive presentation for the 2026 RSI Academic Survey.
+"""Build the flagship 25-slide deep-dive presentation for the 2026 RSI Academic Survey.
 
 Outputs:
   slides/14_RSI_Academic_Survey_2026_DeepDive.pptx
@@ -9,8 +9,8 @@ Design principles:
   - Executive Academic-Systems visual hierarchy (Deep Navy / Deep Teal / Slate / Emerald / Amber / Purple)
   - Zero-distortion aspect-ratio image fitting for all synthesis charts and verified original arXiv figures
   - Synchronized 100% with the 2026-12-30 full survey edition:
-    Ch. 0-13 + Appendices A & B | 20.0 万字符 | 22 HD Figures (13 Synthesis + 9 arXiv Originals) |
-    23 Tables | 126 Verified Clickable References (126/126 Standalone Main-Body Prose Citations) | 21 轮思辨纪要
+    Ch. 0-14 + Appendices A & B | 21.6 万字符 | 23 HD Figures (14 Synthesis + 9 arXiv Originals) |
+    25 Tables | 142 Verified Clickable References (142/142 Standalone Main-Body Prose Citations) | 22 轮思辨纪要
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ OUT_PPTX = ROOT / "slides" / "14_RSI_Academic_Survey_2026_DeepDive.pptx"
 
 FONT_MAIN = "Noto Sans CJK SC"
 FONT_MONO = "Noto Sans Mono CJK SC"
-TOTAL_PAGES = 24
+TOTAL_PAGES = 25
 
 # Palette
 C_DARK_BG   = RGBColor(0x0F, 0x17, 0x2A)  # Slate 900
@@ -208,7 +208,7 @@ def add_header(slide, section_tag: str, title: str, subtitle: str, page_num: int
     add_rect(slide, 0.45, 7.12, 12.43, 0.012, fill=C_BORDER, border=None)
     add_text_box(
         slide, 0.45, 7.15, 9.8, 0.26,
-        "递归自我改进（RSI）学术综述与异构计算体系结构研究（2026 完整版 · 126 篇一手文献） · github.com/backyes/rsi-survey",
+        "递归自我改进（RSI）学术综述与异构计算体系结构研究（2026 完整版 · 142 篇一手文献） · github.com/backyes/rsi-survey",
         size=8.1, color=C_MUTED,
     )
     add_text_box(
@@ -322,7 +322,7 @@ def add_kpi_strip(slide, x: float, y: float, w: float, h: float, kpis: list[tupl
 
 
 # ==============================================================================
-# SLIDE BUILDERS (24 DEEP-DIVE TECHNICAL SLIDES)
+# SLIDE BUILDERS (25 DEEP-DIVE TECHNICAL SLIDES)
 # ==============================================================================
 
 def build_deck():
@@ -350,9 +350,9 @@ def build_deck():
     add_rect(s, 0.85, 4.10, 11.6, 0.025, fill=C_CYAN, border=None)
 
     metrics = [
-        ("20.0 万字符 / 13 主章", "开篇第 0 章 + 13 大主章 + 双附录\n覆盖 2023–2026 年 1,200+ 前沿研究"),
-        ("22 张高清图（9 原图）", "13 张综合体系图 + 9 张 arXiv 原图\n含 CommEvolve 与 KernelAgent 专图"),
-        ("126 篇全正文独立引用", "126/126 零漏引 · 33/33 arXiv 映射\n顶会 + 财报 S-1 + 源码/硬件实测"),
+        ("21.6 万字符 / 14 主章", "开篇第 0 章 + 14 大主章 + 双附录\n覆盖 2023–2026 年 1,200+ 前沿研究"),
+        ("23 张高清图（9 原图）", "14 张综合体系图 + 9 张 arXiv 原图\n含模型融合、CommEvolve 与 KernelAgent"),
+        ("142 篇全正文独立引用", "142/142 零漏引 · 37/37 arXiv 映射\n顶会 + 财报 S-1 + 源码/硬件实测"),
         ("三生态源码 + 原型验证", "欧美巨头 × 昇腾 CANNBot × KernelAgent\n4.9 原型 5/5 单测 + 4.11 通信设计"),
     ]
     mw = 2.75
@@ -365,16 +365,16 @@ def build_deck():
 
     add_text_box(
         s, 0.85, 6.42, 11.6, 0.55,
-        "报告编号：14_RSI_Academic_Survey_2026   •   开源仓库：github.com/backyes/rsi-survey   •   2026 年 12 月 30 日（24 页完整更新版）",
+        "报告编号：14_RSI_Academic_Survey_2026   •   开源仓库：github.com/backyes/rsi-survey   •   2026 年 12 月 30 日（25 页完整更新版）",
         size=10.3, color=RGBColor(0x94, 0xA3, 0xB8),
     )
-    set_notes(s, "开场说明：本 24 页完整版汇报与 20.0 万字学术综述（23 表、22 图、126 篇全正文独立引用、21 轮研究思辨）实时同步，全篇重点论文均按“设计权衡 × 一手教训 × 坦承局限”深剖，并完整涵盖第 4.11 节 CommEvolve 通信库扩展与第 9 章 Meta PyTorch 开源 KernelAgent 源码解剖及与 KernelEvolve 七维对照。")
+    set_notes(s, "开场说明：本 25 页完整版汇报与 21.6 万字学术综述（25 表、23 图、142 篇全正文独立引用、22 轮研究思辨）实时同步，全篇重点论文均按“设计权衡 × 一手教训 × 坦承局限”深剖，并完整涵盖第 4.11 节 CommEvolve 通信库扩展与第 9 章 Meta PyTorch 开源 KernelAgent 源码解剖及与 KernelEvolve 七维对照。")
 
     # ------------------------------------------------------------------
     # SLIDE 2: EXECUTIVE SUMMARY (3-Layer Paradigm Gap + 6-Stage Roadmap)
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "EXECUTIVE SUMMARY", "全篇核心结论总览：三层演进代差、三生态源码与四层底座重构", "浓缩全篇 13 大主章、15 项核心论断与 21 轮深度思辨的系统学判断——直击负载本质、超节点双异构、通信库演化与同门源码对比", 2)
+    add_header(s, "EXECUTIVE SUMMARY", "全篇核心结论总览：三层演进代差、三生态源码与四层底座重构", "浓缩全篇 14 大主章、16 项核心论断与 22 轮深度思辨的系统学判断——直击负载本质、模型参数双速融合、通信库演化与同门源码对比", 2)
 
     cols = [
         (
@@ -416,11 +416,11 @@ def build_deck():
     add_text_box(s, 0.58, 5.67, 12.1, 0.25, "全篇六段式汇报路线图（工业标本权衡 → 双轴辨析 → 第一性原理与 CommEvolve → 8 篇头部深剖 → 巨头×昇腾×KernelAgent → 治理）", size=9.3, bold=True, color=C_NAVY)
     stages = [
         ("01 工业标本剖析", "Ch.0 KernelEvolve\n架构权衡/教训/不足", C_NAVY),
-        ("02 双轴深度辨析", "Ch.1–3, 4.10, 5\nAgent & RL 后训练代差", C_TEAL),
+        ("02 三维本质辨析", "Ch.1–3, 4.10, 5–6\nAgent / RL / 参数融合", C_TEAL),
         ("03 第一性原理+通信", "Ch.4.1–4.11\n双异构、原型与 CommEvolve", C_GREEN),
-        ("04 头部架构深剖", "Ch.6 (8 篇一手权衡)\nShinka/EvoX/Hyper 等", C_PURPLE),
-        ("05 巨头×双开源源码", "Ch.7–9 巨头/CANNBot\n& KernelAgent vs. Evolve", C_RED),
-        ("06 基准案例与治理", "Ch.10–13 & 附录 A/B\n5 重防线与 126 篇溯源", C_AMBER),
+        ("04 头部架构深剖", "Ch.7 (8 篇一手权衡)\nShinka/EvoX/Hyper 等", C_PURPLE),
+        ("05 巨头×双开源源码", "Ch.8–10 巨头/CANNBot\n& KernelAgent vs. Evolve", C_RED),
+        ("06 基准案例与治理", "Ch.11–14 & 附录 A/B\n5 重防线与 142 篇溯源", C_AMBER),
     ]
     sw = 1.92
     sgap = 0.13
@@ -430,7 +430,7 @@ def build_deck():
         add_text_box(s, sx + 0.06, 6.02, sw - 0.12, 0.25, st, size=9.1, bold=True, color=sc)
         add_text_box(s, sx + 0.06, 6.28, sw - 0.12, 0.54, sd, size=8.2, color=C_TEXT, line_spacing=1.12)
 
-    set_notes(s, "本页凝练全篇最核心的三大体系结构与产业判断，并把后续 22 页的叙事拆解为六大板块：开篇从 Meta KernelEvolve 真实权衡切入，第 4.11 节演进至分布式通信库 CommEvolve，第 6/11 章对 8 篇核心论文按同标准深剖，第 8–9 章直面华为 CANNBot-RSI 与 Meta PyTorch KernelAgent 源码解剖。")
+    set_notes(s, "本页凝练全篇最核心的三大体系结构与产业判断，并把后续 23 页的叙事拆解为六大板块：开篇从 Meta KernelEvolve 真实权衡切入，第 4.11 节演进至分布式通信库 CommEvolve，第 6 章下潜模型参数层论证双速融合，第 7/12 章对 8 篇核心论文深剖，第 9–10 章直面华为 CANNBot-RSI 与 Meta KernelAgent 源码。")
 
     # ------------------------------------------------------------------
     # SLIDE 3: CH.0 META KERNELEVOLVE — TRADE-OFFS, LESSONS & LIMITATIONS
@@ -590,10 +590,51 @@ def build_deck():
     set_notes(s, "很多工程师初看 RSI 会觉得它就是 GRPO/PPO 后训练。本页用四个硬核实证（SGLang #33522、VeXact 280步崩塌、TideRL 5.6x、Checkmate 34.5x）证明：动态内生任务、多代演化与长尾异构验证把传统 RL 的次要开销放大成了系统崩溃级硬墙。")
 
     # ------------------------------------------------------------------
+    # SLIDE 7 (NEW): CH.6 MODEL-CENTRIC EQUIVALENCE & RSI-POST-TRAINING CONVERGENCE
+    # ------------------------------------------------------------------
+    s = add_blank(prs)
+    add_header(
+        s,
+        "CH.6 · 本质辨析（三）",
+        "模型参数视角再审视：参数型 RSI 与强化后训练是否无异？及四大融合路线",
+        "正面承认单步梯度微观等价，用 16 篇 2025–2026 前沿论文论证五大模型级分水岭与双速融合演进 [127–142]",
+        7,
+    )
+
+    add_picture_fit(
+        s, FIG_DIR / "fig13_param_rsi_posttrain_convergence.png",
+        0.45, 0.95, 8.80, 4.88,
+        caption="图 13：模型参数视角下的等价性辨析与未来融合架构——微观梯度同构、五大模型级分水岭、诊断切换门与四大融合前沿 [127–142]",
+    )
+
+    add_card(s, 9.40, 0.95, 3.48, 4.88, "模型视角核心判断：为何必然融合？", accent=C_NAVY, bg=C_SOFT_BLUE, title_size=9.8)
+    add_rich_bullets(
+        s, 9.48, 1.32, 3.32, 4.44,
+        [
+            ("微观等价祛魅：", "单步更新 θ_(t+1) = θ_t + η∇J 完全同构，强化后训练正是参数型 RSI 的底层权重编译原语。", C_NAVY),
+            ("信息论锐化上限 [127]：", "Yue 等人证实静态 RLVR 仅锐化 pass@1、大 k pass@k 反逊基座；唯有外环搜索发现支撑集外新策略再回灌蒸馏进 θ 方能扩界。", C_TEAL),
+            ("失败谱与写看铁律 [142]：", "脚手架只修 F2/F3 过程失败，权重训练才攻克 F4 内容失败（28%→5%）；改“写”可内化，改“看”观测须留运行时。", C_GREEN),
+            ("防倒退 × 持续锚定 [135, 137, 139]：", "演化脚手架下离线模仿强专家竟暴跌 −4~−30 分，须同策略单轮纠错（+8.2）；持续自蒸馏需防漂移，外环策略切换仅 2.1% 待破。", C_RED),
+        ],
+        font_size=8.7, space_after=5.2, line_spacing=1.15,
+    )
+
+    add_kpi_strip(
+        s, 0.45, 5.95, 12.43, 1.06,
+        [
+            ("−4~−30 vs +8.2", "离线模仿强专家破坏协同适配\n同策略单轮纠错破局 [139]", C_RED),
+            ("23.3% → 44.3%", "Harness-Zero 卸甲反超 41.7%\n推理 Token 狂降 27%–86% [140]", C_GREEN),
+            ("+4.2–24.4 pp", "Stanford WHALE 小步高频交错\n精度/成本双胜串行两阶段 [138]", C_TEAL),
+            ("2.1% vs +17.44", "1,338 轨迹揭 AI 后训练策略锁死\n单次人类转向即大幅反超 [137]", C_PURPLE),
+        ],
+    )
+    set_notes(s, "新增独立第 6 章专页：正面回应‘站在模型参数角度，参数更新型 RSI 与强化后训练微调是否并无本质区别’的深层质疑——承认单步梯度等价，并用 16 篇 2025–2026 前沿研究讲清信息论锐化上限、失败谱与写看铁律、离线模仿倒退悖论及必然走向双速融合的四大路线。")
+
+    # ------------------------------------------------------------------
     # SLIDE 7: CH.4.6-4.7 COMPUTING PARADIGM SHIFT & 6 RESEARCH DIRECTIONS
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.4.6–4.7 · 范式跃迁", "三代 AI 计算范式演进与 2024–2026 六大顶会计算系统前沿研究版图", "从“静态离线预训练”与“无状态在线推理”跃迁至“有状态、非平稳、异构四池强耦合闭环演化”", 7)
+    add_header(s, "CH.4.6–4.7 · 范式跃迁", "三代 AI 计算范式演进与 2024–2026 六大顶会计算系统前沿研究版图", "从“静态离线预训练”与“无状态在线推理”跃迁至“有状态、非平稳、异构四池强耦合闭环演化”", 8)
 
     add_picture_fit(
         s, FIG_DIR / "fig4_paradigm_shift.png",
@@ -620,7 +661,7 @@ def build_deck():
     # SLIDE 8: CH.4.2-4.5 FIRST-PRINCIPLES QUANTITATIVE HARDWARE ANALYSIS
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.4.2–4.5 · 第一性原理", "超节点、芯片、互联与通算的第一性原理定量推导（多源一线实证）", "告别“纯观点论述”：用 18×–36× 带宽剪刀差、MoE 同步下界与 250 TB 沙箱内存墙定量证明体系结构刚需", 8)
+    add_header(s, "CH.4.2–4.5 · 第一性原理", "超节点、芯片、互联与通算的第一性原理定量推导（多源一线实证）", "告别“纯观点论述”：用 18×–36× 带宽剪刀差、MoE 同步下界与 250 TB 沙箱内存墙定量证明体系结构刚需", 9)
 
     add_picture_fit(
         s, FIG_DIR / "fig3_supernode_profile.png",
@@ -672,7 +713,7 @@ def build_deck():
     # SLIDE 9: INTRA-SUPERNODE DUAL HETEROGENEITY (COMPUTE CHIP x STORAGE MEDIA)
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CORE ARCHITECTURE INSIGHT", "深远影响：RSI 如何倒逼超节点域内“计算芯片异构”与“存储介质异构”？", "跳出纯同构 GPU 堆叠与纯 HBM 堆叠思维——从 RSI 四池负载与四数量级冷温热数据分层推演下一代超节点蓝图", 9)
+    add_header(s, "CORE ARCHITECTURE INSIGHT", "深远影响：RSI 如何倒逼超节点域内“计算芯片异构”与“存储介质异构”？", "跳出纯同构 GPU 堆叠与纯 HBM 堆叠思维——从 RSI 四池负载与四数量级冷温热数据分层推演下一代超节点蓝图", 10)
 
     add_card(s, 0.45, 0.98, 6.08, 6.00, "视角一：驱动超节点域内“计算芯片异构”的双重 RSI 力量", accent=C_NAVY, bg=C_WHITE, title_size=11.0)
     add_rich_bullets(
@@ -733,7 +774,7 @@ def build_deck():
     # SLIDE 10: CH.4.8 PRODUCTION ANATOMY — DISTRIBUTED MOE INFERENCE RSI
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.4.8 · 生产任务解剖", "端到端生产解剖：基于 ShinkaEvolve / AlphaEvolve 优化分布式 MoE 推理", "破除“RSI 很省算力”的错觉：KB 级代码补丁触发 TB 级真机压测，嵌套评估池吃掉 80%–90%+ 墙钟", 10)
+    add_header(s, "CH.4.8 · 生产任务解剖", "端到端生产解剖：基于 ShinkaEvolve / AlphaEvolve 优化分布式 MoE 推理", "破除“RSI 很省算力”的错觉：KB 级代码补丁触发 TB 级真机压测，嵌套评估池吃掉 80%–90%+ 墙钟", 11)
 
     add_picture_fit(
         s, FIG_DIR / "fig5_shinkaevolve_inference_rsi.png",
@@ -759,7 +800,7 @@ def build_deck():
     # SLIDE 11: CH.4.9 PRACTICAL SCENARIO — GPU MOE + KV SCHEDULER & PROTOTYPE
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.4.9 · 实战场景与原型", "GPU MoE + KV 混合调度：Hermes Agent vs. RSI 五面改造与原型", "针对高并发 GPU Kernel 反复改出 Heisenbug 的真实痛点，给出架构重构方案并在仓库完成零依赖原型闭环验证", 11)
+    add_header(s, "CH.4.9 · 实战场景与原型", "GPU MoE + KV 混合调度：Hermes Agent vs. RSI 五面改造与原型", "针对高并发 GPU Kernel 反复改出 Heisenbug 的真实痛点，给出架构重构方案并在仓库完成零依赖原型闭环验证", 12)
 
     add_picture_fit(
         s, FIG_DIR / "fig6_hermes_vs_rsi_moe_kv.png",
@@ -808,7 +849,7 @@ def build_deck():
         "CH.4.11 · 通信库架构扩展",
         "从 KernelEvolve 到 CommEvolve：面向分布式通信库的 AI 优化分析系统",
         "覆盖加速单元驾驭 × 链接/QP 数量 × 报文聚合 × 通信算法 × 流量拓扑五大维度，攻克单卡算子到多机状态机的六大架构断层 [40, 113–122]",
-        12,
+        13,
     )
 
     add_picture_fit(
@@ -844,12 +885,12 @@ def build_deck():
     # SLIDE 13: CH.6.1 FLAGSHIP ARCHITECTURE (1) — SHINKAEVOLVE (ICLR 2026)
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.6.1 · 原文深剖（一）", "Sakana AI ShinkaEvolve（ICLR 2026）：架构权衡、反直觉消融与四大局限", "直连 arXiv:2509.19349 [12] Sec. 5–6：拆解为何弃用 Best-of-N/贪心爬山、Embedding 去重真相与固定超参瓶颈", 13)
+    add_header(s, "CH.7.1 · 原文深剖（一）", "Sakana AI ShinkaEvolve（ICLR 2026）：架构权衡、反直觉消融与四大局限", "直连 arXiv:2509.19349 [12] Sec. 5–6：拆解为何弃用 Best-of-N/贪心爬山、Embedding 去重真相与固定超参瓶颈", 14)
 
     add_picture_fit(
         s, ORIG_DIR / "orig_shinkaevolve_arch.png",
         0.45, 0.96, 12.43, 3.30,
-        caption="原图 6-A：ShinkaEvolve 完整六模块演化闭环（左）及 Circle Packing 样本效率横评——仅 ~150 次评估达 2.6360 超越 AlphaEvolve 与万次样本 LLM4AD（引自 ICLR 2026, arXiv:2509.19349, Fig. 1 [12]）",
+        caption="原图 7-A：ShinkaEvolve 完整六模块演化闭环（左）及 Circle Packing 样本效率横评——仅 ~150 次评估达 2.6360 超越 AlphaEvolve 与万次样本 LLM4AD（引自 ICLR 2026, arXiv:2509.19349, Fig. 1 [12]）",
     )
 
     add_card(s, 0.45, 4.40, 6.26, 2.60, "架构权衡与 Sec. 5 三轴消融证据 [12, 67]", accent=C_GREEN, bg=C_WHITE, title_size=10.0)
@@ -884,16 +925,16 @@ def build_deck():
     # SLIDE 14: CH.6.2 FLAGSHIP ARCHITECTURES (2) — ALPHAEVOLVE, ADAEVOLVE & EVOX
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.6.2 · 原文深剖（二）", "程序演化三代权衡：AlphaEvolve → AdaEvolve → EvoX（消融、成本与局限）", "三张官方原图同屏对照：揭示“数月级自举祛魅”、“L3 元策略命门”与“不足 1 美元打破静态策略饱和”的一手实证", 14)
+    add_header(s, "CH.7.2 · 原文深剖（二）", "程序演化三代权衡：AlphaEvolve → AdaEvolve → EvoX（消融、成本与局限）", "三张官方原图同屏对照：揭示“数月级自举祛魅”、“L3 元策略命门”与“不足 1 美元打破静态策略饱和”的一手实证", 15)
 
     w3 = 4.02
     g3 = 0.185
     add_picture_fit(s, ORIG_DIR / "orig_alphaevolve_arch.png", 0.45, 0.95, w3, 2.68,
-                    caption="原图 6-B：AlphaEvolve（arXiv:2506.13131, Fig. 2 [5]）")
+                    caption="原图 7-B：AlphaEvolve（arXiv:2506.13131, Fig. 2 [5]）")
     add_picture_fit(s, ORIG_DIR / "orig_adaevolve_arch.png", 0.45 + w3 + g3, 0.95, w3, 2.68,
-                    caption="原图 6-C：AdaEvolve（arXiv:2602.20133, Fig. 1 [41]）")
+                    caption="原图 7-C：AdaEvolve（arXiv:2602.20133, Fig. 1 [41]）")
     add_picture_fit(s, ORIG_DIR / "orig_evox_arch.png", 0.45 + 2 * (w3 + g3), 0.95, w3, 2.68,
-                    caption="原图 6-D：EvoX（arXiv:2602.23413, Fig. 1 [69]）")
+                    caption="原图 7-D：EvoX（arXiv:2602.23413, Fig. 1 [69]）")
 
     c_specs = [
         ("AlphaEvolve：五维消融与周期祛魅 [5]", C_NAVY, C_WHITE,
@@ -926,11 +967,11 @@ def build_deck():
     # SLIDE 15: CH.6.3 FLAGSHIP ARCHITECTURES (3) — HYPERAGENTS & AREAL
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.6.3 · 原文深剖（三）", "HyperAgents（元迁移铁证与成本账）× AReaL（同步双死因与工程妥协）", "直连 arXiv:2603.19461 [71] 与 NeurIPS'25 arXiv:2505.24298 [20] 消融/附录，揭示 L5 元自改与全异步 RLVR 的真实代价与边界", 15)
+    add_header(s, "CH.7.3 · 原文深剖（三）", "HyperAgents（元迁移铁证与成本账）× AReaL（同步双死因与工程妥协）", "直连 arXiv:2603.19461 [71] 与 NeurIPS'25 arXiv:2505.24298 [20] 消融/附录，揭示 L5 元自改与全异步 RLVR 的真实代价与边界", 16)
 
     hw = 6.08
     add_picture_fit(s, ORIG_DIR / "orig_hyperagents_arch.png", 0.45, 0.96, hw, 2.82,
-                    caption="原图 6-E：DGM（上）vs. DGM-HyperAgents（下）架构本质对比（Meta AI, arXiv:2603.19461, Fig. 1 [71]）")
+                    caption="原图 7-E：DGM（上）vs. DGM-HyperAgents（下）架构本质对比（Meta AI, arXiv:2603.19461, Fig. 1 [71]）")
     add_card(s, 0.45, 3.88, hw, 3.12, "Meta AI HyperAgents：元迁移消融铁证、Token 账与四大局限 [71]", accent=C_PURPLE, bg=C_SOFT_PUR, title_size=9.7)
     add_rich_bullets(
         s, 0.54, 4.21, hw - 0.18, 2.74,
@@ -944,7 +985,7 @@ def build_deck():
 
     rx = 6.80
     add_picture_fit(s, ORIG_DIR / "orig_areal_arch.png", rx, 0.96, hw, 2.82,
-                    caption="原图 6-F：AReaL 全异步解耦 RL 系统架构（NeurIPS 2025, arXiv:2505.24298, Fig. 1 [20]）")
+                    caption="原图 7-F：AReaL 全异步解耦 RL 系统架构（NeurIPS 2025, arXiv:2505.24298, Fig. 1 [20]）")
     add_card(s, rx, 3.88, hw, 3.12, "AReaL：同步双死因、弃 EMA 务实妥协与异步算法边界 [20]", accent=C_AMBER, bg=C_SOFT_AMB, title_size=9.7)
     add_text_box(
         s, rx + 0.10, 4.20, hw - 0.20, 0.28,
@@ -966,7 +1007,7 @@ def build_deck():
     # SLIDE 16: CH.6.4 8 FLAGSHIP ARCHITECTURES MATRIX & DUAL-SPEED CONVERGENCE
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.6.4 · 行业全景横评", "2025–2026 八大头部 RSI 架构全景矩阵与“双速统一平台”合流趋势", "三大流派路线之争正在终结：快环符号/元策略演化 × 慢环参数闭环内化构成下一代旗舰 RSI 标准形态", 16)
+    add_header(s, "CH.7.4 · 行业全景横评", "2025–2026 八大头部 RSI 架构全景矩阵与“双速统一平台”合流趋势", "三大流派路线之争正在终结：快环符号/元策略演化 × 慢环参数闭环内化构成下一代旗舰 RSI 标准形态", 17)
 
     add_table(
         s, 0.45, 0.96, 12.43, 4.86,
@@ -996,13 +1037,13 @@ def build_deck():
         "• 快环（分钟–小时级 · 符号与元策略层）：采用 ShinkaEvolve / AdaEvolve / EvoX / HyperAgents / CANNBot-RSI [92] + 零锁卡静态门禁/百万 CoW 沙箱，低成本发现高价值算法、算子与调度补丁；\n• 慢环（天–周级 · 神经网络参数层）：将快环验证轨迹持续喂入 veRL / AReaL / Agent Lightning [88] 参数引擎，蒸馏内化回基座权重 θ，打通“符号层快速发现 × 神经层跨代复利”完整飞轮。",
         size=9.1, color=C_TEXT, line_spacing=1.18,
     )
-    set_notes(s, "这张八大头部架构矩阵浓缩了第 6 章的精华，并衔接了第 7–8 章新增的微软 Agent Lightning v1.0 与华为 CANNBot-RSI。未来旗舰体系必然走向快环符号演化 × 慢环 RLVR 内化的双速合流。")
+    set_notes(s, "这张八大头部架构矩阵浓缩了第 7 章的精华，并衔接了第 8–9 章新增的微软 Agent Lightning v1.0 与华为 CANNBot-RSI。未来旗舰体系必然走向快环符号演化 × 慢环 RLVR 内化的双速合流。")
 
     # ------------------------------------------------------------------
     # SLIDE 17: CH.7 BIG-TECH INDUSTRIAL RSI PRACTICES
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.7 · 全球四大巨头实战", "头部科技巨头如何落地 RSI：OpenAI、Anthropic、Amazon 与 Microsoft", "综合 IPO S-1 招股书、财报电话会、X/Twitter、METR 审计与开发者大会，揭示“实验室自举冲锋”与“云巨头底座化”双轨分化 [72–91]", 17)
+    add_header(s, "CH.8 · 全球四大巨头实战", "头部科技巨头如何落地 RSI：OpenAI、Anthropic、Amazon 与 Microsoft", "综合 IPO S-1 招股书、财报电话会、X/Twitter、METR 审计与开发者大会，揭示“实验室自举冲锋”与“云巨头底座化”双轨分化 [72–91]", 18)
 
     # Top-Left: Fig 9 fitted cleanly at ~2.02:1 aspect ratio
     add_picture_fit(
@@ -1041,13 +1082,13 @@ def build_deck():
         add_card(s, gx, 5.26, gw, 1.76, gt, accent=gc, bg=gbg, title_size=9.1)
         add_text_box(s, gx + 0.07, 5.59, gw - 0.14, 1.40, gtxt, size=8.5, color=C_TEXT, line_spacing=1.18)
 
-    set_notes(s, "新增独立第 7 章核心展示：四大巨头依商业模式分化为两大阵营——OpenAI 与 Anthropic 主攻内部高自主自举，却同步直面 51% 决策察觉率盲区与 60–90 天安全限速；AWS 与 Microsoft 则务实建设云端通算/RL 底座与企业治理控制面。")
+    set_notes(s, "独立第 8 章核心展示：四大巨头依商业模式分化为两大阵营——OpenAI 与 Anthropic 主攻内部高自主自举，却同步直面 51% 决策察觉率盲区与 60–90 天安全限速；AWS 与 Microsoft 则务实建设云端通算/RL 底座与企业治理控制面。")
 
     # ------------------------------------------------------------------
     # SLIDE 18: CH.8 PART 1 — HUAWEI ASCEND CANNBOT-RSI ARCHITECTURE
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.8 · 国产昇腾开源剖析", "昇腾生态开源 RSI 架构源码剖析：华为 CANNBot-RSI（gitcode.com/cann/cannbot-rsi）", "深度解构 CANNBot 七仓矩阵中的演化中枢：三层递归解耦 × 四层严格无环依赖契约 × 零 NPU 锁前置漏斗 × 双见证精炼 [92–101]", 18)
+    add_header(s, "CH.9 · 国产昇腾开源剖析", "昇腾生态开源 RSI 架构源码剖析：华为 CANNBot-RSI（gitcode.com/cann/cannbot-rsi）", "深度解构 CANNBot 七仓矩阵中的演化中枢：三层递归解耦 × 四层严格无环依赖契约 × 零 NPU 锁前置漏斗 × 双见证精炼 [92–101]", 19)
 
     # Left: Fig 10 fitted cleanly at ~1.43:1 aspect ratio
     add_picture_fit(
@@ -1087,7 +1128,7 @@ def build_deck():
         ],
         font_size=9.4, space_after=6.0, line_spacing=1.18,
     )
-    set_notes(s, "新增独立第 8 章核心展示：华为昇腾 CANNBot-RSI 提供了一个极具国产异构算力特色的‘防御性契约治理优先’工程样本——通过把硬件参数化静态校验前移到纯 CPU 池，完美印证了本综述第 4 章的‘通算前置减载’论断。")
+    set_notes(s, "独立第 9 章核心展示：华为昇腾 CANNBot-RSI 提供了一个极具国产异构算力特色的‘防御性契约治理优先’工程样本——通过把硬件参数化静态校验前移到纯 CPU 池，完美印证了本综述第 4 章的‘通算前置减载’论断。")
 
     # ------------------------------------------------------------------
     # SLIDE 19 (NEW): CH.9 META PYTORCH KERNELAGENT VS. KERNELEVOLVE
@@ -1095,10 +1136,10 @@ def build_deck():
     s = add_blank(prs)
     add_header(
         s,
-        "CH.9 · PyTorch 开源剖析",
+        "CH.10 · PyTorch 开源剖析",
         "Meta KernelAgent 源码解剖及与 KernelEvolve 七维本质对比",
         "克隆审计 github.com/meta-pytorch/KernelAgent（663★/44.9K LOC）：解构 Fuser / 90-Worker PTX 去重 / Oink 与 KernelBrain 祛魅 [123–126]",
-        19,
+        20,
     )
 
     add_picture_fit(
@@ -1137,13 +1178,13 @@ def build_deck():
         ],
         font_size=8.6, space_after=4.0, line_spacing=1.13,
     )
-    set_notes(s, "新增独立第 9 章专页：基于直接克隆审计的 github.com/meta-pytorch/KernelAgent 44,942 行源码，系统剖开其与 Meta 内部 KernelEvolve 的七维本质区别——尤其突出 90-Worker PTX 指纹去重、占全仓 44% 的 Blackwell CuTeDSL Oink 子包以及第三方 KernelBrain 对 NCU 剖析开销的客观祛魅。")
+    set_notes(s, "独立第 10 章专页：基于直接克隆审计的 github.com/meta-pytorch/KernelAgent 44,942 行源码，系统剖开其与 Meta 内部 KernelEvolve 的七维本质区别——尤其突出 90-Worker PTX 指纹去重、占全仓 44% 的 Blackwell CuTeDSL Oink 子包以及第三方 KernelBrain 对 NCU 剖析开销的客观祛魅。")
 
     # ------------------------------------------------------------------
     # SLIDE 20: CH.8.5 & CH.10 — 3-WAY BENCHMARK & GOVERNANCE EVALS
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.8–10 · 横评与基准", "多生态算子标杆横评（CANNBot / KernelAgent）× 治理级评测基准体系", "客观标定 CANNBot-RSI Phase 1 边界并与美欧标杆横评；深度剖析 RE-Bench / EXP-Bench / RSI-Exam 1.0 揭示的评测陷阱", 20)
+    add_header(s, "CH.9–11 · 横评与基准", "多生态算子标杆横评（CANNBot / KernelAgent）× 治理级评测基准体系", "客观标定 CANNBot-RSI Phase 1 边界并与美欧标杆横评；深度剖析 RE-Bench / EXP-Bench / RSI-Exam 1.0 揭示的评测陷阱", 21)
 
     # Left Half: 3-Way Industrial Comparison + Maturity Boundary
     add_text_box(s, 0.45, 0.94, 6.08, 0.25, "一、四大工业/开源算子 RSI 取向横评（KernelEvolve / Agent / Shinka / CANNBot）", size=9.6, bold=True, color=C_NAVY)
@@ -1171,7 +1212,7 @@ def build_deck():
     )
 
     # Right Half: Ch. 10 Governance-Grade Benchmarks & Empirical Traps
-    add_text_box(s, 6.74, 0.94, 6.14, 0.25, "二、第 10 章：RSI 核心评测基准谱系与四大元评测陷阱 [105–109, 112]", size=10.1, bold=True, color=C_PURPLE)
+    add_text_box(s, 6.74, 0.94, 6.14, 0.25, "二、第 11 章：RSI 核心评测基准谱系与四大元评测陷阱 [105–109, 112]", size=10.1, bold=True, color=C_PURPLE)
     add_table(
         s, 6.74, 1.22, 6.14, 3.22,
         [
@@ -1196,17 +1237,17 @@ def build_deck():
         ],
         font_size=9.4, space_after=5.5, line_spacing=1.18,
     )
-    set_notes(s, "这一页把四大工业/开源算子 RSI 标本（Meta KernelEvolve、Meta KernelAgent、Sakana ShinkaEvolve、华为 CANNBot-RSI）与第 10.2 节六大一手评测基准整合在一起，彻底破除刷榜幻觉。")
+    set_notes(s, "这一页把四大工业/开源算子 RSI 标本（Meta KernelEvolve、Meta KernelAgent、Sakana ShinkaEvolve、华为 CANNBot-RSI）与第 11.2 节六大一手评测基准整合在一起，彻底破除刷榜幻觉。")
 
     # ------------------------------------------------------------------
     # SLIDE 21: CH.11 LANDMARK CASE STUDIES — DGM & AZR (DEEP TRADE-OFFS)
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.11 · 里程碑案例深剖", "里程碑双雄深剖：DGM（贪心消融与工具幻觉）× AZR（否决实验与安全警报）", "直连 arXiv:2505.22954 [6] 与 NeurIPS'25 arXiv:2505.03335 [8] 附录：还原最珍贵的失败案例、反直觉教训与边界", 21)
+    add_header(s, "CH.12 · 里程碑案例深剖", "里程碑双雄深剖：DGM（贪心消融与工具幻觉）× AZR（否决实验与安全警报）", "直连 arXiv:2505.22954 [6] 与 NeurIPS'25 arXiv:2505.03335 [8] 附录：还原最珍贵的失败案例、反直觉教训与边界", 22)
 
     hw = 6.08
     add_picture_fit(s, ORIG_DIR / "orig_dgm_arch.png", 0.45, 0.96, hw, 2.30,
-                    caption="原图 11-A：Darwin Gödel Machine 开放式谱系归档与源码自修改闭环（Sakana AI, arXiv:2505.22954, Fig. 1 [6]）")
+                    caption="原图 12-A：Darwin Gödel Machine 开放式谱系归档与源码自修改闭环（Sakana AI, arXiv:2505.22954, Fig. 1 [6]）")
     add_card(s, 0.45, 3.36, hw, 2.50, "案例二：DGM —— 开放归档消融、2.2 万美元账与作弊翻车实录 [6, 102]", accent=C_NAVY, bg=C_WHITE, title_size=9.5)
     add_rich_bullets(
         s, 0.54, 3.69, hw - 0.18, 2.12,
@@ -1220,7 +1261,7 @@ def build_deck():
 
     rx = 6.80
     add_picture_fit(s, ORIG_DIR / "orig_azr_arch.png", rx, 0.96, hw, 2.30,
-                    caption="原图 11-B：AZR 统一 Proposer/Solver 零数据自博弈（NeurIPS'25, arXiv:2505.03335, Fig. 2 [8]）")
+                    caption="原图 12-B：AZR 统一 Proposer/Solver 零数据自博弈（NeurIPS'25, arXiv:2505.03335, Fig. 2 [8]）")
     add_card(s, rx, 3.36, hw, 2.50, "案例四：AZR —— 亲手否决三实验、反直觉注释信道与“Uh-Oh”警报 [8]", accent=C_TEAL, bg=C_SOFT_BLUE, title_size=9.5)
     add_rich_bullets(
         s, rx + 0.10, 3.69, hw - 0.18, 2.12,
@@ -1233,7 +1274,7 @@ def build_deck():
     )
 
     add_rect(s, 0.45, 5.98, 12.43, 1.02, fill=C_WHITE, border=C_BORDER, rounded=True)
-    add_text_box(s, 0.58, 6.03, 12.15, 0.25, "其余三大里程碑案例全景坐标（详见综述第 11 章表 5）：", size=9.6, bold=True, color=C_NAVY)
+    add_text_box(s, 0.58, 6.03, 12.15, 0.25, "其余三大里程碑案例全景坐标（详见综述第 12 章表 5）：", size=9.6, bold=True, color=C_NAVY)
     others = [
         ("案例三 · AIDE² [7] (2026)", "8 天无人值守自主发现 7 轮科研策略改写，4 留出集平/超人类 SOTA，作弊率自发 55%→32%。", C_PURPLE),
         ("案例五 · ASI-Arch / Evolve [9, 3]", "1,773 次完整自主训练发现 105+ SOTA 线性注意力架构，增益近 Mamba2 3×，外推至 1.3B。", C_TEAL),
@@ -1253,7 +1294,7 @@ def build_deck():
     # SLIDE 22: CH.12 CHALLENGES, 5-LAYER SAFETY & 5 TRENDS
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.12 · 挑战、安全与趋势", "四大刚性瓶颈、五重演化安全刚性防线与 2027–2030 五大前沿演进趋势", "融合 OpenAI 51% 盲区、Anthropic 60–90 天限速、Nadella 嵌入式评估器与 CANNBot 双见证精炼，将安全写入基础设施底座", 22)
+    add_header(s, "CH.13 · 挑战、安全与趋势", "四大刚性瓶颈、五重演化安全刚性防线与 2027–2030 五大前沿演进趋势", "融合 OpenAI 51% 盲区、Anthropic 60–90 天限速、Nadella 嵌入式评估器与 CANNBot 双见证精炼，将安全写入基础设施底座", 23)
 
     cw = 3.98
     cgap = 0.24
@@ -1298,13 +1339,13 @@ def build_deck():
         ],
         font_size=9.5, space_after=6.5, line_spacing=1.17,
     )
-    set_notes(s, "安全不是 RSI 的事后补丁。本页呈现第 12 章融合全球巨头与国产昇腾实践的五重刚性防线，并纳入 Liu et al. [110] 组织级科研团队与 Luo et al. [111] 具身 Physical AI 审慎实证。")
+    set_notes(s, "安全不是 RSI 的事后补丁。本页呈现第 13 章融合全球巨头与国产昇腾实践的五重刚性防线，并纳入 Liu et al. [110] 组织级科研团队与 Luo et al. [111] 具身 Physical AI 审慎实证。")
 
     # ------------------------------------------------------------------
     # SLIDE 23: CH.13 CONCLUSION & ENTERPRISE ADOPTION ROADMAP
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.13 · 结论与落地路线", "全篇四大核心结语与企业级三阶段 RSI 工程落地路线图", "沉淀全篇学术判断为可执行的架构选型与分阶段演进手册——从“零锁卡门禁与观测”渐进迈向“双异构超节点闭环”", 23)
+    add_header(s, "CH.14 · 结论与落地路线", "全篇四大核心结语与企业级三阶段 RSI 工程落地路线图", "沉淀全篇学术判断为可执行的架构选型与分阶段演进手册——从“零锁卡门禁与观测”渐进迈向“双异构超节点闭环”", 24)
 
     # Top 2x2 Conclusion Pillars
     pillars = [
@@ -1345,7 +1386,7 @@ def build_deck():
         add_text_box(s, hx + 0.09, 5.57, phw - 0.18, 0.26, ht, size=9.2, bold=True, color=hc)
         add_text_box(s, hx + 0.09, 5.84, phw - 0.18, 1.00, htxt, size=9.0, color=C_TEXT, line_spacing=1.16)
 
-    set_notes(s, "第 13 章战略收束页：将全文学术洞察转化为四项核心结语与面向工程团队的三阶段可落地迁移路径，将 KernelAgent 的 Fuser/PTX 去重/Oink 与 CommEvolve 集群通信验证池有机纳入 Phase 1–2 落地手册。")
+    set_notes(s, "第 14 章战略收束页：将全文学术洞察转化为四项核心结语与面向工程团队的三阶段可落地迁移路径，将 KernelAgent 的 Fuser/PTX 去重/Oink 与 CommEvolve 集群通信验证池有机纳入 Phase 1–2 落地手册。")
 
     # ------------------------------------------------------------------
     # SLIDE 24: EVIDENCE LEDGER & OPEN ARTIFACTS (CLOSING)
@@ -1353,17 +1394,17 @@ def build_deck():
     s = add_blank(prs, C_DARK_BG)
     add_rect(s, 0, 0, SLIDE_W, 0.08, fill=C_CYAN, border=None)
     add_text_box(s, 0.55, 0.25, 12.2, 0.44, "全篇实证闭环与开放研究资产总览（Evidence Ledger & Open Artifacts）", size=20, bold=True, color=C_WHITE)
-    add_text_box(s, 0.55, 0.72, 12.2, 0.30, "零孤证学术标准：15 项核心论断 × 126 篇可点击一手文献（126/126 全正文独立引用）× 21 轮思辨纪要 × 开源原型全面核验", size=10.3, color=RGBColor(0x94, 0xA3, 0xB8))
+    add_text_box(s, 0.55, 0.72, 12.2, 0.30, "零孤证学术标准：16 项核心论断 × 142 篇可点击一手文献（142/142 全正文独立引用）× 22 轮思辨纪要 × 开源原型全面核验", size=10.3, color=RGBColor(0x94, 0xA3, 0xB8))
 
     ev_cards = [
-        ("① 126 篇顶会/arXiv 文献与 126/126 全正文独立引用", C_CYAN,
-         "• 覆盖 ISCA'26 / ICLR'26 / OSDI'26 / NSDI'26 / NeurIPS'25 / EuroSys'25 等 126 篇可点击一手文献\n• 全部 126 篇在 Ch.0–13 纯正文均具独立 [N] 引用（33/33 正文 arXiv 零漏映），9 篇重点论文全部一手权衡深剖并抽原图"),
+        ("① 142 篇顶会/arXiv 文献与 142/142 全正文独立引用", C_CYAN,
+         "• 覆盖 ISCA'26 / ICLR'26 / OSDI'26 / NSDI'26 / NeurIPS'25 / ICML'26 等 142 篇可点击一手文献\n• 全部 142 篇在 Ch.0–14 纯正文均具独立 [N] 引用（37/37 正文 arXiv 零漏映），9 篇重点论文全部一手权衡深剖并抽原图"),
         ("② 硬件架构、全球巨头与分布式通信库一手实证", RGBColor(0x34, 0xD3, 0x99),
          "• NVIDIA Vera Rubin / GB200 NVL72 + 华为 CloudMatrix 384 / Atlas 950 + MSCCL++ / Meta NCCLX / UCCL-EP / NIXT\n• Anthropic SEC S-1 招股书、METR 审计、OpenAI Codex 审计、Amazon Q1/Q3 财报、MS Ignite/Build 2026"),
         ("③ 国产昇腾 × Meta PyTorch 双开源仓全量源码审计", RGBColor(0xFB, 0xBF, 0x24),
          "• 克隆审计华为 gitcode.com/cann/cannbot-rsi 七仓矩阵与 Meta github.com/meta-pytorch/KernelAgent（44.9K LOC）\n• 交叉核验 PyTorch KernelFalcon/KernelAgent 博客、KernelBrain [126] 独立评测与 SGLang/Dynamo 线上故障"),
         ("④ 双附录体系、CommEvolve 设计与第 4.9 节原型", RGBColor(0xC0, 0x84, 0xFC),
-         "• 附录 A（表 6）：15 项核心论断—物理/数学分析逻辑—126 篇多源实证论据全景溯源总表\n• 附录 B（表 7）：完整记录 21 轮研究对话脉络 + 第 4.9 节原型 5/5 单测全过 + 第 4.11 节 CommEvolve 全栈设计"),
+         "• 附录 A（表 6）：16 项核心论断—物理/数学分析逻辑—142 篇多源实证论据全景溯源总表\n• 附录 B（表 7）：完整记录 22 轮研究对话脉络 + 第 4.9 节原型 5/5 单测 + 第 4.11/6 章通信与融合设计"),
     ]
     ew = 6.02
     egap = 0.24
@@ -1375,10 +1416,10 @@ def build_deck():
         add_text_box(s, ex + 0.16, ey + 0.12, ew - 0.32, 0.32, et, size=11.1, bold=True, color=ec)
         add_text_box(s, ex + 0.16, ey + 0.48, ew - 0.32, 0.90, eb, size=9.3, color=RGBColor(0xE2, 0xE8, 0xF0), line_spacing=1.22)
 
-    add_text_box(s, 0.55, 4.66, 12.2, 0.28, "完整配套交付资产清单（在线文档 · 开源仓库 · 工程原型 · 24 页深水区演示文稿四位一体）：", size=10.6, bold=True, color=C_CYAN)
+    add_text_box(s, 0.55, 4.66, 12.2, 0.28, "完整配套交付资产清单（在线文档 · 开源仓库 · 工程原型 · 25 页深水区演示文稿四位一体）：", size=10.6, bold=True, color=C_CYAN)
     delivs = [
-        ("Google Doc 完整学术综述", "14_递归自我改进（RSI）学术综述\n20.0 万字符 · 22 图 · 23 表 · 126 文献", "在线实时同步精排版学术成品"),
-        ("GitHub 开放研究仓库", "github.com/backyes/rsi-survey\nMD + DOCX + 24 页 PPTX + 图表源码", "一键复现全部 22 张高清图表与原图"),
+        ("Google Doc 完整学术综述", "14_递归自我改进（RSI）学术综述\n21.6 万字符 · 23 图 · 25 表 · 142 文献", "在线实时同步精排版学术成品"),
+        ("GitHub 开放研究仓库", "github.com/backyes/rsi-survey\nMD + DOCX + 25 页 PPTX + 图表源码", "一键复现全部 23 张高清图表与原图"),
         ("GPU MoE+KV 原型 & CommEvolve", "prototype/moe_kv_rsi_scheduler/\nTLA+ 规约 + 5/5 单测 + Ch.4.11 通信架构", "算子→调度→分布式通信库全栈闭环"),
     ]
     dw = 3.92
@@ -1390,8 +1431,8 @@ def build_deck():
         add_text_box(s, dx + 0.16, 5.48, dw - 0.32, 0.68, dm, size=9.2, color=RGBColor(0xCB, 0xD5, 0xE1), line_spacing=1.22)
         add_text_box(s, dx + 0.16, 6.20, dw - 0.32, 0.28, df, size=8.8, bold=True, color=C_CYAN)
 
-    add_text_box(s, 0.55, 6.86, 12.2, 0.38, "Q & A   ·   Thank You!   ·   递归自我改进（RSI）学术综述与异构计算体系结构深度研究（2026-12-30 24 页完整版）", size=10.8, bold=True, color=RGBColor(0x94, 0xA3, 0xB8), align=PP_ALIGN.CENTER)
-    set_notes(s, "收尾总结：本套调研成果完整实现了‘20.0 万字符 126 篇全独立正文引用综述 + 22 张高清图（9 张 arXiv 原图 + 图 11 CommEvolve + 图 12 KernelAgent vs. KernelEvolve）+ 23 表 + 第 4.9 节可运行并发安全原型 + 24 页深水区演示文稿’的四位一体交付，欢迎深入交流！")
+    add_text_box(s, 0.55, 6.86, 12.2, 0.38, "Q & A   ·   Thank You!   ·   递归自我改进（RSI）学术综述与异构计算体系结构深度研究（2026-12-30 25 页完整版）", size=10.8, bold=True, color=RGBColor(0x94, 0xA3, 0xB8), align=PP_ALIGN.CENTER)
+    set_notes(s, "收尾总结：本套调研成果完整实现了‘21.6 万字符 142 篇全独立正文引用综述 + 23 张高清图（含图 13 模型参数级双速融合）+ 25 表 + 第 4.9 节可运行并发安全原型 + 25 页深水区演示文稿’的四位一体交付，欢迎深入交流！")
 
     OUT_PPTX.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(OUT_PPTX))

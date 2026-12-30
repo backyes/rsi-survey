@@ -403,7 +403,9 @@ def main():
         page.set_viewport_size({"width": 1440, "height": h})
         page.screenshot(path=str(OUT_PATH), full_page=True)
         browser.close()
-    im = Image.open(OUT_PATH)
+    im = Image.open(OUT_PATH).convert("RGB")
+    q = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    q.save(OUT_PATH, optimize=True)
     print(f"Rendered {OUT_PATH} -> {im.size[0]}x{im.size[1]} ({OUT_PATH.stat().st_size/1024:.1f} KB)")
 
 if __name__ == "__main__":

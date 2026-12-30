@@ -8,9 +8,9 @@ Design principles:
   - 16:9 widescreen (13.333 in x 7.5 in)
   - Executive Academic-Systems visual hierarchy (Deep Navy / Deep Teal / Slate / Emerald / Amber / Purple)
   - Zero-distortion aspect-ratio image fitting for all synthesis charts and verified original arXiv figures
-  - Synchronized 100% with the 2026-12-29 full survey edition:
-    Ch. 0-12 + Appendices A & B | 15.6 万字符 | 20 HD Figures (11 Synthesis + 9 arXiv Originals) |
-    18 Tables | 112 Verified Clickable References (112/112 Standalone Main-Body Prose Citations)
+  - Synchronized 100% with the 2026-12-30 full survey edition:
+    Ch. 0-12 + Appendices A & B | 16.4 万字符 | 20 HD Figures (11 Synthesis + 9 arXiv Originals) |
+    19 Tables | 112 Verified Clickable References (112/112 Standalone Main-Body Prose Citations) | 19 轮思辨纪要
 """
 
 from __future__ import annotations
@@ -350,7 +350,7 @@ def build_deck():
     add_rect(s, 0.85, 4.10, 11.6, 0.025, fill=C_CYAN, border=None)
 
     metrics = [
-        ("15.6 万字符 / 12 主章", "开篇第 0 章 + 12 大主章 + 双附录\n覆盖 2023–2026 年 1,200+ 前沿研究"),
+        ("16.4 万字符 / 12 主章", "开篇第 0 章 + 12 大主章 + 双附录\n覆盖 2023–2026 年 1,200+ 前沿研究"),
         ("20 张高清图（9 原图）", "11 张综合体系图 + 9 张 arXiv\nLaTeX 源码无损提取官方架构原图"),
         ("112 篇全正文独立引用", "112/112 零漏引 · 32/32 arXiv 映射\n顶会 + 财报 S-1 + 硬件实测 + 源码"),
         ("双生态解剖 + 原型验证", "欧美四大巨头 × 华为 CANNBot-RSI\n第 4.9 节 GPU 并发原型 5/5 单测通过"),
@@ -365,16 +365,16 @@ def build_deck():
 
     add_text_box(
         s, 0.85, 6.42, 11.6, 0.55,
-        "报告编号：14_RSI_Academic_Survey_2026   •   开源仓库：github.com/backyes/rsi-survey   •   2026 年 12 月 29 日（22 页完整更新版）",
+        "报告编号：14_RSI_Academic_Survey_2026   •   开源仓库：github.com/backyes/rsi-survey   •   2026 年 12 月 30 日（22 页完整更新版）",
         size=10.3, color=RGBColor(0x94, 0xA3, 0xB8),
     )
-    set_notes(s, "开场说明：本 22 页完整版汇报与 15.6 万字学术综述（112 篇文献 112/112 全正文独立引用）实时同步，完整新增第 7 章四大科技巨头工业实践、第 8 章华为昇腾 CANNBot-RSI 深度源码剖析、第 9 章治理级评测基准（含 RSI-Exam 1.0）及五重演化安全防线。")
+    set_notes(s, "开场说明：本 22 页完整版汇报与 16.4 万字学术综述（19 表、20 图、112 篇全正文独立引用、19 轮研究思辨）实时同步，开篇以问题驱动剖析 KernelEvolve 的架构权衡、产线教训与不足，进而展开双轴辨析、超节点双异构、全球四大巨头与华为昇腾 CANNBot-RSI 源码解剖。")
 
     # ------------------------------------------------------------------
     # SLIDE 2: EXECUTIVE SUMMARY (3-Layer Paradigm Gap + 6-Stage Roadmap)
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "EXECUTIVE SUMMARY", "全篇核心结论总览：三层演进代差、双生态落地与四层底座重构", "浓缩全篇 12 大主章、15 项核心论断与 18 轮深度思辨的系统学判断——直击负载本质、超节点双异构与全球-国产实践", 2)
+    add_header(s, "EXECUTIVE SUMMARY", "全篇核心结论总览：三层演进代差、双生态落地与四层底座重构", "浓缩全篇 12 大主章、15 项核心论断与 19 轮深度思辨的系统学判断——直击负载本质、超节点双异构与全球-国产实践", 2)
 
     cols = [
         (
@@ -413,9 +413,9 @@ def build_deck():
 
     # Bottom 6-stage report roadmap strip
     add_rect(s, 0.45, 5.60, 12.43, 1.38, fill=C_WHITE, border=C_BORDER, rounded=True)
-    add_text_box(s, 0.58, 5.67, 12.1, 0.25, "全篇六段式汇报路线图（工业标本锚定 → 双轴辨析 → 第一性原理 → 头部原文 → 全球巨头×国产昇腾 → 基准与治理）", size=9.5, bold=True, color=C_NAVY)
+    add_text_box(s, 0.58, 5.67, 12.1, 0.25, "全篇六段式汇报路线图（工业标本权衡 → 双轴辨析 → 第一性原理 → 头部原文 → 全球巨头×国产昇腾 → 基准与治理）", size=9.5, bold=True, color=C_NAVY)
     stages = [
-        ("01 工业标本", "Ch.0 KernelEvolve\n真机架构与生产实证", C_NAVY),
+        ("01 工业标本剖析", "Ch.0 KernelEvolve\n架构权衡/教训/不足", C_NAVY),
         ("02 双轴深度辨析", "Ch.1–3, 4.10, 5\nAgent & RL 后训练代差", C_TEAL),
         ("03 第一性原理", "Ch.4.1–4.9\n超节点双异构与原型", C_GREEN),
         ("04 头部架构原文", "Ch.6\nShinkaEvolve 等 8 框架", C_PURPLE),
@@ -430,45 +430,44 @@ def build_deck():
         add_text_box(s, sx + 0.06, 6.02, sw - 0.12, 0.25, st, size=9.1, bold=True, color=sc)
         add_text_box(s, sx + 0.06, 6.28, sw - 0.12, 0.54, sd, size=8.2, color=C_TEXT, line_spacing=1.12)
 
-    set_notes(s, "本页凝练全篇最核心的三大体系结构与产业判断，并把后续 20 页的叙事拆解为六大板块：尤其新增了欧美四大科技巨头工业路线（Ch.7）与华为昇腾 CANNBot-RSI 源码剖析（Ch.8）两大核心工业实证。")
+    set_notes(s, "本页凝练全篇最核心的三大体系结构与产业判断，并把后续 20 页的叙事拆解为六大板块：开篇先从 Meta KernelEvolve 的真实架构权衡、踩坑教训与坦承不足切入，拒绝教科书式罗列。")
 
     # ------------------------------------------------------------------
-    # SLIDE 3: CH.0 META KERNELEVOLVE (ISCA 2026) WITH ORIGINAL FIGURE
+    # SLIDE 3: CH.0 META KERNELEVOLVE — TRADE-OFFS, LESSONS & LIMITATIONS
     # ------------------------------------------------------------------
     s = add_blank(prs)
-    add_header(s, "CH.0 · 真实生产标本", "开篇工业锚点：Meta KernelEvolve（ISCA 2026）全栈架构与生产实证", "先看真实生产系统再谈抽象范式——无人值守跨 NVIDIA H100 / AMD MI350 / Meta MTIA 算子演化闭环 [40]", 3)
+    add_header(s, "CH.0 · 真实生产标本", "Meta KernelEvolve（ISCA 2026）：架构权衡、五大产线教训与六大不足", "拒绝教科书式罗列：直击“三维维度灾难”与 10–20 ms 部署阻塞，还原作者为何否决替代方案及真实落地边界 [40]", 3)
 
     add_picture_fit(
         s, ORIG_DIR / "orig_kernelevolve_arch.png",
-        0.45, 0.98, 12.43, 3.36,
-        caption="原图 0-A：Meta KernelEvolve 原始全栈系统架构——状态机/树搜索、跨芯片硬件解释器、双子智能体、两级存储与 TLX 分层硬件知识库（引自 ISCA 2026, arXiv:2512.23236, Fig. 1 [40]）",
+        0.45, 0.96, 12.43, 3.16,
+        caption="原图 0-A：Meta KernelEvolve 原始全栈架构——两阶段图/树搜索、Universal Operator、两阶段条件检索、五列关系表/对象存储与 FaaS 解释器（ISCA 2026, arXiv:2512.23236, Fig. 1 [40]）",
     )
 
-    add_card(s, 0.45, 4.48, 6.25, 2.52, "原文精读：四大解耦子系统与一线工程契约 [40]", accent=C_NAVY, bg=C_WHITE, title_size=10.3)
+    # Bottom-left: Why Tree Search + Universal Operator (rejected alternatives!)
+    add_card(s, 0.45, 4.24, 6.12, 2.78, "一、四大架构权衡：作者为什么否决其他路线？[40]", accent=C_NAVY, bg=C_WHITE, title_size=10.1)
     add_rich_bullets(
-        s, 0.53, 4.84, 6.08, 2.12,
+        s, 0.53, 4.59, 5.96, 2.38,
         [
-            ("两级元数据/对象存储解耦：", "Metadata Store 仅用五列（id, pid, score, is_buggy, Path Ref）管理万级搜索树，完整 kernel_k.py 与剖析摘要 overview.md 外置 Object Store，实现亚毫秒谱系检索。", C_NAVY),
-            ("分层私有硬件知识树（Persistent KB）：", "按 amd/mtia/nvidia 组织并细化至 tma.md、persistent_kernel.md 及 TLX 目录（warp_spec.md、async_tensor_core.md），由 Deep Search 按 NCU/Proton/MTIA Insight 瓶颈条件检索。", C_TEAL),
-            ("FaaS 解耦硬件解释器 + 跨会话蒸馏：", "防止加速器等待 LLM 生成而空转；高质量轨迹持续蒸馏回 Meta Twine 内部 Code World Model（CWM），形成跨任务复利。", C_GREEN),
+            ("为何选图/树搜索（否决 One-Shot / 线性迭代 / 纯 RL）：", "纯 RL（AutoTriton/Kevin）难以适配零语料自研芯片 MTIA 与 200+ 长尾算子；两阶段图搜索（0–10 步无记忆 Draft → 10–50 步祖先反馈 Tree Expansion）兼顾多样性破局与回溯，torch.cos 2.8×→3.05×，480 组合 & KernelBench [108] 100% 正确。", C_NAVY),
+            ("为何废除多算子静态模板（Draft/Debug/Improve）改用通用算子：", "瓶颈在固定模板人为割裂纠缠的精度与性能问题；单一 Universal Operator 经动态提示 + 20 步工具链全盘统筹。", C_TEAL),
+            ("两阶段条件检索 + 五列关系表 + GPU FaaS：", "避免 100+ 文档静态 RAG 挤爆上下文；SQL CTE 支撑多 Agent 并发、跨会话热启动（历史 >1.5× GEMM）与原子 Checkpoint；FaaS 消除加速器等 LLM 空转。", C_GREEN),
         ],
-        font_size=9.3, space_after=3.5, line_spacing=1.12,
+        font_size=8.8, space_after=3.2, line_spacing=1.12,
     )
 
-    add_text_box(s, 6.88, 4.46, 5.95, 0.25, "Meta 生产环境与公开基准实测战绩（arXiv:2512.23236 [40]）", size=10.0, bold=True, color=C_NAVY)
-    add_table(
-        s, 6.88, 4.74, 6.00, 2.26,
+    # Bottom-right: 5 Engineering Lessons + 6 Explicit Limitations
+    add_card(s, 6.74, 4.24, 6.14, 2.78, "二、五大产线教训 × 论文坦承的六大不足（演进主轴）[40]", accent=C_AMBER, bg=C_SOFT_AMB, title_size=10.1)
+    add_rich_bullets(
+        s, 6.82, 4.59, 5.98, 2.38,
         [
-            ["真实任务 / 算子", "目标硬件", "实测收益 / 加速比", "自动发现优化机理"],
-            ["Conv-Transformer 融合", "H100 (FP16)", "0.342→0.149 ms (2.30× / 1.62×超专家)", "消除中间 Layout 转换 + 片上融合"],
-            ["Andromeda 线上推理", "NVIDIA GPU", "端到端推理吞吐 > +60%", "自定义非标准交互算子融合"],
-            ["MTIA 预处理算子", "MTIA v2i/v3", "2.94×–9.25× (训练吞吐 >+25%)", "私有手册注入 SFU + 双核流水"],
-            ["KernelBench [108] & ATen", "H100/MI350/MTIA", "250/250 & 480/480 100% 正确", "防作弊红线 + TritonBench 校验"],
+            ("教训 1–3（防作弊 / 剖析失真 / 热回放）：", "前置 constraints/ 红线防偷调库；传统 Profiler 破坏 Hopper TMA 异步重叠倒逼 Triton MPP 编译器剖析；MTIA 暴露 asm[\"cpp\"] + replay_cpp() 免重编译排错。", C_RED),
+            ("教训 4–5（跨硬件增益悬殊与 OOD 陷阱）：", "Conv1D 超人工 conv2d 在 H100 为 1.62×、MTIA v3 飙至 4.71×，但 OOD 形状反跌至 0.49–0.63×；基础 ATen（amax/div ~1.0×）天花板低，真 ROI 在非规则融合（Batch Event Truncate 9.8–14.5×、Andromeda >+60%）。", C_NAVY),
+            ("六大坦承不足：", "① 树搜索偏串行未达千路无限宽度；② 局限于单算子（直接催生整图 ModelBlaster [70]）；③ 受限 Triton 难触裸机 PTX/MLIR；④ 仍需人工编手册待接执行 RL；⑤ OOD/AOT CI 集成缺口；⑥ 缺 Token 成本与碳足迹度量。", C_PURPLE),
         ],
-        [1.48, 1.05, 1.82, 1.65],
-        font_size=8.2,
+        font_size=8.7, space_after=3.0, line_spacing=1.12,
     )
-    set_notes(s, "KernelEvolve 最具启发的细节在于：在公开互联网几乎完全没有 Meta 自研芯片 MTIA 语料的情况下，它靠 Deep Search 子智能体读取私有硬件文档，自主发现了 SFU 查表指令和双核 DMA/计算流水，把单算子开发周期从数周压到数小时，并在斯坦福 KernelBench [108] 250 题上达成 100% 通过率。")
+    set_notes(s, "彻底告别教科书式组件罗列！这一页直接还原 Meta 团队在 ISCA 2026 原文中的真实设计权衡：为什么否决纯 RL 与固定多算子模板、实战踩过哪些真坑（Hopper TMA 剖析失真、OOD 形状倒退 0.49-0.63x），以及论文坦承的六大不足（如单算子局部视野直接催生后续的 ModelBlaster [70]）。")
 
     # ------------------------------------------------------------------
     # SLIDE 4: CH.1-2 FORMAL DEFINITION, 5-LEVEL LADDER & TAXONOMY
@@ -1263,7 +1262,7 @@ def build_deck():
     s = add_blank(prs, C_DARK_BG)
     add_rect(s, 0, 0, SLIDE_W, 0.08, fill=C_CYAN, border=None)
     add_text_box(s, 0.55, 0.25, 12.2, 0.44, "全篇实证闭环与开放研究资产总览（Evidence Ledger & Open Artifacts）", size=20, bold=True, color=C_WHITE)
-    add_text_box(s, 0.55, 0.72, 12.2, 0.30, "零孤证学术标准：15 项核心论断 × 112 篇可点击一手文献（112/112 全正文独立引用）× 18 轮思辨纪要 × 开源原型全面核验", size=10.3, color=RGBColor(0x94, 0xA3, 0xB8))
+    add_text_box(s, 0.55, 0.72, 12.2, 0.30, "零孤证学术标准：15 项核心论断 × 112 篇可点击一手文献（112/112 全正文独立引用）× 19 轮思辨纪要 × 开源原型全面核验", size=10.3, color=RGBColor(0x94, 0xA3, 0xB8))
 
     ev_cards = [
         ("① 112 篇顶会/arXiv 文献与 112/112 全正文独立引用", C_CYAN,
@@ -1273,7 +1272,7 @@ def build_deck():
         ("③ 国产昇腾开源仓群源码与一线线上故障铁证", RGBColor(0xFB, 0xBF, 0x24),
          "• 深度源码审计华为 gitcode.com/cann/cannbot-rsi 及 CANNBot 七仓矩阵与 CANN Bench 1–2（6,000 用例）\n• 交叉印证 SGLang GitHub Issue #33522、NVIDIA Dynamo Known Issues 与 Thinking Machines 确定性内核"),
         ("④ 双附录体系与第 4.9 节可运行原型闭环", RGBColor(0xC0, 0x84, 0xFC),
-         "• 附录 A（表 6）：15 项核心论断—物理/数学分析逻辑—112 篇多源实证论据全景溯源总表\n• 附录 B（表 7）：完整记录 18 轮研究对话脉络与基础观点演进 + 第 4.9 节 GPU 并发原型 5/5 单测全过"),
+         "• 附录 A（表 6）：15 项核心论断—物理/数学分析逻辑—112 篇多源实证论据全景溯源总表\n• 附录 B（表 7）：完整记录 19 轮研究对话脉络与基础观点演进 + 第 4.9 节 GPU 并发原型 5/5 单测全过"),
     ]
     ew = 6.02
     egap = 0.24
@@ -1287,7 +1286,7 @@ def build_deck():
 
     add_text_box(s, 0.55, 4.66, 12.2, 0.28, "完整配套交付资产清单（在线文档 · 开源仓库 · 工程原型 · 22 页深水区演示文稿四位一体）：", size=10.6, bold=True, color=C_CYAN)
     delivs = [
-        ("Google Doc 完整学术综述", "14_递归自我改进（RSI）学术综述\n15.6 万字符 · 20 图 · 18 表 · 112 文献", "在线实时同步精排版学术成品"),
+        ("Google Doc 完整学术综述", "14_递归自我改进（RSI）学术综述\n16.4 万字符 · 20 图 · 19 表 · 112 文献", "在线实时同步精排版学术成品"),
         ("GitHub 开放研究仓库", "github.com/backyes/rsi-survey\nMD + DOCX + 22 页 PPTX + 图表源码", "一键复现全部 20 张高清图表与原图"),
         ("GPU MoE+KV RSI 工程原型", "prototype/moe_kv_rsi_scheduler/\nTLA+ 规约 + Stage 0–3 漏斗 + 5/5 单测", "零强制依赖本地一键跑通红蓝闭环"),
     ]
@@ -1300,8 +1299,8 @@ def build_deck():
         add_text_box(s, dx + 0.16, 5.48, dw - 0.32, 0.68, dm, size=9.2, color=RGBColor(0xCB, 0xD5, 0xE1), line_spacing=1.22)
         add_text_box(s, dx + 0.16, 6.20, dw - 0.32, 0.28, df, size=8.8, bold=True, color=C_CYAN)
 
-    add_text_box(s, 0.55, 6.86, 12.2, 0.38, "Q & A   ·   Thank You!   ·   递归自我改进（RSI）学术综述与异构计算体系结构深度研究（2026-12-29 完整版）", size=10.8, bold=True, color=RGBColor(0x94, 0xA3, 0xB8), align=PP_ALIGN.CENTER)
-    set_notes(s, "收尾总结：本套调研成果完整实现了‘15.6 万字符 112 篇全独立正文引用综述 + 20 张高清图（9 张 arXiv 原图 + 全球巨头与华为昇腾源码全景图）+ 第 4.9 节可运行并发安全原型 + 22 页深水区演示文稿’的四位一体交付，欢迎深入交流！")
+    add_text_box(s, 0.55, 6.86, 12.2, 0.38, "Q & A   ·   Thank You!   ·   递归自我改进（RSI）学术综述与异构计算体系结构深度研究（2026-12-30 完整版）", size=10.8, bold=True, color=RGBColor(0x94, 0xA3, 0xB8), align=PP_ALIGN.CENTER)
+    set_notes(s, "收尾总结：本套调研成果完整实现了‘16.4 万字符 112 篇全独立正文引用综述 + 20 张高清图（9 张 arXiv 原图 + 全球巨头与华为昇腾源码全景图）+ 19 表 + 第 4.9 节可运行并发安全原型 + 22 页深水区演示文稿’的四位一体交付，欢迎深入交流！")
 
     OUT_PPTX.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(OUT_PPTX))

@@ -22,6 +22,7 @@ FIGURES_IN_ORDER = [
     ("图 4：从传统大模型训练、传统推理到 RSI 闭环演化的计算范式跃迁及六大核心计算系统研究版图", "figures/fig4_paradigm_shift.png"),
     ("图 5：基于 ShinkaEvolve / AlphaEvolve 优化分布式 MoE 推理系统的软件架构、三级漏斗数据流、四层存储栈及核心瓶颈视图", "figures/fig5_shinkaevolve_inference_rsi.png"),
     ("图 6：GPU MoE + KV Cache 混合流量调度系统研发对比：Hermes 交互式 Agent vs. RSI 改造架构", "figures/fig6_hermes_vs_rsi_moe_kv.png"),
+    ("图 11：从单卡单算子 KernelEvolve 演进至分布式通信库优化分析系统（CommEvolve）全栈架构", "figures/fig11_commevolve_architecture.png"),
     ("图 7：传统强化学习后训练（RLHF / 静态 RLVR）vs. 递归自我改进（RSI）——范式与系统压力代差", "figures/fig7_rl_posttrain_vs_rsi.png"),
     ("图 8：ShinkaEvolve（ICLR 2026）深度架构解剖与 2025–2026 行业三大流派头部 RSI 架构全景图谱", "figures/fig8_flagship_rsi_architectures.png"),
     ("原图 6-A：Sakana AI ShinkaEvolve（ICLR 2026, arXiv:2509.19349, Fig. 1）原始六模块演化闭环与 Circle Packing 样本效率横评", "figures/originals/orig_shinkaevolve_arch.png"),
